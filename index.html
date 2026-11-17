@@ -13,9 +13,9 @@
     .in-btn { background: #27ae60; color: white; }
     .out-btn { background: #e67e22; color: white; }
     .active { outline: 4px solid #2c3e50; transform: scale(1.05); }
-    #reader { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    #reader { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 4px solid transparent; transition: border-color 0.15s; }
     
-    /* বড় পপ-আপ কার্ডের স্টাইল */
+    /* বড় পপ-আপ কার্ডের স্টাইল */
     #popup {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.75); display: none;
@@ -23,32 +23,34 @@
     }
     .popup-card {
       background: white; padding: 30px 20px; border-radius: 16px; width: 100%; max-width: 350px;
-      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: popIn 0.25s ease-out;
+      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: popIn 0.2s ease-out;
     }
-    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     .icon { font-size: 65px; margin-bottom: 10px; }
     .popup-title { font-size: 22px; font-weight: bold; margin-bottom: 8px; }
-    .popup-name { font-size: 24px; font-weight: bold; color: #2c3e50; margin-bottom: 8px; }
+    .popup-name { font-size: 25px; font-weight: bold; color: #2c3e50; margin-bottom: 8px; }
     .popup-msg { font-size: 16px; color: #555; }
     .card-success { border-top: 10px solid #27ae60; }
     .card-success .popup-title { color: #27ae60; }
-    .card-warning { border-top: 10px solid #e67e22; }
-    .card-warning .popup-title { color: #e67e22; }
+    .card-out { border-top: 10px solid #e67e22; }
+    .card-out .popup-title { color: #e67e22; }
+    .card-warning { border-top: 10px solid #f39c12; }
+    .card-warning .popup-title { color: #f39c12; }
     .card-error { border-top: 10px solid #e74c3c; }
     .card-error .popup-title { color: #e74c3c; }
-    #loading { margin-top: 15px; font-size: 16px; font-weight: bold; color: #2980b9; display: none; }
+    #loading { margin-top: 12px; font-size: 16px; font-weight: bold; color: #2980b9; display: none; }
     .header-box { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; }
-.logo-img { width: 75px; height: 75px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 8px; border: 2px solid #2c3e50; }
-#liveClock { font-size: 14px; font-weight: bold; color: #34495e; background: #ecf0f1; padding: 5px 14px; border-radius: 20px; margin-top: 5px; display: inline-block; }
-.cam-btn { background: #34495e; color: white; margin-top: 15px; padding: 10px 20px; font-size: 14px; border-radius: 25px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+    .logo-img { width: 75px; height: 75px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin-bottom: 8px; border: 2px solid #2c3e50; }
+    #liveClock { font-size: 14px; font-weight: bold; color: #34495e; background: #ecf0f1; padding: 5px 14px; border-radius: 20px; margin-top: 5px; display: inline-block; }
+    .cam-btn { background: #34495e; color: white; margin-top: 15px; padding: 10px 20px; font-size: 14px; border-radius: 25px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
   </style>
 </head>
 <body>
   <div class="header-box">
-  <img src="logo.png.png" alt="Logo" class="logo-img">
-  <h2 style="margin: 0;">আল-আবরার নূরানী ফাউন্ডেশন</h2>
-  <div id="liveClock">লোড হচ্ছে...</div>
-</div>
+    <img src="logo.png.png" alt="Logo" class="logo-img">
+    <h2 style="margin: 0;">আল-আবরার নূরানী ফাউন্ডেশন</h2>
+    <div id="liveClock">লোড হচ্ছে...</div>
+  </div>
     
   <div class="btn-group">
     <button id="btnIn" class="in-btn active" onclick="setMode('In')">আগমন (In)</button>
@@ -56,7 +58,7 @@
   </div>
   <div id="reader"></div>
   <button class="cam-btn" onclick="switchCamera()">🔄 ক্যামেরা পরিবর্তন করুন</button>
-  <div id="loading">অপেক্ষা করুন, যাচাই করা হচ্ছে...</div>
+  <div id="loading">যাচাই করা হচ্ছে...</div>
 
   <!-- পপ-আপ কার্ড -->
   <div id="popup">
@@ -80,19 +82,26 @@
       osc.connect(gain);
       gain.connect(ctx.destination);
 
-      if (type === 'success') {
+      if (type === 'scan') {
+        // স্ক্যান হওয়ার সাথে সাথে ইনস্ট্যান্ট ছোট বিপ
         osc.type = "sine";
-        osc.frequency.setValueAtTime(800, ctx.currentTime);
-        osc.frequency.setValueAtTime(1200, ctx.currentTime + 0.1);
-        gain.gain.setValueAtTime(0.5, ctx.currentTime);
+        osc.frequency.setValueAtTime(1000, ctx.currentTime);
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
         osc.start();
-        osc.stop(ctx.currentTime + 0.25);
+        osc.stop(ctx.currentTime + 0.08);
+      } else if (type === 'success') {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(850, ctx.currentTime);
+        osc.frequency.setValueAtTime(1250, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.4, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
       } else {
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(300, ctx.currentTime);
         gain.gain.setValueAtTime(0.4, ctx.currentTime);
         osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        osc.stop(ctx.currentTime + 0.3);
       }
     }
 
@@ -101,7 +110,7 @@
         window.speechSynthesis.cancel();
         const msg = new SpeechSynthesisUtterance(text);
         msg.lang = 'bn-IN';
-        msg.rate = 1.0;
+        msg.rate = 1.05; // স্বাভাবিক ও স্পষ্ট গতি
         window.speechSynthesis.speak(msg);
       }
     }
@@ -116,10 +125,11 @@
       document.getElementById('popupMsg').innerText = msg;
       popup.style.display = 'flex';
 
+      // নাম ওঠার পর পুরো ২.৫ সেকেন্ড (2500ms) স্ক্রিনে থাকবে
       setTimeout(() => {
         popup.style.display = 'none';
         isScanning = true;
-      }, 2000);
+      }, 2500);
     }
 
     function setMode(mode) {
@@ -131,6 +141,14 @@
     function onScanSuccess(decodedText) {
       if (!isScanning) return;
       isScanning = false;
+
+      // ১. স্ক্যান হওয়ার মুহূর্তেই ইনস্ট্যান্ট সাড়া (বিপ + সবুজ বর্ডার)
+      playSound('scan');
+      if (navigator.vibrate) navigator.vibrate(100);
+      const readerBox = document.getElementById('reader');
+      readerBox.style.borderColor = "#27ae60";
+      setTimeout(() => { readerBox.style.borderColor = "transparent"; }, 400);
+
       document.getElementById('loading').style.display = 'block';
 
       fetch(`${SCRIPT_URL}?id=${encodeURIComponent(decodedText)}&mode=${currentMode}`)
@@ -139,52 +157,59 @@
           document.getElementById('loading').style.display = 'none';
           if (data.success) {
             playSound('success');
-            if (navigator.vibrate) navigator.vibrate(200);
-            speakBangla("খোস আমদীর, হাজিরা সফল হয়েছে");
-            showPopup('success', '✅', 'খোস আমদীর!', data.name, `${data.mode} - ${data.time}`);
+            if (currentMode === 'In') {
+              // আগমন (Entry) ভয়েস ও পপ-আপ
+              speakBangla(`খোশ আমদেদ ${data.name}, আপনার হাজিরা সফল হয়েছে`);
+              showPopup('success', '✅', 'খোশ আমদেদ!', data.name, `আগমন সফল - ${data.time}`);
+            } else {
+              // ছুটি (Exit) ভয়েস ও পপ-আপ
+              speakBangla(`ফি আমানিল্লাহ ${data.name}, আপনার ছুটি সফল হয়েছে`);
+              showPopup('out', '👋', 'ফি আমানিল্লাহ!', data.name, `ছুটি নথিভুক্ত - ${data.time}`);
+            }
           } else {
             playSound('warning');
             if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-            speakBangla("আগেই হাজিরা হয়েছে");
-            showPopup('warning', '⚠️', 'ইতিমধ্যেই স্ক্যান করা হয়েছে!', `আইডি: ${decodedText}`, data.message);
+            speakBangla("আগেই স্ক্যান করা হয়েছে");
+            showPopup('warning', '⚠️', 'ইতিমধ্যেই স্ক্যান করা হয়েছে!', `আইডি: ${decodedText}`, data.message);
           }
         })
         .catch(() => {
           document.getElementById('loading').style.display = 'none';
           playSound('error');
-          showPopup('error', '❌', 'সমস্যা হয়েছে!', '', 'ইন্টারনেট সংযোগ বা লিঙ্ক চেক করুন।');
+          showPopup('error', '❌', 'সমস্যা হয়েছে!', '', 'ইন্টারনেট সংযোগ বা লিঙ্ক চেক করুন।');
         });
     }
 
     const html5QrCode = new Html5Qrcode("reader");
-let currentFacingMode = "user"; // শুরুতে ফ্রন্ট ক্যামেরা চালু হবে
+    let currentFacingMode = "user";
 
-function startScanner() {
-  html5QrCode.start(
-    { facingMode: currentFacingMode },
-    { fps: 10, qrbox: 250 },
-    onScanSuccess
-  ).catch(err => console.log(err));
-}
+    function startScanner() {
+      html5QrCode.start(
+        { facingMode: currentFacingMode },
+        { fps: 20, qrbox: 250 },
+        onScanSuccess
+      ).catch(err => console.log(err));
+    }
 
-function switchCamera() {
-  html5QrCode.stop().then(() => {
-    currentFacingMode = (currentFacingMode === "user") ? "environment" : "user";
+    function switchCamera() {
+      html5QrCode.stop().then(() => {
+        currentFacingMode = (currentFacingMode === "user") ? "environment" : "user";
+        startScanner();
+      }).catch(() => {
+        currentFacingMode = (currentFacingMode === "user") ? "environment" : "user";
+        startScanner();
+      });
+    }
+
     startScanner();
-  }).catch(() => {
-    currentFacingMode = (currentFacingMode === "user") ? "environment" : "user";
-    startScanner();
-  });
-}
 
-startScanner();
     function updateClock() {
-  const now = new Date();
-  const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-  document.getElementById('liveClock').innerText = now.toLocaleDateString('bn-BD', options);
-}
-setInterval(updateClock, 1000);
-updateClock();
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('liveClock').innerText = now.toLocaleDateString('bn-BD', options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
   </script>
 </body>
 </html>
