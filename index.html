@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আল-আবরার নূরানী ফাউন্ডেশন - হাজিরা (v2.0)</title>
+  <title>আল-আবরার নূরানী ফাউন্ডেশন - হাজিরা (v3.0)</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     body { font-family: Arial, sans-serif; text-align: center; background: #f4f7f6; margin: 0; padding: 15px; }
@@ -15,9 +15,25 @@
     .active { outline: 4px solid #2c3e50; transform: scale(1.05); }
     #reader { width: 100%; max-width: 380px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border: 5px solid #bdc3c7; transition: border-color 0.1s; background: #000; }
     
+    /* ইনস্ট্যান্ট ম্যানুয়াল আইডি ইনপুট বক্স */
+    .manual-box {
+      margin: 12px auto; max-width: 380px; display: flex; gap: 8px;
+      background: white; padding: 8px; border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1); border: 2px solid #2c3e50;
+    }
+    .manual-box input {
+      flex: 1; padding: 10px 12px; font-size: 18px; font-weight: bold;
+      border: 1px solid #ccc; border-radius: 6px; outline: none; text-align: center;
+    }
+    .manual-box input:focus { border-color: #27ae60; background: #f9fffb; }
+    .manual-box button {
+      margin: 0; padding: 10px 18px; background: #2980b9; color: white;
+      font-size: 16px; border-radius: 6px; white-space: nowrap;
+    }
+
     /* ইনস্ট্যান্ট স্ট্যাটাস বার */
     #statusBar {
-      margin: 12px auto; max-width: 380px; padding: 12px; border-radius: 10px;
+      margin: 10px auto; max-width: 380px; padding: 12px; border-radius: 10px;
       font-size: 17px; font-weight: bold; background: #ecf0f1; color: #2c3e50;
       min-height: 24px; box-shadow: 0 2px 5px rgba(0,0,0,0.08);
     }
@@ -30,7 +46,7 @@
     .header-box { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
     .logo-img { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; margin-bottom: 6px; border: 2px solid #2c3e50; }
     #liveClock { font-size: 13px; font-weight: bold; color: #34495e; background: #ecf0f1; padding: 4px 12px; border-radius: 20px; }
-    .cam-btn { background: #34495e; color: white; margin-top: 10px; padding: 10px 18px; font-size: 14px; border-radius: 25px; }
+    .cam-btn { background: #34495e; color: white; margin-top: 8px; padding: 10px 18px; font-size: 14px; border-radius: 25px; }
     #engineBadge { font-size: 11px; color: #7f8c8d; margin-top: 6px; }
   </style>
 </head>
@@ -46,21 +62,26 @@
     <button id="btnOut" class="out-btn" onclick="setMode('Out')">ছুটি (Out)</button>
   </div>
 
+  <!-- কিবোর্ড বা USB স্ক্যানার দিয়ে ইনস্ট্যান্ট হাজিরার বক্স -->
+  <div class="manual-box">
+    <input type="text" id="manualIdInput" inputmode="numeric" placeholder="আইডি লিখে Enter চাপুন..." autofocus>
+    <button onclick="submitManualId()">হাজিরা দিন</button>
+  </div>
+
+  <div id="statusBar">কার্ড স্ক্যান করুন অথবা আইডি লিখুন...</div>
   <div id="reader"></div>
-  <div id="statusBar">কার্ড ক্যামেরার সামনে ধরুন...</div>
   <button class="cam-btn" onclick="switchCamera()">🔄 ক্যামেরা পরিবর্তন করুন (সামনে/পেছনে)</button>
   <div id="engineBadge">স্ক্যানার ইঞ্জিন লোড হচ্ছে...</div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTPxjs9k4fNrvmrXl4_aVHHQUO1HsHd9lPfF5QeFm33V40Vr1JCwQ6tDsMjpArFwoTYg/exec";
     let currentMode = "In";
-    let recentScans = {}; // ডাবল স্ক্যান আটকানোর মেমোরি
+    let recentScans = {};
 
-    // হার্ডওয়্যার বারকোড ডিটেক্টর চেক
     const hasNativeBarcode = ('BarcodeDetector' in window);
     document.getElementById('engineBadge').innerText = hasNativeBarcode 
-      ? "⚡ সুপার-ফাস্ট হার্ডওয়্যার ইঞ্জিন চালু আছে" 
-      : "📷 স্ট্যান্ডার্ড স্ক্যানার ইঞ্জিন চালু আছে";
+      ? "⚡ সুপার-ফাস্ট হার্ডওয়্যার ইঞ্জিন + কিবোর্ড এন্ট্রি চালু আছে" 
+      : "📷 স্ট্যান্ডার্ড স্ক্যানার + কিবোর্ড এন্ট্রি চালু আছে";
 
     let audioCtx = null;
     function playBeep(type) {
@@ -115,28 +136,43 @@
       currentMode = mode;
       document.getElementById('btnIn').classList.toggle('active', mode === 'In');
       document.getElementById('btnOut').classList.toggle('active', mode === 'Out');
+      document.getElementById('manualIdInput').focus();
     }
 
-    function onScanSuccess(decodedText) {
-      const cleanId = decodedText.trim();
+    const manualInput = document.getElementById('manualIdInput');
+    manualInput.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitManualId();
+      }
+    });
+
+    function submitManualId() {
+      const val = manualInput.value.trim();
+      if (!val) return;
+      manualInput.value = "";
+      manualInput.focus();
+      processAttendance(val);
+    }
+
+    function processAttendance(rawId) {
+      const cleanId = rawId.trim();
+      if (!cleanId) return;
       const now = Date.now();
 
-      // একই কার্ড ৫ সেকেন্ডের মধ্যে দুবার স্ক্যান হবে না, কিন্তু অন্য ছাত্রের কার্ড সাথে সাথেই নেবে!
       if (recentScans[cleanId] && (now - recentScans[cleanId] < 5000)) {
         return;
       }
       recentScans[cleanId] = now;
 
-      // ১. মুহূর্তের মধ্যে বিপ ও সবুজ সিগন্যাল (কোনো অপেক্ষা নেই)
       playBeep('scan');
       if (navigator.vibrate) navigator.vibrate(70);
       const readerBox = document.getElementById('reader');
       readerBox.style.borderColor = "#27ae60";
       setTimeout(() => { readerBox.style.borderColor = "#bdc3c7"; }, 300);
 
-      setStatus('st-scan', `⏳ আইডি ${cleanId} জমা হচ্ছে... (পরের কার্ড ধরুন)`);
+      setStatus('st-scan', `⏳ আইডি ${cleanId} জমা হচ্ছে... (পরের আইডি দিন)`);
 
-      // ২. ব্যাকগ্রাউন্ডে গুগল শিটে ডাটা পাঠানো (স্ক্যানার লক না করেই)
       fetch(`${SCRIPT_URL}?id=${encodeURIComponent(cleanId)}&mode=${currentMode}`)
         .then(res => res.json())
         .then(data => {
@@ -157,17 +193,16 @@
         })
         .catch(() => {
           playBeep('error');
-          setStatus('st-err', `❌ নেটওয়ার্ক সমস্যা! আইডি ${cleanId} আবার ধরুন`);
-          delete recentScans[cleanId]; // ফেল করলে আবার স্ক্যানের সুযোগ দেবে
+          setStatus('st-err', `❌ নেটওয়ার্ক সমস্যা! আইডি ${cleanId} আবার দিন`);
+          delete recentScans[cleanId];
         });
     }
 
     const html5QrCode = new Html5Qrcode("reader", {
-      formatsToSupport: [ Html5QrcodeSupportedFormats.QR_CODE ], // শুধু QR খুঁজবে, তাই ৩ গুণ ফাস্ট হবে
+      formatsToSupport: [ Html5QrcodeSupportedFormats.QR_CODE ],
       experimentalFeatures: { useBarCodeDetectorIfSupported: true }
     });
 
-    // ডিফল্টভাবে পেছনের মূল ক্যামেরা (environment) চালু হবে কারণ এতে Auto-Focus থাকে
     let currentFacingMode = "environment";
 
     function startScanner() {
@@ -178,14 +213,13 @@
           qrbox: { width: 260, height: 260 },
           disableFlip: (currentFacingMode === "environment")
         },
-        onScanSuccess
+        processAttendance
       ).catch(() => {
-        // পেছনের ক্যামেরা না পেলে সামনের ক্যামেরা চালু করবে
         currentFacingMode = "user";
         html5QrCode.start(
           { facingMode: "user" },
           { fps: 30, qrbox: { width: 260, height: 260 } },
-          onScanSuccess
+          processAttendance
         );
       });
     }
