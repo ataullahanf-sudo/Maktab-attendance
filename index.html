@@ -32,34 +32,6 @@
     .lock-btn { background: var(--gold-light) !important; color: #92400e !important; border: 1px solid var(--gold) !important; }
     .lang-btn { background: #ecfdf5 !important; color: #065f46 !important; border: 1px solid #059669 !important; font-weight: 700 !important; }
 
-    /* ইনলাইন পিন ড্রয়ার */
-    #inlinePinBox {
-      display: none;
-      background: #fef3c7;
-      border-bottom: 3px solid #d97706;
-      padding: 15px;
-      text-align: center;
-    }
-    .pin-inner {
-      max-width: 420px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 16px;
-      border-radius: 12px;
-      border: 2px solid #064e3b;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-    .pin-inner h4 { color: #064e3b; margin-bottom: 8px; font-size: 17px; }
-    .pin-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
-    .pin-row input {
-      width: 140px; padding: 9px; font-size: 20px; text-align: center;
-      letter-spacing: 5px; border: 2px solid #064e3b; border-radius: 8px; font-weight: bold;
-    }
-    .pin-row button {
-      padding: 9px 16px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;
-    }
-    #pinErrorMsg { color: #b91c1c; font-size: 13px; font-weight: bold; margin-top: 6px; display: none; }
-
     .hero { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); color: white; padding: 45px 20px; text-align: center; border-bottom: 4px solid var(--gold); }
     .bismillah { font-size: 22px; color: #fde68a; margin-bottom: 8px; }
     .hero h2 { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
@@ -79,7 +51,7 @@
     .service-card {
       padding: 25px 18px; border-radius: 14px; text-align: center; color: white;
       text-decoration: none; box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      cursor: pointer; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;
     }
     .service-icon { font-size: 40px; margin-bottom: 10px; }
     .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
@@ -110,6 +82,7 @@
     .btn-wa { background: #16a34a; color: white; }
     .btn-map { background: #d97706; color: white; }
     .copyright { text-align: center; padding-top: 15px; font-size: 13px; color: #a7f3d0; }
+    .secret-link { color: #a7f3d0; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -129,22 +102,10 @@
         <a href="admission.html" data-bn="অনলাইন ভর্তি" data-en="Online Admission">অনলাইন ভর্তি</a>
         <a href="result.html" data-bn="পরীক্ষার রেজাল্ট" data-en="Exam Results">পরীক্ষার রেজাল্ট</a>
         <a href="#noticeSection" data-bn="নোটিশ বোর্ড" data-en="Notice Board">নোটিশ বোর্ড</a>
-        <button type="button" class="lock-btn" onclick="showPinDrawer('attendance')" data-bn="হাজিরা পোর্টাল 🔒" data-en="Attendance 🔒">হাজিরা পোর্টাল 🔒</button>
+        <!-- সরাসরি লিঙ্ক: ক্লিক করলেই হাজিরা পেজ খুলবে -->
+        <a href="attendance.html" class="lock-btn" data-bn="হাজিরা পোর্টাল 🔒" data-en="Attendance 🔒">হাজিরা পোর্টাল 🔒</a>
         <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">🌐 English</button>
       </nav>
-    </div>
-
-    <!-- ইনলাইন পিন বক্স (এখানে কোনো পাসওয়ার্ড আগে থেকে দেখা যাবে না) -->
-    <div id="inlinePinBox">
-      <div class="pin-inner">
-        <h4 id="drawerTitle">🔐 শিক্ষক ও হাজিরা পোর্টাল</h4>
-        <div class="pin-row">
-          <input type="password" id="drawerPinInput" maxlength="6" inputmode="numeric" placeholder="••••">
-          <button type="button" style="background:#064e3b; color:white;" onclick="checkDrawerPin()">প্রবেশ করুন</button>
-          <button type="button" style="background:#e5e7eb; color:#333;" onclick="hidePinDrawer()">✕</button>
-        </div>
-        <div id="pinErrorMsg">❌ ভুল পিন! সঠিক পিন দিন।</div>
-      </div>
     </div>
   </header>
 
@@ -191,11 +152,12 @@
         <h3 data-bn="একাডেমিক ক্যালেন্ডার" data-en="Academic Calendar">একাডেমিক ক্যালেন্ডার</h3>
         <p data-bn="পরীক্ষা ও ছুটির তালিকা দেখুন" data-en="View exam schedules and holiday list">পরীক্ষা ও ছুটির তালিকা দেখুন</p>
       </a>
-      <button type="button" onclick="showPinDrawer('attendance')" class="service-card card-red">
+      <!-- সরাসরি লিঙ্ক: ক্লিক করলেই হাজিরা পেজ খুলবে -->
+      <a href="attendance.html" class="service-card card-red">
         <div class="service-icon">🔐</div>
         <h3 data-bn="শিক্ষক ও হাজিরা" data-en="Teacher & Attendance">শিক্ষক ও হাজিরা</h3>
         <p data-bn="QR ও আইডি কার্ড হাজিরা পোর্টাল" data-en="QR & ID Card Attendance Portal">QR ও আইডি কার্ড হাজিরা পোর্টাল</p>
-      </button>
+      </a>
     </div>
 
     <div class="split-grid">
@@ -260,16 +222,15 @@
       </div>
     </div>
 
+    <!-- গোপন অ্যাডমিন লিঙ্ক: নামের ওপর ক্লিক করলেই সরাসরি অ্যাডমিন প্যানেল খুলবে -->
     <div class="copyright">
-      © ২০২৬ <span onclick="secretAdminTap()" style="cursor: pointer; padding: 4px;" data-bn="আল-আবরার নূরানী ফাউন্ডেশন" data-en="Al-Abraar Nuraani Foundation">আল-আবরার নূরানী ফাউন্ডেশন</span> — <span data-bn="সর্বস্বত্ব সংরক্ষিত।" data-en="All Rights Reserved.">সর্বস্বত্ব সংরক্ষিত।</span>
+      © ২০২৬ <a href="admin.html" class="secret-link" data-bn="আল-আবরার নূরানী ফাউন্ডেশন" data-en="Al-Abraar Nuraani Foundation">আল-আবরার নূরানী ফাউন্ডেশন</a> — <span data-bn="সর্বস্বত্ব সংরক্ষিত।" data-en="All Rights Reserved.">সর্বস্বত্ব সংরক্ষিত।</span>
     </div>
   </footer>
 
   <script>
     var currentLang = localStorage.getItem('alabraar_lang') || 'bn';
-    var selectedPortal = 'attendance';
 
-    // অ্যাডমিন প্যানেল থেকে সেভ করা কাস্টম ডাটা লোড করা
     function loadCustomSiteData() {
       var noticeBn = localStorage.getItem('site_notice_bn');
       var noticeEn = localStorage.getItem('site_notice_en');
@@ -294,22 +255,4 @@
         if (hadithRefEn) rEl.setAttribute('data-en', hadithRefEn);
       }
 
-      for (var v = 1; v <= 3; v++) {
-        var vUrl = localStorage.getItem('site_vid_url_' + v);
-        var vTitle = localStorage.getItem('site_vid_title_' + v);
-        if (vUrl) document.getElementById('vidLink' + v).href = vUrl;
-        if (vTitle) {
-          var tEl = document.getElementById('vidTitle' + v);
-          tEl.setAttribute('data-bn', vTitle);
-          tEl.setAttribute('data-en', vTitle);
-        }
-      }
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem('alabraar_lang', lang);
-      document.documentElement.lang = lang;
-      var elements = document.querySelectorAll('[data-bn][data-en]');
-      for (var i = 0; i < elements.length; i++) {
-        elements[i].innerText = (lang === 'en') ? elements
+      for (var v = 1; v <= 3
