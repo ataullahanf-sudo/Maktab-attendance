@@ -8,13 +8,17 @@
   <style>
     body { font-family: Arial, sans-serif; text-align: center; background: #f4f7f6; margin: 0; padding: 15px; }
     
+    /* মূল হাজিরা অংশটি শুরুতে সম্পূর্ণ লুকানো থাকবে */
+    #mainAttendanceApp { display: none; }
+
     /* পাসওয়ার্ড লক স্ক্রিন */
     #attLockScreen {
-      position: fixed; inset: 0; background: #022c22; z-index: 99999;
-      display: flex; justify-content: center; align-items: center; padding: 20px;
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: #022c22; z-index: 999999;
+      display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;
     }
     .lock-card {
-      background: white; padding: 28px 22px; border-radius: 16px; width: 100%; max-width: 330px;
+      background: #ffffff; padding: 28px 22px; border-radius: 16px; width: 100%; max-width: 330px;
       text-align: center; border-top: 6px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
     .lock-card h2 { color: #064e3b; margin: 0 0 6px; font-size: 20px; }
@@ -57,28 +61,31 @@
       <h2>🔐 শিক্ষক ও হাজিরা লগইন</h2>
       <p style="font-size:13px; color:#555; margin:0;">হাজিরা শুরু করতে গোপন পিন দিন</p>
       <input type="password" id="attPinInput" maxlength="6" inputmode="numeric" placeholder="••••" autofocus>
-      <button onclick="unlockAttendance()">প্রবেশ করুন</button>
+      <button type="button" onclick="unlockAttendance()">প্রবেশ করুন</button>
       <p id="attErr" style="color:#b91c1c; font-size:13px; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
       <a href="index.html" style="display:block; margin-top:12px; font-size:13px; color:#064e3b; text-decoration:none; font-weight:bold;">← হোমপেজে ফিরে যান</a>
     </div>
   </div>
 
-  <div class="header-box">
-    <img src="logo.png.png" alt="Logo" class="logo-img">
-    <h2 class="page-title" style="margin: 0;">আল-আবরার নূরানী ফাউন্ডেশন</h2>
-    <div id="liveClock">লোড হচ্ছে...</div>
+  <!-- মূল হাজিরা অ্যাপ (সঠিক পিন না দিলে এটি কখনোই দেখা যাবে না) -->
+  <div id="mainAttendanceApp">
+    <div class="header-box">
+      <img src="logo.png.png" alt="Logo" class="logo-img">
+      <h2 class="page-title" style="margin: 0;">আল-আবরার নূরানী ফাউন্ডেশন</h2>
+      <div id="liveClock">লোড হচ্ছে...</div>
+    </div>
+    <div class="btn-group">
+      <button id="btnIn" class="mode-btn in-btn active" onclick="setMode('In')">আগমন (In)</button>
+      <button id="btnOut" class="mode-btn out-btn" onclick="setMode('Out')">ছুটি (Out)</button>
+    </div>
+    <div class="manual-box">
+      <input type="text" id="manualIdInput" inputmode="numeric" placeholder="আইডি লিখে Enter চাপুন...">
+      <button onclick="submitManualId()">হাজিরা দিন</button>
+    </div>
+    <div id="statusBar">কার্ড স্ক্যান করুন অথবা আইডি লিখুন...</div>
+    <div id="reader"></div>
+    <button class="cam-btn" onclick="switchCamera()">🔄 ক্যামেরা পরিবর্তন করুন</button>
   </div>
-  <div class="btn-group">
-    <button id="btnIn" class="mode-btn in-btn active" onclick="setMode('In')">আগমন (In)</button>
-    <button id="btnOut" class="mode-btn out-btn" onclick="setMode('Out')">ছুটি (Out)</button>
-  </div>
-  <div class="manual-box">
-    <input type="text" id="manualIdInput" inputmode="numeric" placeholder="আইডি লিখে Enter চাপুন...">
-    <button onclick="submitManualId()">হাজিরা দিন</button>
-  </div>
-  <div id="statusBar">কার্ড স্ক্যান করুন অথবা আইডি লিখুন...</div>
-  <div id="reader"></div>
-  <button class="cam-btn" onclick="switchCamera()">🔄 ক্যামেরা পরিবর্তন করুন</button>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTPxjs9k4fNrvmrXl4_aVHHQUO1HsHd9lPfF5QeFm33V40Vr1JCwQ6tDsMjpArFwoTYg/exec";
@@ -92,6 +99,7 @@
       const savedPin = localStorage.getItem('alabraar_pin') || '2242';
       if (entered === savedPin) {
         document.getElementById('attLockScreen').style.display = 'none';
+        document.getElementById('mainAttendanceApp').style.display = 'block';
         document.getElementById('manualIdInput').focus();
         if (!scannerStarted) {
           scannerStarted = true;
