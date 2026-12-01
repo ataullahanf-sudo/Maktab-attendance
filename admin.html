@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাডমিন কন্ট্রোল প্যানেল | আল-আবরার নূরানী ফাউন্ডেশন</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; padding-bottom: 40px; }
+    
+    /* পাসওয়ার্ড লক স্ক্রিন */
+    #lockScreen {
+      position: fixed; inset: 0; background: #022c22; z-index: 9999;
+      display: flex; justify-content: center; align-items: center; padding: 20px;
+    }
+    .lock-box {
+      background: white; padding: 30px 25px; border-radius: 16px; width: 100%; max-width: 340px;
+      text-align: center; border-top: 6px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .lock-box h2 { color: #064e3b; margin-bottom: 8px; }
+    .lock-box input {
+      width: 100%; padding: 12px; font-size: 22px; text-align: center; letter-spacing: 6px;
+      border: 2px solid #064e3b; border-radius: 8px; margin: 14px 0; font-weight: bold;
+    }
+    .lock-box button {
+      width: 100%; padding: 12px; background: #064e3b; color: white; border: none;
+      border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+
+    header {
+      background: #064e3b; color: white; padding: 15px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 4px solid #d97706;
+    }
+    header h1 { font-size: 20px; }
+    .home-btn { background: #d97706; color: white; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+    .quick-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .q-btn {
+      background: white; border: 2px solid #064e3b; color: #064e3b; padding: 14px;
+      border-radius: 10px; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px;
+    }
+    .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border-top: 4px solid #064e3b; }
+    .card h2 { font-size: 18px; color: #064e3b; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; color: #374151; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
+    .save-btn { margin-top: 14px; background: #047857; color: white; border: none; padding: 11px 22px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #064e3b; color: white; padding: 12px 20px; border-radius: 8px; font-weight: bold; display: none; border-left: 5px solid #d97706; }
+  </style>
+</head>
+<body>
+
+  <!-- পিন লক স্ক্রিন -->
+  <div id="lockScreen">
+    <div class="lock-box">
+      <h2>🔐 অ্যাডমিন লগইন</h2>
+      <p style="font-size:13px; color:#555;">কন্ট্রোল প্যানেল খুলতে পিন দিন</p>
+      <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••" autofocus>
+      <button type="button" onclick="unlockAdmin()">প্রবেশ করুন</button>
+      <p id="errTxt" style="color:#b91c1c; font-size:13px; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
+      <a href="index.html" style="display:block; margin-top:12px; font-size:13px; color:#064e3b; text-decoration:none; font-weight:bold;">← হোমপেজে ফিরে যান</a>
+    </div>
+  </div>
+
+  <header>
+    <h1>⚙️ অ্যাডমিন কন্ট্রোল প্যানেল</h1>
+    <a href="index.html" class="home-btn">🏠 মূল ওয়েবসাইটে ফিরুন</a>
+  </header>
+
+  <div class="container">
+    <div class="quick-bar">
+      <a href="attendance.html" class="q-btn">📋 হাজিরা পোর্টাল খুলুন</a>
+      <a href="https://docs.google.com/spreadsheets" target="_blank" class="q-btn">📊 Google Sheet ডেটাবেস</a>
+      <a href="https://github.com/ataullahanf-sudo/Maktab-attendance" target="_blank" class="q-btn">💻 GitHub ফাইল ম্যানেজার</a>
+    </div>
+
+    <div class="card">
+      <h2>📢 জরুরি ব্রেকিং নোটিশ পরিবর্তন করুন</h2>
+      <label>বাংলা নোটিশ:</label>
+      <textarea id="inNoticeBn" rows="2"></textarea>
+      <label>English Notice:</label>
+      <textarea id="inNoticeEn" rows="2"></textarea>
+      <button class="save-btn" onclick="saveNotice()">নোটিশ সেভ করুন</button>
+    </div>
+
+    <div class="card">
+      <h2>📖 আজকের হাদিস পরিবর্তন করুন</h2>
+      <label>হাদিস (বাংলায়):</label>
+      <textarea id="inHadithBn" rows="2"></textarea>
+      <label>রেফারেন্স (বাংলায়):</label>
+      <input type="text" id="inRefBn">
+      <label>Hadith (In English):</label>
+      <textarea id="inHadithEn" rows="2"></textarea>
+      <label>Reference (In English):</label>
+      <input type="text" id="inRefEn">
+      <button class="save-btn" onclick="saveHadith()">হাদিস সেভ করুন</button>
+    </div>
+
+    <div class="card">
+      <h2>🎥 ফাউন্ডেশন টিভি (YouTube ভিডিও লিঙ্ক)</h2>
+      <label>ভিডিও ১:</label>
+      <input type="text" id="vTitle1" placeholder="ভিডিও ১-এর নাম">
+      <input type="url" id="vUrl1" placeholder="https://www.youtube.com/watch?v=..." style="margin-top:5px;">
+      <label>ভিডিও ২:</label>
+      <input type="text" id="vTitle2" placeholder="ভিডিও ২-এর নাম">
+      <input type="url" id="vUrl2" placeholder="https://www.youtube.com/watch?v=..." style="margin-top:5px;">
+      <label>ভিডিও ৩:</label>
+      <input type="text" id="vTitle3" placeholder="ভিডিও ৩-এর নাম">
+      <input type="url" id="vUrl3" placeholder="https://www.youtube.com/watch?v=..." style="margin-top:5px;">
+      <button class="save-btn" onclick="saveVideos()">ভিডিও সেভ করুন</button>
+    </div>
+
+    <div class="card" style="border-top-color: #d97706;">
+      <h2>🔐 নিরাপত্তা পিন (PIN) পরিবর্তন করুন</h2>
+      <label>নতুন ৪-৬ সংখ্যার পিন লিখুন:</label>
+      <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="••••">
+      <button class="save-btn" style="background:#d97706;" onclick="saveNewPin()">পিন পরিবর্তন করুন</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">✅ সফলভাবে সেভ হয়েছে!</div>
+
+  <script>
+    function unlockAdmin() {
+      var entered = document.getElementById('adminPinInput').value.trim();
+      var savedPin = localStorage.getItem('alabraar_pin') || '2242';
+      if (entered === savedPin) {
+        document.getElementById('lockScreen').style.display = 'none';
+      } else {
+        document.getElementById('errTxt').style.display = 'block';
+        document.getElementById('adminPinInput').value = '';
+      }
+    }
+    document.getElementById('adminPinInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') unlockAdmin();
+    });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      setTimeout(function() { t.style.display = 'none'; }, 2500);
+    }
+
+    window.onload = function() {
+      document.getElementById('inNoticeBn').value = localStorage.getItem('site_notice_bn') || '২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে \'অনলাইন ভর্তি\' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।';
+      document.getElementById('inNoticeEn').value = localStorage.getItem('site_notice_en') || 'Admissions are open for the 2026-27 academic session. Click on \'Online Admission\' to apply online or contact the foundation office directly.';
+      document.getElementById('inHadithBn').value = localStorage.getItem('site_hadith_bn') || '“তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে নিজে কুরআন শিক্ষা করে এবং অন্যকে তা শিক্ষা দেয়।”';
+      document.getElementById('inRefBn').value = localStorage.getItem('site_hadith_ref_bn') || '— সহীহ বুখারী (৫০২৭)';
+      document.getElementById('inHadithEn').value = localStorage.getItem('site_hadith_en') || '“The best among you are those who learn the Quran and teach it to others.”';
+      document.getElementById('inRefEn').value = localStorage.getItem('site_hadith_ref_en') || '— Sahih al-Bukhari (5027)';
+      for (var i = 1; i <= 3; i++) {
+        document.getElementById('vTitle' + i).value = localStorage.getItem('site_vid_title_' + i) || '';
+        document.getElementById('vUrl' + i).value = localStorage.getItem('site_vid_url_' + i) || '';
+      }
+    };
+
+    function saveNotice() {
+      localStorage.setItem('site_notice_bn', document.getElementById('inNoticeBn').value.trim());
+      localStorage.setItem('site_notice_en', document.getElementById('inNoticeEn').value.trim());
+      showToast('✅ নোটিশ আপডেট হয়েছে!');
+    }
+    function saveHadith() {
+      localStorage.setItem('site_hadith_bn', document.getElementById('inHadithBn').value.trim());
+      localStorage.setItem('site_hadith_ref_bn', document.getElementById('inRefBn').value.trim());
+      localStorage.setItem('site_hadith_en', document.getElementById('inHadithEn').value.trim());
+      localStorage.setItem('site_hadith_ref_en', document.getElementById('inRefEn').value.trim());
+      showToast('✅ আজকের হাদিস আপডেট হয়েছে!');
+    }
+    function saveVideos() {
+      for (var i = 1; i <= 3; i++) {
+        localStorage.setItem('site_vid_title_' + i, document.getElementById('vTitle' + i).value.trim());
+        localStorage.setItem('site_vid_url_' + i, document.getElementById('vUrl' + i).value.trim());
+      }
+      showToast('✅ ফাউন্ডেশন টিভি ভিডিও আপডেট হয়েছে!');
+    }
+    function saveNewPin() {
+      var p = document.getElementById('newPinInput').value.trim();
+      if (p.length < 4) { alert('❌ কমপক্ষে ৪ সংখ্যার পিন দিন!'); return; }
+      localStorage.setItem('alabraar_pin', p);
+      document.getElementById('newPinInput').value = '';
+      showToast('✅ নতুন পিন সেভ হয়েছে!');
+    }
+  </script>
+</body>
+</html>
