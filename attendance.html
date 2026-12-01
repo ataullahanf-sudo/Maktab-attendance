@@ -3,87 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আল-আবরার নূরানী ফাউন্ডেশন - হাজিরা (v3.0)</title>
+  <title>আল-আবরার নূরানী ফাউন্ডেশন - হাজিরা</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     body { font-family: Arial, sans-serif; text-align: center; background: #f4f7f6; margin: 0; padding: 15px; }
-    h2 { color: #2c3e50; margin-bottom: 10px; font-size: 20px; }
+    
+    /* পাসওয়ার্ড লক স্ক্রিন */
+    #attLockScreen {
+      position: fixed; inset: 0; background: #022c22; z-index: 99999;
+      display: flex; justify-content: center; align-items: center; padding: 20px;
+    }
+    .lock-card {
+      background: white; padding: 28px 22px; border-radius: 16px; width: 100%; max-width: 330px;
+      text-align: center; border-top: 6px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .lock-card h2 { color: #064e3b; margin: 0 0 6px; font-size: 20px; }
+    .lock-card input {
+      width: 100%; padding: 12px; font-size: 22px; text-align: center; letter-spacing: 6px;
+      border: 2px solid #064e3b; border-radius: 8px; margin: 14px 0; font-weight: bold; box-sizing: border-box;
+    }
+    .lock-card button {
+      width: 100%; padding: 12px; background: #064e3b; color: white; border: none;
+      border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+
+    h2.page-title { color: #2c3e50; margin-bottom: 10px; font-size: 20px; }
     .btn-group { margin-bottom: 12px; }
-    button { padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; margin: 5px; font-weight: bold; }
+    button.mode-btn { padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; margin: 5px; font-weight: bold; }
     .in-btn { background: #27ae60; color: white; }
     .out-btn { background: #e67e22; color: white; }
     .active { outline: 4px solid #2c3e50; transform: scale(1.05); }
-    #reader { width: 100%; max-width: 380px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border: 5px solid #bdc3c7; transition: border-color 0.1s; background: #000; }
-    
-    /* ইনস্ট্যান্ট ম্যানুয়াল আইডি ইনপুট বক্স */
-    .manual-box {
-      margin: 12px auto; max-width: 380px; display: flex; gap: 8px;
-      background: white; padding: 8px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1); border: 2px solid #2c3e50;
-    }
-    .manual-box input {
-      flex: 1; padding: 10px 12px; font-size: 18px; font-weight: bold;
-      border: 1px solid #ccc; border-radius: 6px; outline: none; text-align: center;
-    }
-    .manual-box input:focus { border-color: #27ae60; background: #f9fffb; }
-    .manual-box button {
-      margin: 0; padding: 10px 18px; background: #2980b9; color: white;
-      font-size: 16px; border-radius: 6px; white-space: nowrap;
-    }
-
-    /* ইনস্ট্যান্ট স্ট্যাটাস বার */
-    #statusBar {
-      margin: 10px auto; max-width: 380px; padding: 12px; border-radius: 10px;
-      font-size: 17px; font-weight: bold; background: #ecf0f1; color: #2c3e50;
-      min-height: 24px; box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-    }
+    #reader { width: 100%; max-width: 380px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border: 5px solid #bdc3c7; background: #000; }
+    .manual-box { margin: 12px auto; max-width: 380px; display: flex; gap: 8px; background: white; padding: 8px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border: 2px solid #2c3e50; }
+    .manual-box input { flex: 1; padding: 10px 12px; font-size: 18px; font-weight: bold; border: 1px solid #ccc; border-radius: 6px; outline: none; text-align: center; }
+    .manual-box button { margin: 0; padding: 10px 18px; background: #2980b9; color: white; font-size: 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    #statusBar { margin: 10px auto; max-width: 380px; padding: 12px; border-radius: 10px; font-size: 17px; font-weight: bold; background: #ecf0f1; color: #2c3e50; min-height: 24px; }
     .st-scan { background: #d6eaf8 !important; color: #1b4f72 !important; }
     .st-success { background: #d4efdf !important; color: #145a32 !important; }
     .st-out { background: #fdebd0 !important; color: #7e5109 !important; }
     .st-warn { background: #fcf3cf !important; color: #7d6608 !important; }
     .st-err { background: #fadbd8 !important; color: #78281f !important; }
-
     .header-box { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
     .logo-img { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; margin-bottom: 6px; border: 2px solid #2c3e50; }
     #liveClock { font-size: 13px; font-weight: bold; color: #34495e; background: #ecf0f1; padding: 4px 12px; border-radius: 20px; }
-    .cam-btn { background: #34495e; color: white; margin-top: 8px; padding: 10px 18px; font-size: 14px; border-radius: 25px; }
-    #engineBadge { font-size: 11px; color: #7f8c8d; margin-top: 6px; }
+    .cam-btn { background: #34495e; color: white; margin-top: 8px; padding: 10px 18px; font-size: 14px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; }
   </style>
 </head>
 <body>
+
+  <!-- পাসওয়ার্ড লক স্ক্রিন -->
+  <div id="attLockScreen">
+    <div class="lock-card">
+      <h2>🔐 শিক্ষক ও হাজিরা লগইন</h2>
+      <p style="font-size:13px; color:#555; margin:0;">হাজিরা শুরু করতে গোপন পিন দিন</p>
+      <input type="password" id="attPinInput" maxlength="6" inputmode="numeric" placeholder="••••" autofocus>
+      <button onclick="unlockAttendance()">প্রবেশ করুন</button>
+      <p id="attErr" style="color:#b91c1c; font-size:13px; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
+      <a href="index.html" style="display:block; margin-top:12px; font-size:13px; color:#064e3b; text-decoration:none; font-weight:bold;">← হোমপেজে ফিরে যান</a>
+    </div>
+  </div>
+
   <div class="header-box">
     <img src="logo.png.png" alt="Logo" class="logo-img">
-    <h2 style="margin: 0;">আল-আবরার নূরানী ফাউন্ডেশন</h2>
+    <h2 class="page-title" style="margin: 0;">আল-আবরার নূরানী ফাউন্ডেশন</h2>
     <div id="liveClock">লোড হচ্ছে...</div>
   </div>
-    
   <div class="btn-group">
-    <button id="btnIn" class="in-btn active" onclick="setMode('In')">আগমন (In)</button>
-    <button id="btnOut" class="out-btn" onclick="setMode('Out')">ছুটি (Out)</button>
+    <button id="btnIn" class="mode-btn in-btn active" onclick="setMode('In')">আগমন (In)</button>
+    <button id="btnOut" class="mode-btn out-btn" onclick="setMode('Out')">ছুটি (Out)</button>
   </div>
-
-  <!-- কিবোর্ড বা USB স্ক্যানার দিয়ে ইনস্ট্যান্ট হাজিরার বক্স -->
   <div class="manual-box">
-    <input type="text" id="manualIdInput" inputmode="numeric" placeholder="আইডি লিখে Enter চাপুন..." autofocus>
+    <input type="text" id="manualIdInput" inputmode="numeric" placeholder="আইডি লিখে Enter চাপুন...">
     <button onclick="submitManualId()">হাজিরা দিন</button>
   </div>
-
   <div id="statusBar">কার্ড স্ক্যান করুন অথবা আইডি লিখুন...</div>
   <div id="reader"></div>
-  <button class="cam-btn" onclick="switchCamera()">🔄 ক্যামেরা পরিবর্তন করুন (সামনে/পেছনে)</button>
-  <div id="engineBadge">স্ক্যানার ইঞ্জিন লোড হচ্ছে...</div>
+  <button class="cam-btn" onclick="switchCamera()">🔄 ক্যামেরা পরিবর্তন করুন</button>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTPxjs9k4fNrvmrXl4_aVHHQUO1HsHd9lPfF5QeFm33V40Vr1JCwQ6tDsMjpArFwoTYg/exec";
     let currentMode = "In";
     let recentScans = {};
-
-    const hasNativeBarcode = ('BarcodeDetector' in window);
-    document.getElementById('engineBadge').innerText = hasNativeBarcode 
-      ? "⚡ সুপার-ফাস্ট হার্ডওয়্যার ইঞ্জিন + কিবোর্ড এন্ট্রি চালু আছে" 
-      : "📷 স্ট্যান্ডার্ড স্ক্যানার + কিবোর্ড এন্ট্রি চালু আছে";
-
     let audioCtx = null;
+    let scannerStarted = false;
+
+    function unlockAttendance() {
+      const entered = document.getElementById('attPinInput').value.trim();
+      const savedPin = localStorage.getItem('alabraar_pin') || '2242';
+      if (entered === savedPin) {
+        document.getElementById('attLockScreen').style.display = 'none';
+        document.getElementById('manualIdInput').focus();
+        if (!scannerStarted) {
+          scannerStarted = true;
+          startScanner();
+        }
+      } else {
+        document.getElementById('attErr').style.display = 'block';
+        document.getElementById('attPinInput').value = '';
+      }
+    }
+
+    document.getElementById('attPinInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') unlockAttendance();
+    });
+
     function playBeep(type) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -92,27 +115,11 @@
         const gain = audioCtx.createGain();
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
-        if (type === 'scan') {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.07);
-        } else if (type === 'success') {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(900, audioCtx.currentTime);
-          osc.frequency.setValueAtTime(1350, audioCtx.currentTime + 0.08);
-          gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.18);
-        } else {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(280, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.25);
-        }
+        osc.type = (type === 'error') ? "sawtooth" : "sine";
+        osc.frequency.setValueAtTime(type === 'scan' ? 1200 : (type === 'success' ? 1000 : 280), audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
       } catch (e) {}
     }
 
@@ -140,11 +147,8 @@
     }
 
     const manualInput = document.getElementById('manualIdInput');
-    manualInput.addEventListener('keydown', function(event) {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        submitManualId();
-      }
+    manualInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitManualId(); }
     });
 
     function submitManualId() {
@@ -159,19 +163,11 @@
       const cleanId = rawId.trim();
       if (!cleanId) return;
       const now = Date.now();
-
-      if (recentScans[cleanId] && (now - recentScans[cleanId] < 5000)) {
-        return;
-      }
+      if (recentScans[cleanId] && (now - recentScans[cleanId] < 5000)) return;
       recentScans[cleanId] = now;
 
       playBeep('scan');
-      if (navigator.vibrate) navigator.vibrate(70);
-      const readerBox = document.getElementById('reader');
-      readerBox.style.borderColor = "#27ae60";
-      setTimeout(() => { readerBox.style.borderColor = "#bdc3c7"; }, 300);
-
-      setStatus('st-scan', `⏳ আইডি ${cleanId} জমা হচ্ছে... (পরের আইডি দিন)`);
+      setStatus('st-scan', `⏳ আইডি ${cleanId} জমা হচ্ছে...`);
 
       fetch(`${SCRIPT_URL}?id=${encodeURIComponent(cleanId)}&mode=${currentMode}`)
         .then(res => res.json())
@@ -202,44 +198,26 @@
       formatsToSupport: [ Html5QrcodeSupportedFormats.QR_CODE ],
       experimentalFeatures: { useBarCodeDetectorIfSupported: true }
     });
-
     let currentFacingMode = "environment";
 
     function startScanner() {
-      html5QrCode.start(
-        { facingMode: currentFacingMode },
-        {
-          fps: 30,
-          qrbox: { width: 260, height: 260 },
-          disableFlip: (currentFacingMode === "environment")
-        },
-        processAttendance
-      ).catch(() => {
-        currentFacingMode = "user";
-        html5QrCode.start(
-          { facingMode: "user" },
-          { fps: 30, qrbox: { width: 260, height: 260 } },
-          processAttendance
-        );
-      });
+      html5QrCode.start({ facingMode: currentFacingMode }, { fps: 30, qrbox: { width: 250, height: 250 } }, processAttendance)
+        .catch(() => {
+          currentFacingMode = "user";
+          html5QrCode.start({ facingMode: "user" }, { fps: 30, qrbox: { width: 250, height: 250 } }, processAttendance);
+        });
     }
 
     function switchCamera() {
-      html5QrCode.stop().then(() => {
-        currentFacingMode = (currentFacingMode === "environment") ? "user" : "environment";
-        startScanner();
-      }).catch(() => {
+      html5QrCode.stop().finally(() => {
         currentFacingMode = (currentFacingMode === "environment") ? "user" : "environment";
         startScanner();
       });
     }
 
-    startScanner();
-
     function updateClock() {
       const now = new Date();
-      const options = { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-      document.getElementById('liveClock').innerText = now.toLocaleDateString('bn-BD', options);
+      document.getElementById('liveClock').innerText = now.toLocaleDateString('bn-BD', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
     setInterval(updateClock, 1000);
     updateClock();
