@@ -7,30 +7,12 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     body { font-family: Arial, sans-serif; text-align: center; background: #f4f7f6; margin: 0; padding: 15px; }
-    
-    /* মূল হাজিরা অংশটি শুরুতে সম্পূর্ণ লুকানো থাকবে */
     #mainAttendanceApp { display: none; }
-
-    /* পাসওয়ার্ড লক স্ক্রিন */
-    #attLockScreen {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: #022c22; z-index: 999999;
-      display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;
-    }
-    .lock-card {
-      background: #ffffff; padding: 28px 22px; border-radius: 16px; width: 100%; max-width: 330px;
-      text-align: center; border-top: 6px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    }
+    #attLockScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #022c22; z-index: 999999; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+    .lock-card { background: #ffffff; padding: 28px 22px; border-radius: 16px; width: 100%; max-width: 330px; text-align: center; border-top: 6px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
     .lock-card h2 { color: #064e3b; margin: 0 0 6px; font-size: 20px; }
-    .lock-card input {
-      width: 100%; padding: 12px; font-size: 22px; text-align: center; letter-spacing: 6px;
-      border: 2px solid #064e3b; border-radius: 8px; margin: 14px 0; font-weight: bold; box-sizing: border-box;
-    }
-    .lock-card button {
-      width: 100%; padding: 12px; background: #064e3b; color: white; border: none;
-      border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
-    }
-
+    .lock-card input { width: 100%; padding: 12px; font-size: 22px; text-align: center; letter-spacing: 6px; border: 2px solid #064e3b; border-radius: 8px; margin: 14px 0; font-weight: bold; box-sizing: border-box; }
+    .lock-card button { width: 100%; padding: 12px; background: #064e3b; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
     h2.page-title { color: #2c3e50; margin-bottom: 10px; font-size: 20px; }
     .btn-group { margin-bottom: 12px; }
     button.mode-btn { padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; margin: 5px; font-weight: bold; }
@@ -55,7 +37,7 @@
 </head>
 <body>
 
-  <!-- পাসওয়ার্ড লক স্ক্রিন -->
+  <!-- পাসওয়ার্ড লক স্ক্রিন -->
   <div id="attLockScreen">
     <div class="lock-card">
       <h2>🔐 শিক্ষক ও হাজিরা লগইন</h2>
@@ -67,7 +49,7 @@
     </div>
   </div>
 
-  <!-- মূল হাজিরা অ্যাপ (সঠিক পিন না দিলে এটি কখনোই দেখা যাবে না) -->
+  <!-- মূল হাজিরা অ্যাপ -->
   <div id="mainAttendanceApp">
     <div class="header-box">
       <img src="logo.png.png" alt="Logo" class="logo-img">
@@ -88,11 +70,37 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTPxjs9k4fNrvmrXl4_aVHHQUO1HsHd9lPfF5QeFm33V40Vr1JCwQ6tDsMjpArFwoTYg/exec";
+    // আপনার দেওয়া নতুন লিঙ্ক
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxun6ajQJK2DtCQwMvoHPR1fNGw368QROJWP4uH4a6z6wIymU_IW7pN3Kj3eNvNqS3mdA/exec";
     let currentMode = "In";
     let recentScans = {};
     let audioCtx = null;
     let scannerStarted = false;
+
+    // স্থানীয় সময় অনুযায়ী আজকের তারিখ (YYYY-MM-DD)
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // ব্রাউজারে চেক করা যে হাজিরা আগে হয়েছে কি না
+    function hasAlreadyMarkedToday(idString, mode) {
+      const storageKey = "maktab_att_" + getTodayKey();
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      return !!saved[`${idString}_${mode}`];
+    }
+
+    // হাজিরা সফল হলে ব্রাউজারে সেভ করে রাখা
+    function markAttendanceInStorage(inputStr, officialStr, mode) {
+      const storageKey = "maktab_att_" + getTodayKey();
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      if (inputStr) saved[`${inputStr}_${mode}`] = true;
+      if (officialStr) saved[`${officialStr}_${mode}`] = true;
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+    }
 
     function unlockAttendance() {
       const entered = document.getElementById('attPinInput').value.trim();
@@ -123,11 +131,11 @@
         const gain = audioCtx.createGain();
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.type = (type === 'error') ? "sawtooth" : "sine";
-        osc.frequency.setValueAtTime(type === 'scan' ? 1200 : (type === 'success' ? 1000 : 280), audioCtx.currentTime);
+        osc.type = (type === 'error') ? "sawtooth" : (type === 'warning' ? "triangle" : "sine");
+        osc.frequency.setValueAtTime(type === 'scan' ? 1200 : (type === 'success' ? 1000 : (type === 'warning' ? 520 : 280)), audioCtx.currentTime);
         gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.12);
+        osc.stop(audioCtx.currentTime + 0.14);
       } catch (e) {}
     }
 
@@ -170,17 +178,30 @@
     function processAttendance(rawId) {
       const cleanId = rawId.trim();
       if (!cleanId) return;
+
+      // ৫ সেকেন্ডের মধ্যে ডাবল স্ক্যান ঠেকানো
+      const scanKey = `${cleanId}_${currentMode}`;
       const now = Date.now();
-      if (recentScans[cleanId] && (now - recentScans[cleanId] < 5000)) return;
-      recentScans[cleanId] = now;
+      if (recentScans[scanKey] && (now - recentScans[scanKey] < 5000)) return;
+      recentScans[scanKey] = now;
+
+      // ওয়েবসাইট লেভেলে দিনে একবার চেক
+      if (hasAlreadyMarkedToday(cleanId, currentMode)) {
+        playBeep('warning');
+        speakBangla(`আজকের ${currentMode === 'In' ? 'হাজিরা' : 'ছুটি'} আগেই নেওয়া হয়েছে`);
+        setStatus('st-warn', `⚠️ আইডি ${cleanId}: আজকের ${currentMode === 'In' ? 'আগমন' : 'ছুটি'} আগেই নেওয়া হয়েছে!`);
+        return;
+      }
 
       playBeep('scan');
-      setStatus('st-scan', `⏳ আইডি ${cleanId} জমা হচ্ছে...`);
+      setStatus('st-scan', `⏳ আইডি ${cleanId} যাচাই হচ্ছে...`);
 
       fetch(`${SCRIPT_URL}?id=${encodeURIComponent(cleanId)}&mode=${currentMode}`)
         .then(res => res.json())
         .then(data => {
           if (data.success) {
+            // সফল হলে আসল আইডি এবং কার্ড নম্বর দুটোই লোকাল স্টোরেজে লক করা
+            markAttendanceInStorage(cleanId, (data.id || "").toString().trim(), currentMode);
             playBeep('success');
             if (currentMode === 'In') {
               speakBangla(`খোশ আমদেদ ${data.name}`);
@@ -190,15 +211,16 @@
               setStatus('st-out', `👋 ফি আমানিল্লাহ, ${data.name} (${data.time})`);
             }
           } else {
+            // সার্ভার যদি বলে "আগেই স্ক্যান হয়েছে"
             playBeep('warning');
-            speakBangla("আগেই স্ক্যান হয়েছে");
-            setStatus('st-warn', `⚠️ আইডি ${cleanId}: ${data.message}`);
+            speakBangla("আগেই স্ক্যান হয়েছে");
+            setStatus('st-warn', `⚠️ ${data.message}`);
           }
         })
         .catch(() => {
           playBeep('error');
-          setStatus('st-err', `❌ নেটওয়ার্ক সমস্যা! আইডি ${cleanId} আবার দিন`);
-          delete recentScans[cleanId];
+          setStatus('st-err', `❌ নেটওয়ার্ক সমস্যা! আবার চেষ্টা করুন।`);
+          delete recentScans[scanKey];
         });
     }
 
