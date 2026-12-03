@@ -36,8 +36,6 @@
   </style>
 </head>
 <body>
-
-  <!-- পাসওয়ার্ড লক স্ক্রিন -->
   <div id="attLockScreen">
     <div class="lock-card">
       <h2>🔐 শিক্ষক ও হাজিরা লগইন</h2>
@@ -45,11 +43,9 @@
       <input type="password" id="attPinInput" maxlength="6" inputmode="numeric" placeholder="••••" autofocus>
       <button type="button" onclick="unlockAttendance()">প্রবেশ করুন</button>
       <p id="attErr" style="color:#b91c1c; font-size:13px; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
-      <a href="index.html" style="display:block; margin-top:12px; font-size:13px; color:#064e3b; text-decoration:none; font-weight:bold;">← হোমপেজে ফিরে যান</a>
     </div>
   </div>
 
-  <!-- মূল হাজিরা অ্যাপ -->
   <div id="mainAttendanceApp">
     <div class="header-box">
       <img src="logo.png.png" alt="Logo" class="logo-img">
@@ -70,14 +66,12 @@
   </div>
 
   <script>
-    // আপনার দেওয়া নতুন লিঙ্ক
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxun6ajQJK2DtCQwMvoHPR1fNGw368QROJWP4uH4a6z6wIymU_IW7pN3Kj3eNvNqS3mdA/exec";
     let currentMode = "In";
     let recentScans = {};
     let audioCtx = null;
     let scannerStarted = false;
 
-    // স্থানীয় সময় অনুযায়ী আজকের তারিখ (YYYY-MM-DD)
     function getTodayKey() {
       const now = new Date();
       const y = now.getFullYear();
@@ -86,14 +80,12 @@
       return `${y}-${m}-${d}`;
     }
 
-    // ব্রাউজারে চেক করা যে হাজিরা আগে হয়েছে কি না
     function hasAlreadyMarkedToday(idString, mode) {
       const storageKey = "maktab_att_" + getTodayKey();
       const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
       return !!saved[`${idString}_${mode}`];
     }
 
-    // হাজিরা সফল হলে ব্রাউজারে সেভ করে রাখা
     function markAttendanceInStorage(inputStr, officialStr, mode) {
       const storageKey = "maktab_att_" + getTodayKey();
       const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
@@ -172,20 +164,18 @@
       if (!val) return;
       manualInput.value = "";
       manualInput.focus();
-      processAttendance(val);
+      processAttendance(val, 'manual'); // টাইপ করলে 'manual' সিগন্যাল সার্ভারে যাবে
     }
 
-    function processAttendance(rawId) {
+    function processAttendance(rawId, inputType) {
       const cleanId = rawId.trim();
       if (!cleanId) return;
 
-      // ৫ সেকেন্ডের মধ্যে ডাবল স্ক্যান ঠেকানো
       const scanKey = `${cleanId}_${currentMode}`;
       const now = Date.now();
       if (recentScans[scanKey] && (now - recentScans[scanKey] < 5000)) return;
       recentScans[scanKey] = now;
 
-      // ওয়েবসাইট লেভেলে দিনে একবার চেক
       if (hasAlreadyMarkedToday(cleanId, currentMode)) {
         playBeep('warning');
         speakBangla(`আজকের ${currentMode === 'In' ? 'হাজিরা' : 'ছুটি'} আগেই নেওয়া হয়েছে`);
@@ -196,11 +186,11 @@
       playBeep('scan');
       setStatus('st-scan', `⏳ আইডি ${cleanId} যাচাই হচ্ছে...`);
 
-      fetch(`${SCRIPT_URL}?id=${encodeURIComponent(cleanId)}&mode=${currentMode}`)
+      // type প্যারামিটার দিয়ে সার্ভারকে জানানো হচ্ছে
+      fetch(`${SCRIPT_URL}?id=${encodeURIComponent(cleanId)}&mode=${currentMode}&type=${inputType}`)
         .then(res => res.json())
         .then(data => {
           if (data.success) {
-            // সফল হলে আসল আইডি এবং কার্ড নম্বর দুটোই লোকাল স্টোরেজে লক করা
             markAttendanceInStorage(cleanId, (data.id || "").toString().trim(), currentMode);
             playBeep('success');
             if (currentMode === 'In') {
@@ -211,7 +201,6 @@
               setStatus('st-out', `👋 ফি আমানিল্লাহ, ${data.name} (${data.time})`);
             }
           } else {
-            // সার্ভার যদি বলে "আগেই স্ক্যান হয়েছে"
             playBeep('warning');
             speakBangla("আগেই স্ক্যান হয়েছে");
             setStatus('st-warn', `⚠️ ${data.message}`);
@@ -231,11 +220,19 @@
     let currentFacingMode = "environment";
 
     function startScanner() {
-      html5QrCode.start({ facingMode: currentFacingMode }, { fps: 30, qrbox: { width: 250, height: 250 } }, processAttendance)
-        .catch(() => {
-          currentFacingMode = "user";
-          html5QrCode.start({ facingMode: "user" }, { fps: 30, qrbox: { width: 250, height: 250 } }, processAttendance);
-        });
+      // স্ক্যান করলে 'qr' সিগন্যাল সার্ভারে যাবে
+      html5QrCode.start(
+        { facingMode: currentFacingMode }, 
+        { fps: 30, qrbox: { width: 250, height: 250 } }, 
+        function(decodedText) { processAttendance(decodedText, 'qr'); }
+      ).catch(() => {
+        currentFacingMode = "user";
+        html5QrCode.start(
+          { facingMode: "user" }, 
+          { fps: 30, qrbox: { width: 250, height: 250 } }, 
+          function(decodedText) { processAttendance(decodedText, 'qr'); }
+        );
+      });
     }
 
     function switchCamera() {
