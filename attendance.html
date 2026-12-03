@@ -179,14 +179,14 @@
       if (hasAlreadyMarkedToday(cleanId, currentMode)) {
         playBeep('warning');
         speakBangla(`আজকের ${currentMode === 'In' ? 'হাজিরা' : 'ছুটি'} আগেই নেওয়া হয়েছে`);
-        setStatus('st-warn', `⚠️ আইডি ${cleanId}: আজকের ${currentMode === 'In' ? 'আগমন' : 'ছুটি'} আগেই নেওয়া হয়েছে!`);
+        setStatus('st-warn', `⚠️ আইডি ${cleanId}: আজকের ${currentMode === 'In' ? 'আগমন' : 'ছুটি'} আগেই নেওয়া হয়েছে!`);
         return;
       }
 
       playBeep('scan');
       setStatus('st-scan', `⏳ আইডি ${cleanId} যাচাই হচ্ছে...`);
 
-      // type প্যারামিটার দিয়ে সার্ভারকে জানানো হচ্ছে
+      // type প্যারামিটার দিয়ে সার্ভারকে জানানো হচ্ছে
       fetch(`${SCRIPT_URL}?id=${encodeURIComponent(cleanId)}&mode=${currentMode}&type=${inputType}`)
         .then(res => res.json())
         .then(data => {
@@ -219,16 +219,27 @@
     });
     let currentFacingMode = "environment";
 
+    // নতুন HD এবং অটো-ফোকাস ক্যামেরা সেটিংস
     function startScanner() {
-      // স্ক্যান করলে 'qr' সিগন্যাল সার্ভারে যাবে
+      const cameraConfig = { 
+        facingMode: currentFacingMode,
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+        advanced: [{ focusMode: "continuous" }] 
+      };
+
       html5QrCode.start(
-        { facingMode: currentFacingMode }, 
+        cameraConfig, 
         { fps: 30, qrbox: { width: 250, height: 250 } }, 
         function(decodedText) { processAttendance(decodedText, 'qr'); }
       ).catch(() => {
         currentFacingMode = "user";
         html5QrCode.start(
-          { facingMode: "user" }, 
+          { 
+            facingMode: "user",
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          }, 
           { fps: 30, qrbox: { width: 250, height: 250 } }, 
           function(decodedText) { processAttendance(decodedText, 'qr'); }
         );
