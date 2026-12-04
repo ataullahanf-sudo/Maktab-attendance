@@ -219,30 +219,25 @@
     });
     let currentFacingMode = "environment";
 
-    // নতুন HD এবং অটো-ফোকাস ক্যামেরা সেটিংস
+    // নিরাপদ ক্যামেরা কনফিগারেশন - সব ডিভাইসে কাজ করবে
     function startScanner() {
-      const cameraConfig = { 
-        facingMode: currentFacingMode,
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-        advanced: [{ focusMode: "continuous" }] 
-      };
-
+      const config = { fps: 30, qrbox: { width: 250, height: 250 } };
+      
+      // প্রথমে পেছনের বা মেইন ক্যামেরা ট্রাই করবে
       html5QrCode.start(
-        cameraConfig, 
-        { fps: 30, qrbox: { width: 250, height: 250 } }, 
+        { facingMode: currentFacingMode }, 
+        config, 
         function(decodedText) { processAttendance(decodedText, 'qr'); }
       ).catch(() => {
+        // ফেইল করলে ল্যাপটপের ওয়েবক্যাম বা সামনের ক্যামেরা ট্রাই করবে
         currentFacingMode = "user";
         html5QrCode.start(
-          { 
-            facingMode: "user",
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          }, 
-          { fps: 30, qrbox: { width: 250, height: 250 } }, 
+          { facingMode: currentFacingMode }, 
+          config, 
           function(decodedText) { processAttendance(decodedText, 'qr'); }
-        );
+        ).catch(err => {
+          alert("ক্যামেরা ওপেন হচ্ছে না! দয়া করে চেক করুন ব্রাউজারে ক্যামেরার পারমিশন (Allow) দেওয়া আছে কি না।");
+        });
       });
     }
 
