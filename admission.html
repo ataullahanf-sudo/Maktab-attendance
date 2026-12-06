@@ -33,6 +33,7 @@
     .upi-box { font-size: 15px; font-weight: bold; color: #064e3b; background: #f1f8f5; padding: 8px 14px; border-radius: 5px; border: 1px solid #c3e6cb; display: inline-block; margin-top: 6px; }
     .pay-btn { display: inline-block; background: #5f259f; color: white; padding: 12px 28px; text-decoration: none; border-radius: 5px; font-size: 18px; font-weight: bold; margin: 10px 0 15px 0; transition: 0.2s; }
     .pay-btn:hover { background: #48197a; }
+    .note-text { font-size: 13px; color: #555; margin-top: 10px; line-height: 1.5; }
 
     /* প্রিন্ট রসিদ ডিজাইন */
     #receiptBox { display: none; padding: 20px; border: 2px solid #064e3b; border-radius: 8px; background: #fff; margin-top: 20px; }
@@ -96,18 +97,20 @@
     </div>
 
     <div class="form-row fee-group">
-      <div class="form-group"><label>ভর্তি ফি (টাকা) *</label><input type="text" id="admissionFee" required value="১০০" readonly></div>
-      <div class="form-group"><label>মাসিক ফি (টাকা) *</label><input type="text" id="monthlyFee" required value="১০০" readonly></div>
+      <div class="form-group">
+        <label>ভর্তি ফি (টাকা) *</label>
+        <input type="text" id="admissionFee" required value="১৫০" readonly>
+      </div>
     </div>
 
-    <button type="submit" id="goToPaymentBtn">পেমেন্টের ধাপে যান (মোট ২০০ টাকা)</button>
+    <button type="submit" id="goToPaymentBtn">পেমেন্টের ধাপে যান (ভর্তি ফি ১৫০ টাকা)</button>
   </form>
 
   <!-- ধাপ ২: পেমেন্ট সেকশন -->
   <div id="paymentStep">
-    <h3 style="margin-top:0; color:#064e3b;">ফি জমা দিন (মোট ২০০ টাকা)</h3>
+    <h3 style="margin-top:0; color:#064e3b;">ভর্তি ফি জমা দিন (মোট ১৫০ টাকা)</h3>
     <p style="font-size:14px; margin-bottom:12px; color:#444;">
-      অন্য ফোন দিয়ে নিচের <b>QR কোড</b> স্ক্যান করে অথবা নিজের ফোনে <b>Pay Now</b> বাটনে ক্লিক করে সরাসরি UPI অ্যাপ থেকে ২০০ টাকা পেমেন্ট করুন। প্রয়োজনে নিচে দেওয়া <b>UPI ID</b> ব্যবহার করতে পারেন।
+      অন্য ফোন দিয়ে নিচের <b>QR কোড</b> স্ক্যান করে অথবা নিজের ফোনে <b>Pay Now</b> বাটনে ক্লিক করে সরাসরি UPI অ্যাপ থেকে ১৫০ টাকা পেমেন্ট করুন। প্রয়োজনে নিচে দেওয়া <b>UPI ID</b> ব্যবহার করতে পারেন।
     </p>
 
     <div class="qr-card">
@@ -122,6 +125,10 @@
       <label>সফল পেমেন্টের স্ক্রিনশট আপলোড করুন *</label>
       <input type="file" id="paymentScreenshot" accept="image/*" required>
     </div>
+
+    <p class="note-text">
+      * মাসিক ফি পরবর্তীতে প্রযোজ্য হবে। জামা-কাপড়ের মাপ প্রতিষ্ঠানে নেওয়ার পর তার মূল্য জানানো হবে।
+    </p>
 
     <button type="button" id="finalSubmitBtn">স্ক্রিনশটসহ ফর্ম জমা দিন</button>
     <button type="button" id="backToFormBtn" class="back-btn">← ফর্মে ফিরে যান</button>
@@ -143,9 +150,11 @@
     <table class="fee-table">
       <tr><th>ফি-এর বিবরণ</th><th>টাকা</th></tr>
       <tr><td>ভর্তি ফি</td><td id="r_adm_fee"></td></tr>
-      <tr><td>মাসিক ফি (প্রথম মাস)</td><td id="r_mon_fee"></td></tr>
-      <tr><th style="text-align:right;">মোট জমা দেওয়া হয়েছে:</th><th id="r_total_fee">২০০ টাকা (Paid)</th></tr>
+      <tr><th style="text-align:right;">মোট জমা দেওয়া হয়েছে:</th><th id="r_total_fee">১৫০ টাকা (Paid)</th></tr>
     </table>
+    <p class="note-text">
+      * দ্রষ্টব্য: মাসিক ফি পরবর্তীতে নেওয়া হবে। প্রতিষ্ঠানে আসার পর জামা-কাপড়ের মাপ নিয়ে মূল্য জানিয়ে দেওয়া হবে।
+    </p>
     <div class="no-print" style="text-align:center;">
       <button onclick="window.print()" style="background:#17a2b8; width:auto; padding:10px 20px; color:white; border:none; border-radius:5px; cursor:pointer;">🖨️ রসিদ প্রিন্ট বা PDF সেভ করুন</button>
     </div>
@@ -156,7 +165,7 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzA_8qHoT2ypabx4rhEoe1rA3j92LXDQWS1-5EbPSBmVlQJbLuYoLR2WbHs1H6Y0s9zng/exec";
   const UPI_ID = "8348222242@axl";
   const PAYEE_NAME = "AL-ABRAAR NURAANI FOUNDATION";
-  const AMOUNT = 200;
+  const AMOUNT = 150;
 
   const upiLink = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${AMOUNT}&cu=INR`;
   document.getElementById('payNowBtn').href = upiLink;
@@ -204,7 +213,6 @@
   processFile('photo', 'photo');
   processFile('paymentScreenshot', 'payment');
 
-  // ধাপ ১ সাবমিট হলে খালি ঘর ব্রাউজার নিজেই দেখাবে, সব ঠিক থাকলে পেমেন্ট ধাপে যাবে
   form.addEventListener('submit', function(e) {
     e.preventDefault();
     msgBox.style.display = "none";
@@ -248,6 +256,8 @@
     backToFormBtn.disabled = true;
     msgBox.style.display = "none";
 
+    const admissionFeeVal = document.getElementById('admissionFee').value;
+
     const payload = {
       applicantName: document.getElementById('applicantName').value,
       fatherName: document.getElementById('fatherName').value,
@@ -262,8 +272,8 @@
       pin: document.getElementById('pin').value,
       phone: document.getElementById('phone').value,
       aadhar: document.getElementById('aadhar').value,
-      admissionFee: document.getElementById('admissionFee').value,
-      monthlyFee: document.getElementById('monthlyFee').value,
+      admissionFee: admissionFeeVal,
+      monthlyFee: "০",
 
       photoBase64: filesData.photo.base64 || "",
       photoMimeType: filesData.photo.mimeType || "",
@@ -288,8 +298,7 @@
         document.getElementById('r_name').innerText = payload.applicantName;
         document.getElementById('r_father').innerText = payload.fatherName;
         document.getElementById('r_class').innerText = payload.maktabClass;
-        document.getElementById('r_adm_fee').innerText = payload.admissionFee + " টাকা";
-        document.getElementById('r_mon_fee').innerText = payload.monthlyFee + " টাকা";
+        document.getElementById('r_adm_fee').innerText = admissionFeeVal + " টাকা";
 
         document.getElementById('receiptBox').style.display = "block";
       } else {
