@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ভর্তি ফর্ম - আল-আবরার নূরানী ফাউন্ডেশন</title>
+  <style>
+    body { font-family: 'Arial', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+    .form-container { max-width: 800px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 6px solid #064e3b; }
+    .header-text { text-align: center; margin-bottom: 25px; }
+    .header-text h2 { color: #064e3b; margin: 0 0 10px 0; font-size: 24px; }
+    .header-text p { color: #555; font-size: 16px; margin: 0; font-weight: bold; }
+    
+    .form-row { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+    .form-group { flex: 1; min-width: 48%; }
+    
+    label { display: block; font-weight: bold; margin-bottom: 6px; color: #333; font-size: 14px; }
+    input[type="text"], input[type="date"], input[type="tel"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 15px; }
+    input[type="file"] { width: 100%; padding: 8px; border: 1px dashed #064e3b; background: #f9fcfb; border-radius: 5px; }
+    
+    .fee-group input { background-color: #e9ecef; font-weight: bold; color: #333; }
+    
+    button { width: 100%; padding: 14px; background: #064e3b; color: white; border: none; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+    button:hover { background: #04382a; }
+    button:disabled { background: #95a5a6; cursor: not-allowed; }
+    
+    #messageBox { display: none; text-align: center; padding: 12px; margin-top: 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
+    .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="header-text">
+    <h2>আল-আবরার নূরানী ফাউন্ডেশন</h2>
+    <p>আনফী মাকতাব ভর্তি ফর্ম ২০২৬-২৭</p>
+  </div>
+
+  <form id="admissionForm">
+    <!-- Row 1 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>প্রার্থীর নাম *</label>
+        <input type="text" id="applicantName" required placeholder="ছাত্র/ছাত্রীর নাম লিখুন">
+      </div>
+      <div class="form-group">
+        <label>পাসপোর্ট ছবি আপলোড করুন * (Max 2MB)</label>
+        <input type="file" id="photo" accept="image/*" required>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>পিতা/গার্জিয়ানের নাম *</label>
+        <input type="text" id="fatherName" required>
+      </div>
+      <div class="form-group">
+        <label>মাতার নাম</label>
+        <input type="text" id="motherName">
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>জন্ম তারিখ *</label>
+        <input type="date" id="dob" required>
+      </div>
+      <div class="form-group">
+        <label>জেনারেল যোগ্যতা (বর্তমান ক্লাস) *</label>
+        <input type="text" id="generalClass" required placeholder="যেমন: ক্লাস ৪">
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>দ্বীনী যোগ্যতা (মক্তবের ক্লাস) *</label>
+        <select id="maktabClass" required>
+          <option value="">নির্বাচন করুন</option>
+          <option value="নূরানী কায়দাহ">নূরানী কায়দাহ</option>
+          <option value="মক্তব">মক্তব</option>
+          <option value="হিফযুল কুরআন">হিফযুল কুরআন</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>আধার নাম্বার *</label>
+        <input type="text" id="aadhar" required placeholder="১২ সংখ্যার আধার নাম্বার">
+      </div>
+    </div>
+
+    <!-- Row 5 (Address) -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>সাং (গ্রাম) *</label>
+        <input type="text" id="village" required>
+      </div>
+      <div class="form-group">
+        <label>পোঃ (পোস্ট অফিস) *</label>
+        <input type="text" id="po" required>
+      </div>
+    </div>
+
+    <!-- Row 6 (Address 2) -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>থানা *</label>
+        <input type="text" id="ps" required value="মন্তেশ্বর">
+      </div>
+      <div class="form-group">
+        <label>জেলা *</label>
+        <input type="text" id="district" required value="পূর্ব বর্ধমান">
+      </div>
+    </div>
+
+    <!-- Row 7 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>পিন নং *</label>
+        <input type="text" id="pin" required value="৭১৩৪২২">
+      </div>
+      <div class="form-group">
+        <label>ফোন নাম্বার *</label>
+        <input type="tel" id="phone" required placeholder="সক্রিয় মোবাইল নাম্বার">
+      </div>
+    </div>
+
+    <!-- Row 8 (Fees - Auto filled) -->
+    <div class="form-row fee-group">
+      <div class="form-group">
+        <label>ভর্তি ফি (টাকা) *</label>
+        <input type="text" id="admissionFee" required value="১০০">
+      </div>
+      <div class="form-group">
+        <label>মাসিক ফি (টাকা) *</label>
+        <input type="text" id="monthlyFee" required value="১০০">
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn">ফর্ম জমা দিন</button>
+  </form>
+  
+  <div id="messageBox"></div>
+</div>
+
+<script>
+  // 🔴 আপনার দেওয়া নতুন Web app URL নিচে সেট করে দেওয়া হয়েছে 🔴
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUutqC-fWQULTYm0Bh1wi8gLBU4uYRE5C_EYL_EnA2gC3VNUh0irwVhH03rz1aFRyddA/exec"; 
+
+  const form = document.getElementById('admissionForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const msgBox = document.getElementById('messageBox');
+  const photoInput = document.getElementById('photo');
+
+  let base64Photo = "";
+  let mimeType = "";
+  let photoName = "";
+
+  // ছবি প্রসেস করার কোড
+  photoInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if(file){
+      if(file.size > 2 * 1024 * 1024){ // 2MB Check
+        alert("দয়া করে 2MB এর ছোট ছবি আপলোড করুন।");
+        photoInput.value = "";
+        return;
+      }
+      mimeType = file.type;
+      photoName = file.name;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        base64Photo = btoa(event.target.result); // Base64 Convert
+      };
+      reader.readAsBinaryString(file);
+    }
+  });
+
+  // ফর্ম সাবমিট করার কোড
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // বাটন লোডিং স্ট্যাটাস
+    submitBtn.innerText = "অপেক্ষা করুন, ফর্ম জমা হচ্ছে...";
+    submitBtn.disabled = true;
+    msgBox.style.display = "none";
+
+    const payload = {
+      applicantName: document.getElementById('applicantName').value,
+      fatherName: document.getElementById('fatherName').value,
+      motherName: document.getElementById('motherName').value,
+      dob: document.getElementById('dob').value,
+      generalClass: document.getElementById('generalClass').value,
+      maktabClass: document.getElementById('maktabClass').value,
+      village: document.getElementById('village').value,
+      po: document.getElementById('po').value,
+      ps: document.getElementById('ps').value,
+      district: document.getElementById('district').value,
+      pin: document.getElementById('pin').value,
+      phone: document.getElementById('phone').value,
+      aadhar: document.getElementById('aadhar').value,
+      admissionFee: document.getElementById('admissionFee').value,
+      monthlyFee: document.getElementById('monthlyFee').value,
+      photoBase64: base64Photo,
+      mimeType: mimeType,
+      photoName: photoName
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        msgBox.className = "success";
+        msgBox.innerHTML = `✅ অভিনন্দন! ফর্ম সফলভাবে জমা হয়েছে।<br>ছাত্রের আইডি নম্বর: <b>${data.id}</b>`;
+        form.reset();
+        base64Photo = "";
+      } else {
+        msgBox.className = "error";
+        msgBox.innerText = "❌ সমস্যা হয়েছে: " + data.message;
+      }
+      msgBox.style.display = "block";
+      submitBtn.innerText = "ফর্ম জমা দিন";
+      submitBtn.disabled = false;
+    })
+    .catch(err => {
+      msgBox.className = "error";
+      msgBox.innerText = "❌ নেটওয়ার্ক এরর! দয়া করে ইন্টারনেট সংযোগ চেক করুন।";
+      msgBox.style.display = "block";
+      submitBtn.innerText = "ফর্ম জমা দিন";
+      submitBtn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
