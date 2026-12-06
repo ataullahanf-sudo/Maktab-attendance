@@ -100,10 +100,10 @@
       <div class="form-group"><label>মাসিক ফি (টাকা) *</label><input type="text" id="monthlyFee" required value="১০০" readonly></div>
     </div>
 
-    <button type="button" id="goToPaymentBtn">পেমেন্টের ধাপে যান (মোট ২০০ টাকা)</button>
+    <button type="submit" id="goToPaymentBtn">পেমেন্টের ধাপে যান (মোট ২০০ টাকা)</button>
   </form>
 
-  <!-- ধাপ ২: পেমেন্ট সেকশন (ফর্ম ফিলাপের পর দেখাবে) -->
+  <!-- ধাপ ২: পেমেন্ট সেকশন -->
   <div id="paymentStep">
     <h3 style="margin-top:0; color:#064e3b;">ফি জমা দিন (মোট ২০০ টাকা)</h3>
     <p style="font-size:14px; margin-bottom:12px; color:#444;">
@@ -164,7 +164,6 @@
 
   const form = document.getElementById('admissionForm');
   const paymentStep = document.getElementById('paymentStep');
-  const goToPaymentBtn = document.getElementById('goToPaymentBtn');
   const backToFormBtn = document.getElementById('backToFormBtn');
   const finalSubmitBtn = document.getElementById('finalSubmitBtn');
   const msgBox = document.getElementById('messageBox');
@@ -172,4 +171,145 @@
   let filesData = { photo: {}, payment: {} };
 
   function processFile(inputId, objKey) {
-    const fileInput =
+    const fileInput = document.getElementById(inputId);
+    fileInput.addEventListener('change', function(e) {
+      filesData[objKey] = {};
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 2 * 1024 * 1024) {
+        alert("দয়া করে 2MB এর ছোট ছবি আপলোড করুন।");
+        fileInput.value = "";
+        return;
+      }
+
+      filesData[objKey].mimeType = file.type || "image/jpeg";
+      filesData[objKey].name = file.name;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const result = event.target.result || "";
+        const commaIndex = result.indexOf(",");
+        filesData[objKey].base64 = commaIndex !== -1 ? result.slice(commaIndex + 1) : result;
+      };
+      reader.onerror = function() {
+        alert("ছবিটি পড়া যাচ্ছে না, অনুগ্রহ করে অন্য একটি ছবি নির্বাচন করুন।");
+        fileInput.value = "";
+        filesData[objKey] = {};
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  processFile('photo', 'photo');
+  processFile('paymentScreenshot', 'payment');
+
+  // ধাপ ১ সাবমিট হলে খালি ঘর ব্রাউজার নিজেই দেখাবে, সব ঠিক থাকলে পেমেন্ট ধাপে যাবে
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    msgBox.style.display = "none";
+
+    const photoInput = document.getElementById('photo');
+    if (!photoInput.files || !photoInput.files[0]) {
+      photoInput.reportValidity();
+      return;
+    }
+
+    if (!filesData.photo.base64) {
+      alert("ছবিটি লোড হচ্ছে বা পড়া যায়নি। দয়া করে ১-২ সেকেন্ড অপেক্ষা করে আবার ক্লিক করুন বা অন্য ছবি সিলেক্ট করুন।");
+      return;
+    }
+
+    form.style.display = "none";
+    paymentStep.style.display = "block";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  backToFormBtn.addEventListener('click', function() {
+    msgBox.style.display = "none";
+    paymentStep.style.display = "none";
+    form.style.display = "block";
+  });
+
+  finalSubmitBtn.addEventListener('click', function() {
+    const payInput = document.getElementById('paymentScreenshot');
+    if (!payInput.files || !payInput.files[0]) {
+      payInput.reportValidity();
+      return;
+    }
+
+    if (!filesData.payment.base64) {
+      alert("স্ক্রিনশটটি লোড হচ্ছে বা পড়া যায়নি। দয়া করে ১-২ সেকেন্ড অপেক্ষা করে আবার ক্লিক করুন।");
+      return;
+    }
+
+    finalSubmitBtn.innerText = "অপেক্ষা করুন, ফর্ম ও স্ক্রিনশট জমা হচ্ছে...";
+    finalSubmitBtn.disabled = true;
+    backToFormBtn.disabled = true;
+    msgBox.style.display = "none";
+
+    const payload = {
+      applicantName: document.getElementById('applicantName').value,
+      fatherName: document.getElementById('fatherName').value,
+      motherName: document.getElementById('motherName').value,
+      dob: document.getElementById('dob').value,
+      generalClass: document.getElementById('generalClass').value,
+      maktabClass: document.getElementById('maktabClass').value,
+      village: document.getElementById('village').value,
+      po: document.getElementById('po').value,
+      ps: document.getElementById('ps').value,
+      district: document.getElementById('district').value,
+      pin: document.getElementById('pin').value,
+      phone: document.getElementById('phone').value,
+      aadhar: document.getElementById('aadhar').value,
+      admissionFee: document.getElementById('admissionFee').value,
+      monthlyFee: document.getElementById('monthlyFee').value,
+
+      photoBase64: filesData.photo.base64 || "",
+      photoMimeType: filesData.photo.mimeType || "",
+      photoName: filesData.photo.name || "",
+
+      paymentBase64: filesData.payment.base64 || "",
+      paymentMimeType: filesData.payment.mimeType || "",
+      paymentName: filesData.payment.name || ""
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        paymentStep.style.display = "none";
+        document.querySelector('.header-text').style.display = "none";
+
+        document.getElementById('r_id').innerText = data.id;
+        document.getElementById('r_name').innerText = payload.applicantName;
+        document.getElementById('r_father').innerText = payload.fatherName;
+        document.getElementById('r_class').innerText = payload.maktabClass;
+        document.getElementById('r_adm_fee').innerText = payload.admissionFee + " টাকা";
+        document.getElementById('r_mon_fee').innerText = payload.monthlyFee + " টাকা";
+
+        document.getElementById('receiptBox').style.display = "block";
+      } else {
+        msgBox.className = "error";
+        msgBox.innerText = "❌ সমস্যা হয়েছে: " + data.message;
+        msgBox.style.display = "block";
+        finalSubmitBtn.innerText = "স্ক্রিনশটসহ ফর্ম জমা দিন";
+        finalSubmitBtn.disabled = false;
+        backToFormBtn.disabled = false;
+      }
+    })
+    .catch(err => {
+      msgBox.className = "error";
+      msgBox.innerText = "❌ নেটওয়ার্ক এরর! দয়া করে ইন্টারনেট সংযোগ চেক করুন।";
+      msgBox.style.display = "block";
+      finalSubmitBtn.innerText = "স্ক্রিনশটসহ ফর্ম জমা দিন";
+      finalSubmitBtn.disabled = false;
+      backToFormBtn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
