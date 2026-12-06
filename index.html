@@ -32,12 +32,20 @@
     .lock-btn { background: var(--gold-light) !important; color: #92400e !important; border: 1px solid var(--gold) !important; }
     .lang-btn { background: #ecfdf5 !important; color: #065f46 !important; border: 1px solid #059669 !important; font-weight: 700 !important; }
 
-    .hero { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); color: white; padding: 45px 20px; text-align: center; border-bottom: 4px solid var(--gold); }
-    .bismillah { font-size: 22px; color: #fde68a; margin-bottom: 8px; }
-    .hero h2 { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
-    .hero p { font-size: 16px; color: #d1fae5; max-width: 700px; margin: 0 auto 20px; }
-    .hero-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .hero-badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(253,230,138,0.4); padding: 5px 14px; border-radius: 20px; font-size: 14px; color: #fef3c7; }
+    /* ওয়েবসাইটের একদম ওপরের ব্যানার স্টাইল */
+    .top-banner-section {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 15px;
+    }
+    .top-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
 
     .ticker-wrap { background: #fffbeb; border-bottom: 1px solid #fde68a; display: flex; align-items: center; max-width: 1180px; margin: 15px auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .ticker-title { background: #b91c1c; color: white; padding: 8px 15px; font-weight: 700; font-size: 14px; white-space: nowrap; }
@@ -108,18 +116,9 @@
     </div>
   </header>
 
-  <section class="hero" id="about">
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-    <h2 data-bn="আল-আবরার নূরানী ফাউন্ডেশন" data-en="AL-ABRAAR NURAANI FOUNDATION">আল-আবরার নূরানী ফাউন্ডেশন</h2>
-    <p data-bn="আদর্শ ও নৈতিক শিক্ষার এক বিশ্বস্ত প্রতিষ্ঠান — মিরপুর, পোঃ খন্দ্রাপারুলিয়া, পূর্ব বর্ধমান, পশ্চিমবঙ্গ (ভারত)"
-       data-en="A trusted institution for moral and Islamic education — Mirpur, PO: Khandraparulia, Purba Bardhaman, West Bengal (India)">
-       আদর্শ ও নৈতিক শিক্ষার এক বিশ্বস্ত প্রতিষ্ঠান — মিরপুর, পোঃ খন্দ্রাপারুলিয়া, পূর্ব বর্ধমান, পশ্চিমবঙ্গ (ভারত)
-    </p>
-    <div class="hero-badges">
-      <span class="hero-badge" data-bn="📖 নূরানী ও মক্তব বিভাগ" data-en="📖 Nuraani & Maktab">📖 নূরানী ও মক্তব বিভাগ</span>
-      <span class="hero-badge" data-bn="🕌 হিফজুল কুরআন" data-en="🕌 Hifzul Quran">🕌 হিফজুল কুরআন</span>
-      <span class="hero-badge" data-bn="🎓 আধুনিক সাধারণ শিক্ষা" data-en="🎓 Modern General Education">🎓 আধুনিক সাধারণ শিক্ষা</span>
-    </div>
+  <!-- হেডিং-এর ঠিক নিচে আপনার মূল ব্যানার ছবি -->
+  <section class="top-banner-section" id="about">
+    <img src="banner.jpg" alt="Al-Abraar Nuraani Foundation Banner" class="top-banner-img">
   </section>
 
   <div class="container" id="noticeSection" style="margin-top: 15px; margin-bottom: 0;">
