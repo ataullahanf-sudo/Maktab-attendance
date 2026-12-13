@@ -278,13 +278,13 @@
       <!-- ট্যাব ২: ইসলামিক ডিজিটাল লাইব্রেরি -->
       <div class="tab-panel active" id="tab-library">
         <div class="lib-controls">
-          <input type="text" id="bookSearchInput" placeholder="বইয়ের নাম খুঁজুন..." oninput="renderBooks()">
+          <input type="text" id="bookSearchInput" placeholder="বইয়ের নাম খুঁজুন..." oninput="renderBooks()">
           <select id="bookCatSelect" onchange="renderBooks()">
             <option value="all">সকল বিভাগ</option>
             <option value="কুরআন">কুরআন</option>
             <option value="হাদিস">হাদিস</option>
             <option value="ফিকহ">ফিকহ</option>
-            <option value="দোয়া ও শিক্ষামূলক">দোয়া ও শিক্ষামূলক</option>
+            <option value="দোয়া ও শিক্ষামূলক">দোয়া ও শিক্ষামূলক</option>
           </select>
         </div>
         <div class="book-grid" id="booksContainer"></div>
@@ -377,12 +377,12 @@
   <div class="admin-backdrop" id="adminBackdrop">
     <div class="admin-modal">
       <div class="admin-head">
-        <h3>⚙️ অ্যাডমিন প্যানেল (কোডিং ছাড়া সাইট ম্যানেজার)</h3>
+        <h3>⚙️ অ্যাডমিন প্যানেল (কোডিং ছাড়া সাইট ম্যানেজার)</h3>
         <button type="button" class="btn-sm btn-close" onclick="closeAdminModal()">✕ বন্ধ</button>
       </div>
 
       <div class="info-banner">
-        💡 <strong>ব্যবহারের নিয়ম:</strong> নিচে যেকোনো পরিবর্তন করে <strong>"সেভ করুন"</strong> চাপলেই সাথে সাথে ওয়েবসাইটে দেখাবে। আর সবার মোবাইলে স্থায়ীভাবে দেখাতে একদম নিচের <strong>"⬇️ আপডেটেড index.html ডাউনলোড করুন"</strong> বাটনে ক্লিক করে ফাইলটি GitHub-এ আপলোড করে দিন।
+        💡 <strong>ব্যবহারের নিয়ম:</strong> নিচে যেকোনো পরিবর্তন করে <strong>"সেভ করুন"</strong> চাপলেই সাথে সাথে ওয়েবসাইটে দেখাবে। আর সবার মোবাইলে স্থায়ীভাবে দেখাতে একদম নিচের <strong>"⬇️ আপডেটেড index.html ডাউনলোড করুন"</strong> বাটনে ক্লিক করে ফাইলটি GitHub-এ আপলোড করে দিন।
       </div>
 
       <div class="admin-tabs">
@@ -432,17 +432,17 @@
 
       <!-- অ্যাডমিন ট্যাব ২: লাইব্রেরি -->
       <div class="admin-pane" id="adm-books">
-        <div class="form-row"><label>বইয়ের নাম</label><input type="text" id="newBookTitle" placeholder="যেমন: নূরানী কায়দা"></div>
+        <div class="form-row"><label>বইয়ের নাম</label><input type="text" id="newBookTitle" placeholder="যেমন: নূরানী কায়দা"></div>
         <div class="form-row">
           <label>বিভাগ</label>
           <select id="newBookCat">
             <option value="কুরআন">কুরআন</option>
             <option value="হাদিস">হাদিস</option>
             <option value="ফিকহ">ফিকহ</option>
-            <option value="দোয়া ও শিক্ষামূলক">দোয়া ও শিক্ষামূলক</option>
+            <option value="দোয়া ও শিক্ষামূলক">দোয়া ও শিক্ষামূলক</option>
           </select>
         </div>
-        <div class="form-row"><label>বইয়ের PDF / ড্রাইভ লিংক</label><input type="url" id="newBookUrl" placeholder="https://drive.google.com/..."></div>
+        <div class="form-row"><label>বইয়ের PDF / ড্রাইভ লিংক</label><input type="url" id="newBookUrl" placeholder="https://drive.google.com/..."></div>
         <button type="button" class="btn-submit" onclick="addNewBook()">➕ বই যুক্ত করুন</button>
         <div id="admBooksList" style="margin-top: 14px;"></div>
       </div>
@@ -450,7 +450,7 @@
       <!-- অ্যাডমিন ট্যাব ৩: দৈনন্দিন গাইড -->
       <div class="admin-pane" id="adm-guides">
         <div class="form-row"><label>গাইডের শিরোনাম</label><input type="text" id="newGuideTitle" placeholder="যেমন: অজুর ফরজ ও সুন্নত"></div>
-        <div class="form-row"><label>বিস্তারিত নিয়ম</label><textarea id="newGuideBody" rows="3" placeholder="নিয়ম ও মাসআলা লিখুন..."></textarea></div>
+        <div class="form-row"><label>বিস্তারিত নিয়ম</label><textarea id="newGuideBody" rows="3" placeholder="নিয়ম ও মাসআলা লিখুন..."></textarea></div>
         <button type="button" class="btn-submit" onclick="addNewGuide()">➕ গাইড যুক্ত করুন</button>
         <div id="admGuidesList" style="margin-top: 14px;"></div>
       </div>
@@ -468,7 +468,7 @@
     </div>
   </div>
 
-  <!-- স্থায়ী ডেটা স্টোর (ডাউনলোড করার সময় এখানেই সব আপডেট সেভ হয়ে যায়) -->
+  <!-- স্থায়ী ডেটা স্টোর (ডাউনলোড করার সময় এখানেই সব আপডেট সেভ হয়ে যায়) -->
   <script id="site-data-store" type="application/json">
 {
   "noticeBn": "২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে 'অনলাইন ভর্তি' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।",
@@ -478,20 +478,20 @@
   "hadithRefBn": "— সহীহ বুখারী (৫০২৭)",
   "hadithRefEn": "— Sahih al-Bukhari (5027)",
   "videos": [
-    { "title": "বার্ষিক কুরআন তিলাওয়াত ও ইসলামিক অনুষ্ঠান", "url": "https://www.youtube.com" },
-    { "title": "ছাত্রদের ইসলামিক গজল ও হামদ-নাত", "url": "https://www.youtube.com" },
+    { "title": "সুললিত কণ্ঠে পবিত্র কুরআন তিলাওয়াত — ক্বারী মুজিবুর রহমান সাহেব", "url": "https://youtu.be/pDpHgDFOoHQ" },
+    { "title": "হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন", "url": "https://youtu.be/5YtbKAzU5zc" },
     { "title": "অভিভাবক সমাবেশ ও পুরস্কার বিতরণী", "url": "https://www.youtube.com" }
   ],
   "books": [
     { "title": "নূরানী কায়দা ও সহীহ তিলাওয়াত গাইড", "cat": "কুরআন", "url": "#about" },
     { "title": "রিয়াদুস সালেহীন — নির্বাচিত হাদিস সংকলন", "cat": "হাদিস", "url": "#about" },
     { "title": "তাহারাত ও সালাত — সহজ ফিকহ নির্দেশিকা", "cat": "ফিকহ", "url": "#about" },
-    { "title": "হিসনুল মুসলিম — দৈনন্দিন মাসনুন দোয়া", "cat": "দোয়া ও শিক্ষামূলক", "url": "#about" }
+    { "title": "হিসনুল মুসলিম — দৈনন্দিন মাসনুন দোয়া", "cat": "দোয়া ও শিক্ষামূলক", "url": "#about" }
   ],
   "guides": [
-    { "title": "অজুর ফরজ ও সুন্নতসমূহ", "body": "অজুর চারটি ফরজ: ১. মুখমণ্ডল ধোয়া, ২. উভয় হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা, ৪. উভয় পা টাখনুসহ ধোয়া। শুরুতে বিসমিল্লাহ বলা ও ধারাবাহিকতা রক্ষা করা সুন্নত।" },
-    { "title": "পাঁচ ওয়াক্ত নামাজের প্রস্তুতি ও ফরজসমূহ", "body": "ওয়াক্ত শুরু হওয়ার পর পবিত্রতা অর্জন করে সতর ঢেকে কিবলামুখী হয়ে একাগ্রতার সাথে নামাজ আদায় করতে হবে।" },
-    { "title": "দৈনন্দিন সুন্নত ও আদব", "body": "ঘুম থেকে ওঠা, খাওয়া-দাওয়া, ঘরে প্রবেশ ও বের হওয়ার সময় সালাম ও মাসনুন দোয়া পড়ার অভ্যাস গড়ে তুলুন।" }
+    { "title": "অজুর ফরজ ও সুন্নতসমূহ", "body": "অজুর চারটি ফরজ: ১. মুখমণ্ডল ধোয়া, ২. উভয় হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা, ৪. উভয় পা টাখনুসহ ধোয়া। শুরুতে বিসমিল্লাহ বলা ও ধারাবাহিকতা রক্ষা করা সুন্নত।" },
+    { "title": "পাঁচ ওয়াক্ত নামাজের প্রস্তুতি ও ফরজসমূহ", "body": "ওয়াক্ত শুরু হওয়ার পর পবিত্রতা অর্জন করে সতর ঢেকে কিবলামুখী হয়ে একাগ্রতার সাথে নামাজ আদায় করতে হবে।" },
+    { "title": "দৈনন্দিন সুন্নত ও আদব", "body": "ঘুম থেকে ওঠা, খাওয়া-দাওয়া, ঘরে প্রবেশ ও বের হওয়ার সময় সালাম ও মাসনুন দোয়া পড়ার অভ্যাস গড়ে তুলুন।" }
   ],
   "qas": [
     { "q": "ফাউন্ডেশনে নতুন ভর্তির জন্য কী কী কাগজপত্র লাগে?", "a": "ছাত্র/ছাত্রীর জন্ম শংসাপত্র বা আধার কার্ডের কপি, ২ কপি পাসপোর্ট সাইজ ছবি এবং অভিভাবকের মোবাইল নম্বর।" }
@@ -501,7 +501,7 @@
 
   <script>
     var ADMIN_PIN = "2242";
-    var STORAGE_KEY = "alabraar_site_data_v2";
+    var STORAGE_KEY = "alabraar_site_data_v3";
     var currentLang = localStorage.getItem("alabraar_lang") || "bn";
     var siteData = loadSiteData();
 
@@ -531,12 +531,12 @@
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, function(m) {
-        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
+        return ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" })[m];
       });
     }
 
     function escapeAttr(str) {
-      return String(str || "").replace(/"/g, "&quot;");
+      return String(str || "").replace(/"/g, """);
     }
 
     function renderAll() {
@@ -569,14 +569,14 @@
 
       var container = document.getElementById("booksContainer");
       if (!list.length) {
-        container.innerHTML = '<p style="color:#6b7280;">কোনো বই পাওয়া যায়নি।</p>';
+        container.innerHTML = '<p style="color:#6b7280;">কোনো বই পাওয়া যায়নি।</p>';
         return;
       }
       container.innerHTML = list.map(function(b) {
         return '<div class="book-card">' +
           '<div><span class="book-cat">' + escapeHtml(b.cat) + '</span>' +
           '<div class="book-title">' + escapeHtml(b.title) + '</div></div>' +
-          '<a href="' + escapeAttr(b.url) + '" target="_blank" class="book-link">বই খুলুন / পড়ুন</a></div>';
+          '<a href="' + escapeAttr(b.url) + '" target="_blank" class="book-link">বই খুলুন / পড়ুন</a></div>';
       }).join("");
     }
 
@@ -620,7 +620,7 @@
       if (panel) panel.classList.add("active");
     }
 
-    // প্রশ্ন সরাসরি আপনার দ্বিতীয় WhatsApp নম্বর (8630860305)-এ পাঠাবে
+    // প্রশ্ন সরাসরি আপনার দ্বিতীয় WhatsApp নম্বর (8630860305)-এ পাঠাবে
     function submitMasalaQuestion(e) {
       e.preventDefault();
       var name = (document.getElementById("askerName").value || "একজন দর্শক").trim();
@@ -700,92 +700,8 @@
         { title: document.getElementById("admVidTitle3").value.trim(), url: document.getElementById("admVidLink3").value.trim() }
       ];
       persistSiteData();
-      document.getElementById("adminMsg").textContent = "✅ সেভ হয়েছে এবং ওয়েবসাইটে সাথে সাথে আপডেট হয়ে গেছে!";
+      document.getElementById("adminMsg").textContent = "✅ সেভ হয়েছে এবং ওয়েবসাইটে সাথে সাথে আপডেট হয়ে গেছে!";
     }
 
     function renderAdminLists() {
-      document.getElementById("admBooksList").innerHTML = (siteData.books || []).map(function(b, i) {
-        return '<div class="admin-list-item"><span><strong>[' + escapeHtml(b.cat) + ']</strong> ' + escapeHtml(b.title) + '</span>' +
-          '<button type="button" class="btn-danger" onclick="deleteItem(\'books\',' + i + ')">মুছুন</button></div>';
-      }).join("");
-
-      document.getElementById("admGuidesList").innerHTML = (siteData.guides || []).map(function(g, i) {
-        return '<div class="admin-list-item"><span>' + escapeHtml(g.title) + '</span>' +
-          '<button type="button" class="btn-danger" onclick="deleteItem(\'guides\',' + i + ')">মুছুন</button></div>';
-      }).join("");
-
-      document.getElementById("admQaList").innerHTML = (siteData.qas || []).map(function(q, i) {
-        return '<div class="admin-list-item"><span>' + escapeHtml(q.q) + '</span>' +
-          '<button type="button" class="btn-danger" onclick="deleteItem(\'qas\',' + i + ')">মুছুন</button></div>';
-      }).join("");
-    }
-
-    function deleteItem(key, idx) {
-      siteData[key].splice(idx, 1);
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "🗑️ মুছে ফেলা হয়েছে।";
-    }
-
-    function addNewBook() {
-      var title = document.getElementById("newBookTitle").value.trim();
-      var cat = document.getElementById("newBookCat").value;
-      var url = document.getElementById("newBookUrl").value.trim() || "#about";
-      if (!title) return;
-      siteData.books.unshift({ title: title, cat: cat, url: url });
-      document.getElementById("newBookTitle").value = "";
-      document.getElementById("newBookUrl").value = "";
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "✅ নতুন বই যুক্ত হয়েছে!";
-    }
-
-    function addNewGuide() {
-      var title = document.getElementById("newGuideTitle").value.trim();
-      var body = document.getElementById("newGuideBody").value.trim();
-      if (!title || !body) return;
-      siteData.guides.unshift({ title: title, body: body });
-      document.getElementById("newGuideTitle").value = "";
-      document.getElementById("newGuideBody").value = "";
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "✅ নতুন দৈনন্দিন গাইড যুক্ত হয়েছে!";
-    }
-
-    function addNewQA() {
-      var q = document.getElementById("newQaQ").value.trim();
-      var a = document.getElementById("newQaA").value.trim();
-      if (!q || !a) return;
-      siteData.qas.unshift({ q: q, a: a });
-      document.getElementById("newQaQ").value = "";
-      document.getElementById("newQaA").value = "";
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "✅ নতুন মাসআলা প্রকাশ হয়েছে!";
-    }
-
-    // কোডিং ছাড়া স্থায়ীভাবে সবার জন্য আপডেটেড index.html ডাউনলোড করা
-    function downloadUpdatedHtml() {
-      closeAdminModal();
-      var clone = document.documentElement.cloneNode(true);
-      var store = clone.querySelector("#site-data-store");
-      if (store) {
-        store.textContent = "\n" + JSON.stringify(siteData, null, 2) + "\n  ";
-      }
-      var hub = clone.querySelector("#islamicHub");
-      if (hub) hub.classList.remove("open");
-      var htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
-      var blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-      applyLanguage(currentLang);
-    });
-  </script>
-</body>
-</html>
+      document.getElementById("admBooksList").innerHTML = (siteData.books ||
