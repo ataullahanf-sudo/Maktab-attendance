@@ -67,7 +67,7 @@
     .card-amber { background: linear-gradient(135deg, #d97706, #b45309); }
     .card-teal { background: linear-gradient(135deg, #0f766e, #064e3b); border: 2px solid var(--gold); }
 
-    /* ইসলামিক রিসোর্স ও মাসআলা হাব (পাবলিক ভিউ) */
+    /* ইসলামিক রিসোর্স ও মাসআলা হাব */
     .islamic-hub {
       display: none; background: #ffffff; border: 2px solid var(--gold);
       border-radius: 16px; padding: 22px; margin-bottom: 35px;
@@ -166,12 +166,12 @@
     .hadith-ref { font-size: 14px; color: var(--primary); font-weight: 700; }
 
     .tv-box { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
     .video-card { background: #f9fafb; border-radius: 10px; overflow: hidden; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; display: block; transition: transform 0.2s; }
     .video-card:hover { transform: translateY(-2px); }
-    .video-thumb { width: 100%; height: 115px; background: #064e3b; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; background-size: cover; background-position: center; position: relative; }
-    .video-play-badge { background: rgba(0,0,0,0.65); color: #fff; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .video-title { padding: 8px 10px; font-size: 13px; font-weight: 600; color: #1f2937; }
+    .video-thumb { width: 100%; height: 130px; background: #064e3b; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; background-size: cover; background-position: center; position: relative; }
+    .video-play-badge { background: rgba(0,0,0,0.65); color: #fff; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .video-title { padding: 10px; font-size: 13.5px; font-weight: 600; color: #1f2937; }
 
     /* ফুটার */
     footer { background: #022c22; color: #ecfdf5; padding: 30px 15px 15px; border-top: 4px solid var(--gold); }
@@ -209,7 +209,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <img src="logo.png.png" alt="Logo">
+        <img src="logo.png.png" alt="Logo" onerror="this.style.display='none'">
         <div class="brand-text">
           <h1 data-bn="আল-আবরার নূরানী ফাউন্ডেশন" data-en="AL-ABRAAR NURAANI FOUNDATION">আল-আবরার নূরানী ফাউন্ডেশন</h1>
           <span data-bn="মিরপুর, খন্দ্রাপারুলিয়া, পূর্ব বর্ধমান" data-en="Mirpur, Khandraparulia, Purba Bardhaman">মিরপুর, খন্দ্রাপারুলিয়া, পূর্ব বর্ধমান</span>
@@ -227,13 +227,13 @@
   </header>
 
   <section class="top-banner-section" id="about">
-    <img src="banner.jpg.png" alt="Al-Abraar Nuraani Foundation Banner" class="top-banner-img">
+    <img src="banner.jpg.png" alt="Al-Abraar Nuraani Foundation Banner" class="top-banner-img" onerror="this.style.display='none'">
   </section>
 
   <div class="container" id="noticeSection" style="margin-top: 15px; margin-bottom: 0;">
     <div class="ticker-wrap">
       <div class="ticker-title" data-bn="📢 জরুরি নোটিশ" data-en="📢 Latest Notice">📢 জরুরি নোটিশ</div>
-      <marquee class="ticker-text" id="liveNoticeText" behavior="scroll" direction="left"></marquee>
+      <marquee class="ticker-text" id="liveNoticeText" behavior="scroll" direction="left">২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে 'অনলাইন ভর্তি' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।</marquee>
     </div>
   </div>
 
@@ -262,7 +262,7 @@
       </button>
     </div>
 
-    <!-- ইসলামিক রিসোর্স ও মাসআলা কেন্দ্র (২, ৩ ও ৪ নম্বর ফিচার) -->
+    <!-- ইসলামিক রিসোর্স ও মাসআলা কেন্দ্র -->
     <section class="islamic-hub" id="islamicHub">
       <div class="hub-header">
         <h3 data-bn="🕌 ইসলামিক রিসোর্স ও মাসআলা কেন্দ্র" data-en="🕌 Islamic Resource & Masala Hub">🕌 ইসলামিক রিসোর্স ও মাসআলা কেন্দ্র</h3>
@@ -275,7 +275,6 @@
         <button type="button" class="hub-tab-btn" onclick="switchHubTab('tab-qa', this)" data-bn="❓ ৪. প্রশ্নোত্তর ও মাসআলা" data-en="❓ 4. Q&A & Masala">❓ ৪. প্রশ্নোত্তর ও মাসআলা</button>
       </div>
 
-      <!-- ট্যাব ২: ইসলামিক ডিজিটাল লাইব্রেরি -->
       <div class="tab-panel active" id="tab-library">
         <div class="lib-controls">
           <input type="text" id="bookSearchInput" placeholder="বইয়ের নাম খুঁজুন..." oninput="renderBooks()">
@@ -290,12 +289,10 @@
         <div class="book-grid" id="booksContainer"></div>
       </div>
 
-      <!-- ট্যাব ৩: দৈনন্দিন ইসলামিক গাইড -->
       <div class="tab-panel" id="tab-guide">
         <div class="guide-list" id="guidesContainer"></div>
       </div>
 
-      <!-- ট্যাব ৪: প্রশ্নোত্তর ও মাসআলা -->
       <div class="tab-panel" id="tab-qa">
         <div class="qa-grid">
           <div>
@@ -325,13 +322,22 @@
     <div class="split-grid">
       <div class="hadith-box">
         <h3 style="color: var(--primary); font-size: 20px;" data-bn="📖 আজকের হাদিস" data-en="📖 Hadith of the Day">📖 আজকের হাদিস</h3>
-        <div class="hadith-quote" id="dailyHadithText"></div>
-        <div class="hadith-ref" id="dailyHadithRef"></div>
+        <div class="hadith-quote" id="dailyHadithText">“তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে নিজে কুরআন শিক্ষা করে এবং অন্যকে তা শিক্ষা দেয়।”</div>
+        <div class="hadith-ref" id="dailyHadithRef">— সহীহ বুখারী (৫০২৭)</div>
       </div>
 
       <div class="tv-box">
         <h3 style="color: var(--primary); font-size: 20px;" data-bn="🎥 ফাউন্ডেশন টিভি ও অনুষ্ঠান" data-en="🎥 Foundation TV & Events">🎥 ফাউন্ডেশন টিভি ও অনুষ্ঠান</h3>
-        <div class="video-grid" id="videoGridContainer"></div>
+        <div class="video-grid" id="videoGridContainer">
+          <a href="https://youtu.be/pDpHgDFOoHQ" target="_blank" class="video-card">
+            <div class="video-thumb" style="background-image:url('https://img.youtube.com/vi/pDpHgDFOoHQ/hqdefault.jpg');"><div class="video-play-badge">▶</div></div>
+            <div class="video-title">সুললিত কণ্ঠে পবিত্র কুরআন তিলাওয়াত — ক্বারী মুজিবুর রহমান সাহেব</div>
+          </a>
+          <a href="https://youtu.be/5YtbKAzU5zc" target="_blank" class="video-card">
+            <div class="video-thumb" style="background-image:url('https://img.youtube.com/vi/5YtbKAzU5zc/hqdefault.jpg');"><div class="video-play-badge">▶</div></div>
+            <div class="video-title">হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন</div>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -367,7 +373,6 @@
       </div>
     </div>
 
-    <!-- ফুটারে ডাবল ক্লিক করলে পিন-সুরক্ষিত অ্যাডমিন প্যানেল খুলবে -->
     <div class="copyright" ondblclick="requestAdminAccess()" title="Admin">
       © ২০২৬ <span data-bn="আল-আবরার নূরানী ফাউন্ডেশন" data-en="Al-Abraar Nuraani Foundation">আল-আবরার নূরানী ফাউন্ডেশন</span> — <span data-bn="সর্বস্বত্ব সংরক্ষিত।" data-en="All Rights Reserved.">সর্বস্বত্ব সংরক্ষিত।</span>
     </div>
@@ -382,7 +387,7 @@
       </div>
 
       <div class="info-banner">
-        💡 <strong>ব্যবহারের নিয়ম:</strong> নিচে যেকোনো পরিবর্তন করে <strong>"সেভ করুন"</strong> চাপলেই সাথে সাথে ওয়েবসাইটে দেখাবে। আর সবার মোবাইলে স্থায়ীভাবে দেখাতে একদম নিচের <strong>"⬇️ আপডেটেড index.html ডাউনলোড করুন"</strong> বাটনে ক্লিক করে ফাইলটি GitHub-এ আপলোড করে দিন।
+        💡 <strong>ব্যবহারের নিয়ম:</strong> নিচে যেকোনো পরিবর্তন করে <strong>"সেভ করুন"</strong> চাপলেই সাথে সাথে ওয়েবসাইটে দেখাবে। আর সবার মোবাইলে স্থায়ীভাবে দেখাতে একদম নিচের <strong>"⬇️ সবার জন্য আপডেটেড index.html ডাউনলোড করুন"</strong> বাটনে ক্লিক করে ফাইলটি GitHub-এ আপলোড করে দিন।
       </div>
 
       <div class="admin-tabs">
@@ -392,7 +397,6 @@
         <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-qa', this)">❓ প্রশ্নোত্তর ও মাসআলা</button>
       </div>
 
-      <!-- অ্যাডমিন ট্যাব ১: নোটিশ, হাদিস ও ভিডিও -->
       <div class="admin-pane active" id="adm-general">
         <div class="form-row">
           <label>জরুরি নোটিশ (বাংলা)</label>
@@ -415,22 +419,21 @@
         <div class="form-row">
           <label>ভিডিও ১ নাম ও ইউটিউব লিংক</label>
           <input type="text" id="admVidTitle1" placeholder="ভিডিও ১ নাম" style="margin-bottom:5px;">
-          <input type="url" id="admVidLink1" placeholder="https://www.youtube.com/watch?v=...">
+          <input type="url" id="admVidLink1" placeholder="https://youtu.be/...">
         </div>
         <div class="form-row">
           <label>ভিডিও ২ নাম ও ইউটিউব লিংক</label>
           <input type="text" id="admVidTitle2" placeholder="ভিডিও ২ নাম" style="margin-bottom:5px;">
-          <input type="url" id="admVidLink2" placeholder="https://www.youtube.com/watch?v=...">
+          <input type="url" id="admVidLink2" placeholder="https://youtu.be/...">
         </div>
         <div class="form-row">
-          <label>ভিডিও ৩ নাম ও ইউটিউব লিংক</label>
+          <label>ভিডিও ৩ নাম ও ইউটিউব লিংক (ঐচ্ছিক)</label>
           <input type="text" id="admVidTitle3" placeholder="ভিডিও ৩ নাম" style="margin-bottom:5px;">
-          <input type="url" id="admVidLink3" placeholder="https://www.youtube.com/watch?v=...">
+          <input type="url" id="admVidLink3" placeholder="https://youtu.be/...">
         </div>
         <button type="button" class="btn-submit" onclick="saveGeneralAdmin()">💾 সেভ করুন ও লাইভ দেখুন</button>
       </div>
 
-      <!-- অ্যাডমিন ট্যাব ২: লাইব্রেরি -->
       <div class="admin-pane" id="adm-books">
         <div class="form-row"><label>বইয়ের নাম</label><input type="text" id="newBookTitle" placeholder="যেমন: নূরানী কায়দা"></div>
         <div class="form-row">
@@ -447,7 +450,6 @@
         <div id="admBooksList" style="margin-top: 14px;"></div>
       </div>
 
-      <!-- অ্যাডমিন ট্যাব ৩: দৈনন্দিন গাইড -->
       <div class="admin-pane" id="adm-guides">
         <div class="form-row"><label>গাইডের শিরোনাম</label><input type="text" id="newGuideTitle" placeholder="যেমন: অজুর ফরজ ও সুন্নত"></div>
         <div class="form-row"><label>বিস্তারিত নিয়ম</label><textarea id="newGuideBody" rows="3" placeholder="নিয়ম ও মাসআলা লিখুন..."></textarea></div>
@@ -455,7 +457,6 @@
         <div id="admGuidesList" style="margin-top: 14px;"></div>
       </div>
 
-      <!-- অ্যাডমিন ট্যাব ৪: প্রশ্নোত্তর ও মাসআলা -->
       <div class="admin-pane" id="adm-qa">
         <div class="form-row"><label>প্রশ্ন</label><input type="text" id="newQaQ" placeholder="প্রশ্ন লিখুন"></div>
         <div class="form-row"><label>উত্তর / মাসআলা</label><textarea id="newQaA" rows="3" placeholder="সঠিক উত্তর লিখুন..."></textarea></div>
@@ -468,7 +469,7 @@
     </div>
   </div>
 
-  <!-- স্থায়ী ডেটা স্টোর (ডাউনলোড করার সময় এখানেই সব আপডেট সেভ হয়ে যায়) -->
+  <!-- স্থায়ী ডেটা স্টোর -->
   <script id="site-data-store" type="application/json">
 {
   "noticeBn": "২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে 'অনলাইন ভর্তি' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।",
@@ -479,8 +480,7 @@
   "hadithRefEn": "— Sahih al-Bukhari (5027)",
   "videos": [
     { "title": "সুললিত কণ্ঠে পবিত্র কুরআন তিলাওয়াত — ক্বারী মুজিবুর রহমান সাহেব", "url": "https://youtu.be/pDpHgDFOoHQ" },
-    { "title": "হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন", "url": "https://youtu.be/5YtbKAzU5zc" },
-    { "title": "অভিভাবক সমাবেশ ও পুরস্কার বিতরণী", "url": "https://www.youtube.com" }
+    { "title": "হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন", "url": "https://youtu.be/5YtbKAzU5zc" }
   ],
   "books": [
     { "title": "নূরানী কায়দা ও সহীহ তিলাওয়াত গাইড", "cat": "কুরআন", "url": "#about" },
@@ -501,7 +501,7 @@
 
   <script>
     var ADMIN_PIN = "2242";
-    var STORAGE_KEY = "alabraar_site_data_v3";
+    var STORAGE_KEY = "alabraar_site_data_v4";
     var currentLang = localStorage.getItem("alabraar_lang") || "bn";
     var siteData = loadSiteData();
 
@@ -531,12 +531,12 @@
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, function(m) {
-        return ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" })[m];
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
       });
     }
 
     function escapeAttr(str) {
-      return String(str || "").replace(/"/g, """);
+      return String(str || "").replace(/"/g, "&quot;");
     }
 
     function renderAll() {
@@ -544,14 +544,17 @@
       document.getElementById("dailyHadithText").textContent = (currentLang === "en" && siteData.hadithEn) ? siteData.hadithEn : siteData.hadithBn;
       document.getElementById("dailyHadithRef").textContent = (currentLang === "en" && siteData.hadithRefEn) ? siteData.hadithRefEn : siteData.hadithRefBn;
 
-      var vHtml = (siteData.videos || []).map(function(v) {
+      var activeVideos = (siteData.videos || []).filter(function(v) { return v && v.url && v.title; });
+      var vHtml = activeVideos.map(function(v) {
         var thumb = getYoutubeThumb(v.url);
         var thumbStyle = thumb ? ' style="background-image:url(\'' + thumb + '\');"' : '';
-        return '<a href="' + escapeAttr(v.url || '#') + '" target="_blank" class="video-card">' +
+        return '<a href="' + escapeAttr(v.url) + '" target="_blank" class="video-card">' +
           '<div class="video-thumb"' + thumbStyle + '><div class="video-play-badge">▶</div></div>' +
           '<div class="video-title">' + escapeHtml(v.title) + '</div></a>';
       }).join("");
-      document.getElementById("videoGridContainer").innerHTML = vHtml;
+      if (vHtml) {
+        document.getElementById("videoGridContainer").innerHTML = vHtml;
+      }
 
       renderBooks();
       renderGuides();
@@ -620,7 +623,6 @@
       if (panel) panel.classList.add("active");
     }
 
-    // প্রশ্ন সরাসরি আপনার দ্বিতীয় WhatsApp নম্বর (8630860305)-এ পাঠাবে
     function submitMasalaQuestion(e) {
       e.preventDefault();
       var name = (document.getElementById("askerName").value || "একজন দর্শক").trim();
@@ -632,7 +634,6 @@
       e.target.reset();
     }
 
-    // ভাষা পরিবর্তন
     function applyLanguage(lang) {
       currentLang = (lang === "en") ? "en" : "bn";
       localStorage.setItem("alabraar_lang", currentLang);
@@ -652,7 +653,6 @@
       applyLanguage(currentLang === "bn" ? "en" : "bn");
     }
 
-    // পিন-সুরক্ষিত অ্যাডমিন প্যানেল
     function requestAdminAccess() {
       var entered = prompt("অ্যাডমিন প্যানেল খুলতে PIN দিন:");
       if (entered === ADMIN_PIN) {
@@ -694,14 +694,99 @@
       siteData.noticeEn = document.getElementById("admNoticeEn").value.trim();
       siteData.hadithBn = document.getElementById("admHadithBn").value.trim();
       siteData.hadithRefBn = document.getElementById("admHadithRefBn").value.trim();
-      siteData.videos = [
-        { title: document.getElementById("admVidTitle1").value.trim(), url: document.getElementById("admVidLink1").value.trim() },
-        { title: document.getElementById("admVidTitle2").value.trim(), url: document.getElementById("admVidLink2").value.trim() },
-        { title: document.getElementById("admVidTitle3").value.trim(), url: document.getElementById("admVidLink3").value.trim() }
-      ];
+      var newVids = [];
+      for (var i = 1; i <= 3; i++) {
+        var t = document.getElementById("admVidTitle" + i).value.trim();
+        var u = document.getElementById("admVidLink" + i).value.trim();
+        if (t && u) newVids.push({ title: t, url: u });
+      }
+      siteData.videos = newVids;
       persistSiteData();
       document.getElementById("adminMsg").textContent = "✅ সেভ হয়েছে এবং ওয়েবসাইটে সাথে সাথে আপডেট হয়ে গেছে!";
     }
 
     function renderAdminLists() {
-      document.getElementById("admBooksList").innerHTML = (siteData.books ||
+      document.getElementById("admBooksList").innerHTML = (siteData.books || []).map(function(b, i) {
+        return '<div class="admin-list-item"><span><strong>[' + escapeHtml(b.cat) + ']</strong> ' + escapeHtml(b.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteItem(\'books\',' + i + ')">মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admGuidesList").innerHTML = (siteData.guides || []).map(function(g, i) {
+        return '<div class="admin-list-item"><span>' + escapeHtml(g.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteItem(\'guides\',' + i + ')">মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admQaList").innerHTML = (siteData.qas || []).map(function(q, i) {
+        return '<div class="admin-list-item"><span>' + escapeHtml(q.q) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteItem(\'qas\',' + i + ')">মুছুন</button></div>';
+      }).join("");
+    }
+
+    function deleteItem(key, idx) {
+      siteData[key].splice(idx, 1);
+      persistSiteData();
+      renderAdminLists();
+      document.getElementById("adminMsg").textContent = "🗑️ মুছে ফেলা হয়েছে।";
+    }
+
+    function addNewBook() {
+      var title = document.getElementById("newBookTitle").value.trim();
+      var cat = document.getElementById("newBookCat").value;
+      var url = document.getElementById("newBookUrl").value.trim() || "#about";
+      if (!title) return;
+      siteData.books.unshift({ title: title, cat: cat, url: url });
+      document.getElementById("newBookTitle").value = "";
+      document.getElementById("newBookUrl").value = "";
+      persistSiteData();
+      renderAdminLists();
+      document.getElementById("adminMsg").textContent = "✅ নতুন বই যুক্ত হয়েছে!";
+    }
+
+    function addNewGuide() {
+      var title = document.getElementById("newGuideTitle").value.trim();
+      var body = document.getElementById("newGuideBody").value.trim();
+      if (!title || !body) return;
+      siteData.guides.unshift({ title: title, body: body });
+      document.getElementById("newGuideTitle").value = "";
+      document.getElementById("newGuideBody").value = "";
+      persistSiteData();
+      renderAdminLists();
+      document.getElementById("adminMsg").textContent = "✅ নতুন দৈনন্দিন গাইড যুক্ত হয়েছে!";
+    }
+
+    function addNewQA() {
+      var q = document.getElementById("newQaQ").value.trim();
+      var a = document.getElementById("newQaA").value.trim();
+      if (!q || !a) return;
+      siteData.qas.unshift({ q: q, a: a });
+      document.getElementById("newQaQ").value = "";
+      document.getElementById("newQaA").value = "";
+      persistSiteData();
+      renderAdminLists();
+      document.getElementById("adminMsg").textContent = "✅ নতুন মাসআলা প্রকাশ হয়েছে!";
+    }
+
+    function downloadUpdatedHtml() {
+      closeAdminModal();
+      var clone = document.documentElement.cloneNode(true);
+      var store = clone.querySelector("#site-data-store");
+      if (store) {
+        store.textContent = "\n" + JSON.stringify(siteData, null, 2) + "\n  ";
+      }
+      var hub = clone.querySelector("#islamicHub");
+      if (hub) hub.classList.remove("open");
+      var htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      var blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      applyLanguage(currentLang);
+    });
+  </script>
+</body>
+</html>
