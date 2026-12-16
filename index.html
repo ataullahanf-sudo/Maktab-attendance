@@ -186,8 +186,8 @@
     .post-title { font-size: 17px; font-weight: 700; color: var(--primary); }
     .post-body { font-size: 14.5px; color: #374151; white-space: pre-line; }
 
-    /* ফুটার */
-    footer { background: #022c22; color: #ecfdf5; padding: 30px 15px 15px; border-top: 4px solid var(--gold); }
+    /* ফুটার ও ইনলাইন অ্যাডমিন লগইন বক্স */
+    footer { background: #022c22; color: #ecfdf5; padding: 30px 15px 18px; border-top: 4px solid var(--gold); }
     .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.15); }
     .footer-col h4 { color: #fde68a; font-size: 18px; margin-bottom: 10px; }
     .contact-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; margin: 4px 4px 4px 0; }
@@ -195,6 +195,12 @@
     .btn-wa { background: #16a34a; color: white; }
     .btn-map { background: #d97706; color: white; }
     .copyright { text-align: center; padding-top: 15px; font-size: 13px; color: #a7f3d0; cursor: pointer; user-select: none; }
+    .admin-trigger-link { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 5px; background: rgba(217, 119, 6, 0.25); border: 1px solid #d97706; color: #fde68a; font-weight: 700; }
+    .admin-trigger-link:hover { background: #d97706; color: #fff; }
+    .inline-pin-box { display: none; text-align: center; padding: 12px 0 4px; }
+    .inline-pin-box input { padding: 8px 12px; border-radius: 6px; border: 1px solid #d97706; width: 155px; font-size: 14px; outline: none; }
+    .inline-pin-box button { padding: 8px 16px; border-radius: 6px; border: none; background: #d97706; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; margin-left: 6px; }
+    .inline-pin-box button:hover { background: #b45309; }
 
     /* পিন-সুরক্ষিত অ্যাডমিন প্যানেল মডাল */
     .admin-backdrop {
@@ -403,8 +409,14 @@
       </div>
     </div>
 
-    <div class="copyright" ondblclick="requestAdminAccess()" title="Admin">
+    <!-- এক ক্লিকে অ্যাডমিন PIN বক্স খোলার অংশ -->
+    <div class="copyright" onclick="showPinBox()" title="Admin">
       © ২০২৬ <span data-bn="আল-আবরার নূরানী ফাউন্ডেশন" data-en="Al-Abraar Nuraani Foundation">আল-আবরার নূরানী ফাউন্ডেশন</span> — <span data-bn="সর্বস্বত্ব সংরক্ষিত।" data-en="All Rights Reserved.">সর্বস্বত্ব সংরক্ষিত।</span>
+      <span class="admin-trigger-link">⚙️ Admin</span>
+    </div>
+    <div id="inlinePinBox" class="inline-pin-box">
+      <input type="password" id="inlinePinInput" placeholder="PIN দিন" onkeydown="if(event.key==='Enter') checkInlinePin()">
+      <button type="button" onclick="checkInlinePin()">খুলুন</button>
     </div>
   </footer>
 
@@ -668,19 +680,12 @@
           } catch (e) {}
         }
 
-        var dbVideos = rows.filter(function(r) { return r.section === "video"; });
-        var dbAudios = rows.filter(function(r) { return r.section === "audio"; });
-        var dbPosts = rows.filter(function(r) { return r.section === "post"; });
-        var dbBooks = rows.filter(function(r) { return r.section === "book"; });
-        var dbGuides = rows.filter(function(r) { return r.section === "guide"; });
-        var dbQas = rows.filter(function(r) { return r.section === "qa"; });
-
-        liveState.videos = dbVideos;
-        liveState.audios = dbAudios;
-        liveState.posts = dbPosts;
-        liveState.books = dbBooks;
-        liveState.guides = dbGuides;
-        liveState.qas = dbQas;
+        liveState.videos = rows.filter(function(r) { return r.section === "video"; });
+        liveState.audios = rows.filter(function(r) { return r.section === "audio"; });
+        liveState.posts = rows.filter(function(r) { return r.section === "post"; });
+        liveState.books = rows.filter(function(r) { return r.section === "book"; });
+        liveState.guides = rows.filter(function(r) { return r.section === "guide"; });
+        liveState.qas = rows.filter(function(r) { return r.section === "qa"; });
 
         localStorage.setItem(CACHE_KEY, JSON.stringify(liveState));
         renderAll();
@@ -725,7 +730,7 @@
     }
 
     async function uploadMediaToBucket(file, folder) {
-      if (!sb) throw new Error("Supabase লোড হয়নি। পেজ রিফ্রেশ করুন।");
+      if (!sb) throw new Error("সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।");
       var safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       var path = folder + "/" + Date.now() + "_" + safeName;
       var upRes = await sb.storage.from("media").upload(path, file, { cacheControl: "3600", upsert: false });
@@ -770,7 +775,7 @@
             '<audio controls preload="metadata" src="' + escapeAttr(a.media_url) + '"></audio></div>';
         }).join("");
       } else {
-        document.getElementById("audioGridContainer").innerHTML = '<p style="color:#6b7280; font-size:14px;">এখনো কোনো অডিও যুক্ত করা হয়নি।</p>';
+        document.getElementById("audioGridContainer").innerHTML = '<p style="color: #6b7280; font-size: 14px;">এখনো কোনো অডিও যুক্ত করা হয়নি।</p>';
       }
 
       // লেখার পোস্ট রেন্ডার
@@ -785,7 +790,7 @@
             '<div class="post-body">' + escapeHtml(p.content) + '</div></div>';
         }).join("");
       } else {
-        document.getElementById("postsGridContainer").innerHTML = '<p style="color:#6b7280; font-size:14px;">এখনো কোনো পোস্ট প্রকাশ করা হয়নি।</p>';
+        document.getElementById("postsGridContainer").innerHTML = '<p style="color: #6b7280; font-size: 14px;">এখনো কোনো পোস্ট প্রকাশ করা হয়নি।</p>';
       }
 
       renderBooks();
@@ -886,12 +891,27 @@
       applyLanguage(currentLang === "bn" ? "en" : "bn");
     }
 
-    /* অ্যাডমিন প্যানেল ফাংশনসমূহ */
-    function requestAdminAccess() {
-      var entered = prompt("অ্যাডমিন প্যানেল খুলতে PIN দিন:");
-      if (entered === ADMIN_PIN) {
+    /* এক ক্লিকে অ্যাডমিন PIN বক্স খোলা ও যাচাই */
+    function showPinBox() {
+      var box = document.getElementById("inlinePinBox");
+      if (!box) return;
+      var isHidden = (box.style.display === "" || box.style.display === "none");
+      box.style.display = isHidden ? "block" : "none";
+      if (isHidden) {
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        var inp = document.getElementById("inlinePinInput");
+        if (inp) inp.focus();
+      }
+    }
+
+    function checkInlinePin() {
+      var inp = document.getElementById("inlinePinInput");
+      var val = inp ? inp.value.trim() : "";
+      if (val === ADMIN_PIN) {
+        inp.value = "";
+        document.getElementById("inlinePinBox").style.display = "none";
         openAdminModal();
-      } else if (entered !== null) {
+      } else {
         alert("❌ ভুল PIN!");
       }
     }
@@ -927,6 +947,7 @@
     }
 
     async function saveGeneralAdmin() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var btn = document.getElementById("btnSaveGeneral");
       btn.disabled = true;
       setAdminMsg("⏳ সেভ হচ্ছে...", false);
@@ -957,6 +978,7 @@
     }
 
     async function addNewVideo() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var title = document.getElementById("newVidTitle").value.trim();
       var type = document.getElementById("newVidType").value;
       var url = document.getElementById("newVidUrl").value.trim();
@@ -1001,6 +1023,7 @@
     }
 
     async function addNewAudio() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var title = document.getElementById("newAudioTitle").value.trim();
       var fileInput = document.getElementById("newAudioFile");
       var file = fileInput.files && fileInput.files[0];
@@ -1035,6 +1058,7 @@
     }
 
     async function addNewPost() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var title = document.getElementById("newPostTitle").value.trim();
       var content = document.getElementById("newPostContent").value.trim();
       var imgInput = document.getElementById("newPostImage");
@@ -1076,6 +1100,7 @@
     }
 
     async function addNewBook() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var title = document.getElementById("newBookTitle").value.trim();
       var cat = document.getElementById("newBookCat").value;
       var url = document.getElementById("newBookUrl").value.trim() || "#about";
@@ -1096,6 +1121,7 @@
     }
 
     async function addNewGuide() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var title = document.getElementById("newGuideTitle").value.trim();
       var body = document.getElementById("newGuideBody").value.trim();
       if (!title || !body) return setAdminMsg("⚠️ শিরোনাম ও নিয়ম লিখুন।", true);
@@ -1115,6 +1141,7 @@
     }
 
     async function addNewQA() {
+      if (!sb) return setAdminMsg("❌ সার্ভার সংযোগ হয়নি। পেজ রিফ্রেশ করুন।", true);
       var q = document.getElementById("newQaQ").value.trim();
       var a = document.getElementById("newQaA").value.trim();
       if (!q || !a) return setAdminMsg("⚠️ প্রশ্ন ও উত্তর লিখুন।", true);
