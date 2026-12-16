@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>আল-আবরার নূরানী ফাউন্ডেশন | Al-Abraar Nuraani Foundation</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --primary: #064e3b;
@@ -89,7 +90,7 @@
     .btn-sm:hover { background: var(--primary); color: #fff; }
     .btn-close { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
     .btn-close:hover { background: #b91c1c; color: #fff; }
-    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; padding: 4px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
+    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; white-space: nowrap; }
     .btn-danger:hover { background: #dc2626; color: #fff; }
 
     .hub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -152,26 +153,38 @@
       background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
     }
     .btn-submit:hover { background: var(--primary-light); }
-    .btn-download {
-      width: 100%; padding: 11px; border: none; border-radius: 8px;
-      background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 8px;
-    }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* হাদিস ও ফাউন্ডেশন টিভি */
-    .split-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; margin-bottom: 35px; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 20px; margin-bottom: 28px; }
     @media (max-width: 768px) { .split-grid { grid-template-columns: 1fr; } }
 
     .hadith-box { background: white; border: 2px solid var(--gold); border-radius: 14px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: center; display: flex; flex-direction: column; justify-content: center; }
     .hadith-quote { font-size: 17px; color: #1f2937; font-weight: 500; margin: 12px 0; font-style: italic; }
     .hadith-ref { font-size: 14px; color: var(--primary); font-weight: 700; }
 
-    .tv-box { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+    .tv-box, .media-section-box { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; margin-bottom: 26px; }
+    .tv-box { margin-bottom: 0; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
     .video-card { background: #f9fafb; border-radius: 10px; overflow: hidden; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; display: block; transition: transform 0.2s; }
     .video-card:hover { transform: translateY(-2px); }
-    .video-thumb { width: 100%; height: 130px; background: #064e3b; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; background-size: cover; background-position: center; position: relative; }
+    .video-thumb { width: 100%; height: 140px; background: #064e3b; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; background-size: cover; background-position: center; position: relative; }
     .video-play-badge { background: rgba(0,0,0,0.65); color: #fff; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .direct-video-player { width: 100%; height: 165px; background: #000; display: block; object-fit: contain; }
     .video-title { padding: 10px; font-size: 13.5px; font-weight: 600; color: #1f2937; }
+
+    /* অডিও গ্যালারি ও লেখার পোস্ট সেকশন */
+    .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 14px; }
+    .audio-card { background: var(--bg-cream); border: 1px solid #fde68a; border-left: 4px solid var(--gold); border-radius: 10px; padding: 14px; }
+    .audio-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .item-date { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+    .audio-card audio { width: 100%; height: 38px; border-radius: 6px; }
+
+    .posts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
+    .post-card { background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 12px; padding: 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 8px; }
+    .post-card img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .post-title { font-size: 17px; font-weight: 700; color: var(--primary); }
+    .post-body { font-size: 14.5px; color: #374151; white-space: pre-line; }
 
     /* ফুটার */
     footer { background: #022c22; color: #ecfdf5; padding: 30px 15px 15px; border-top: 4px solid var(--gold); }
@@ -185,23 +198,24 @@
 
     /* পিন-সুরক্ষিত অ্যাডমিন প্যানেল মডাল */
     .admin-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
       z-index: 2000; align-items: center; justify-content: center; padding: 15px;
     }
     .admin-backdrop.open { display: flex; }
     .admin-modal {
-      background: #fff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
+      background: #fff; width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto;
       border-radius: 14px; padding: 22px; border: 2px solid var(--gold); box-shadow: 0 20px 45px rgba(0,0,0,0.35);
     }
     .admin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .admin-head h3 { color: var(--primary); font-size: 18px; }
     .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 15px; }
-    .admin-tab-btn { padding: 7px 12px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .admin-tab-btn { padding: 7px 11px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
     .admin-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
-    .admin-list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; background: #f9fafb; font-size: 13px; }
+    .admin-list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; background: #f9fafb; font-size: 13px; }
     .info-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+    .badge-type { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e; margin-right: 5px; }
   </style>
 </head>
 <body>
@@ -270,9 +284,9 @@
       </div>
 
       <div class="hub-tabs">
-        <button type="button" class="hub-tab-btn active" onclick="switchHubTab('tab-library', this)" data-bn="📖 ২. ইসলামিক ডিজিটাল লাইব্রেরি" data-en="📖 2. Islamic Digital Library">📖 ২. ইসলামিক ডিজিটাল লাইব্রেরি</button>
-        <button type="button" class="hub-tab-btn" onclick="switchHubTab('tab-guide', this)" data-bn="🕌 ৩. দৈনন্দিন ইসলামিক গাইড" data-en="🕌 3. Daily Islamic Guide">🕌 ৩. দৈনন্দিন ইসলামিক গাইড</button>
-        <button type="button" class="hub-tab-btn" onclick="switchHubTab('tab-qa', this)" data-bn="❓ ৪. প্রশ্নোত্তর ও মাসআলা" data-en="❓ 4. Q&A & Masala">❓ ৪. প্রশ্নোত্তর ও মাসআলা</button>
+        <button type="button" class="hub-tab-btn active" onclick="switchHubTab('tab-library', this)" data-bn="📖 ইসলামিক ডিজিটাল লাইব্রেরি" data-en="📖 Islamic Digital Library">📖 ইসলামিক ডিজিটাল লাইব্রেরি</button>
+        <button type="button" class="hub-tab-btn" onclick="switchHubTab('tab-guide', this)" data-bn="🕌 দৈনন্দিন ইসলামিক গাইড" data-en="🕌 Daily Islamic Guide">🕌 দৈনন্দিন ইসলামিক গাইড</button>
+        <button type="button" class="hub-tab-btn" onclick="switchHubTab('tab-qa', this)" data-bn="❓ প্রশ্নোত্তর ও মাসআলা" data-en="❓ Q&A & Masala">❓ প্রশ্নোত্তর ও মাসআলা</button>
       </div>
 
       <div class="tab-panel active" id="tab-library">
@@ -318,7 +332,7 @@
       </div>
     </section>
 
-    <!-- আজকের হাদিস ও ফাউন্ডেশন টিভি -->
+    <!-- ১. আজকের হাদিস ও ফাউন্ডেশন টিভি (ভিডিও লিংক + ডাইরেক্ট ভিডিও) -->
     <div class="split-grid">
       <div class="hadith-box">
         <h3 style="color: var(--primary); font-size: 20px;" data-bn="📖 আজকের হাদিস" data-en="📖 Hadith of the Day">📖 আজকের হাদিস</h3>
@@ -338,6 +352,22 @@
             <div class="video-title">হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন</div>
           </a>
         </div>
+      </div>
+    </div>
+
+    <!-- ২. ডাইরেক্ট অডিও গ্যালারি ও বয়ান -->
+    <div class="media-section-box" id="audioSection">
+      <h3 style="color: var(--primary); font-size: 20px;" data-bn="🎧 অডিও গ্যালারি ও বয়ান" data-en="🎧 Audio Gallery & Lectures">🎧 অডিও গ্যালারি ও বয়ান</h3>
+      <div class="audio-grid" id="audioGridContainer">
+        <p style="color: #6b7280; font-size: 14px;">এখনো কোনো অডিও যুক্ত করা হয়নি।</p>
+      </div>
+    </div>
+
+    <!-- ৩. লেখার পোস্ট ও সাম্প্রতিক ঘোষণা -->
+    <div class="media-section-box" id="postsSection">
+      <h3 style="color: var(--primary); font-size: 20px;" data-bn="📰 সাম্প্রতিক পোস্ট ও ঘোষণা" data-en="📰 Recent Posts & Announcements">📰 সাম্প্রতিক পোস্ট ও ঘোষণা</h3>
+      <div class="posts-grid" id="postsGridContainer">
+        <p style="color: #6b7280; font-size: 14px;">এখনো কোনো পোস্ট প্রকাশ করা হয়নি।</p>
       </div>
     </div>
   </div>
@@ -378,25 +408,29 @@
     </div>
   </footer>
 
-  <!-- পিন-সুরক্ষিত অ্যাডমিন প্যানেল -->
+  <!-- লাইভ ক্লাউড অ্যাডমিন প্যানেল -->
   <div class="admin-backdrop" id="adminBackdrop">
     <div class="admin-modal">
       <div class="admin-head">
-        <h3>⚙️ অ্যাডমিন প্যানেল (কোডিং ছাড়া সাইট ম্যানেজার)</h3>
+        <h3>⚙️ লাইভ অ্যাডমিন প্যানেল (সরাসরি আপলোড ও ডিলিট)</h3>
         <button type="button" class="btn-sm btn-close" onclick="closeAdminModal()">✕ বন্ধ</button>
       </div>
 
       <div class="info-banner">
-        💡 <strong>ব্যবহারের নিয়ম:</strong> নিচে যেকোনো পরিবর্তন করে <strong>"সেভ করুন"</strong> চাপলেই সাথে সাথে ওয়েবসাইটে দেখাবে। আর সবার মোবাইলে স্থায়ীভাবে দেখাতে একদম নিচের <strong>"⬇️ সবার জন্য আপডেটেড index.html ডাউনলোড করুন"</strong> বাটনে ক্লিক করে ফাইলটি GitHub-এ আপলোড করে দিন।
+        ✅ <strong>সরাসরি লাইভ সিস্টেম চালু:</strong> এখান থেকে কোনো ফাইল ডাউনলোড বা GitHub-এ আপলোড করতে হবে না। আপনি যা আপলোড বা ডিলিট করবেন তা <strong>সাথে সাথে সবার মোবাইলে</strong> আপডেট হয়ে যাবে।
       </div>
 
       <div class="admin-tabs">
-        <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('adm-general', this)">📢 নোটিশ, হাদিস ও ভিডিও</button>
+        <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('adm-general', this)">📢 নোটিশ ও হাদিস</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-videos', this)">🎥 ভিডিও (লিংক / ডাইরেক্ট)</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-audios', this)">🎧 ডাইরেক্ট অডিও</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-posts', this)">📝 লেখার পোস্ট</button>
         <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-books', this)">📖 লাইব্রেরি</button>
-        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-guides', this)">🕌 দৈনন্দিন গাইড</button>
-        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-qa', this)">❓ প্রশ্নোত্তর ও মাসআলা</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-guides', this)">🕌 গাইড</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('adm-qa', this)">❓ মাসআলা</button>
       </div>
 
+      <!-- ১. নোটিশ ও হাদিস -->
       <div class="admin-pane active" id="adm-general">
         <div class="form-row">
           <label>জরুরি নোটিশ (বাংলা)</label>
@@ -408,34 +442,75 @@
         </div>
         <div class="form-row">
           <label>আজকের হাদিস (বাংলা)</label>
-          <input type="text" id="admHadithBn">
+          <textarea id="admHadithBn" rows="2"></textarea>
         </div>
         <div class="form-row">
           <label>হাদিসের রেফারেন্স (বাংলা)</label>
           <input type="text" id="admHadithRefBn">
         </div>
-        <hr style="margin: 12px 0; border: none; border-top: 1px solid var(--border);">
-        <h4 style="color: var(--primary); margin-bottom: 8px;">🎥 ফাউন্ডেশন টিভি ভিডিওসমূহ (ইউটিউব লিংক দিলেই ছবি অটো আসবে)</h4>
-        <div class="form-row">
-          <label>ভিডিও ১ নাম ও ইউটিউব লিংক</label>
-          <input type="text" id="admVidTitle1" placeholder="ভিডিও ১ নাম" style="margin-bottom:5px;">
-          <input type="url" id="admVidLink1" placeholder="https://youtu.be/...">
-        </div>
-        <div class="form-row">
-          <label>ভিডিও ২ নাম ও ইউটিউব লিংক</label>
-          <input type="text" id="admVidTitle2" placeholder="ভিডিও ২ নাম" style="margin-bottom:5px;">
-          <input type="url" id="admVidLink2" placeholder="https://youtu.be/...">
-        </div>
-        <div class="form-row">
-          <label>ভিডিও ৩ নাম ও ইউটিউব লিংক (ঐচ্ছিক)</label>
-          <input type="text" id="admVidTitle3" placeholder="ভিডিও ৩ নাম" style="margin-bottom:5px;">
-          <input type="url" id="admVidLink3" placeholder="https://youtu.be/...">
-        </div>
-        <button type="button" class="btn-submit" onclick="saveGeneralAdmin()">💾 সেভ করুন ও লাইভ দেখুন</button>
+        <button type="button" class="btn-submit" id="btnSaveGeneral" onclick="saveGeneralAdmin()">💾 নোটিশ ও হাদিস লাইভ সেভ করুন</button>
       </div>
 
+      <!-- ২. ভিডিও (ইউটিউব লিংক অথবা ডাইরেক্ট ভিডিও ফাইল) -->
+      <div class="admin-pane" id="adm-videos">
+        <div class="form-row">
+          <label>ভিডিওর শিরোনাম *</label>
+          <input type="text" id="newVidTitle" placeholder="যেমন: বার্ষিক জলসা কুরআন তিলাওয়াত">
+        </div>
+        <div class="form-row">
+          <label>আপলোডের ধরন বেছে নিন</label>
+          <select id="newVidType" onchange="toggleVideoInputType()">
+            <option value="youtube">🔗 YouTube ভিডিও লিংক</option>
+            <option value="direct">📹 ডাইরেক্ট ভিডিও ফাইল আপলোড (MP4/গ্যালারি থেকে)</option>
+          </select>
+        </div>
+        <div class="form-row" id="vidUrlRow">
+          <label>YouTube ভিডিও লিংক *</label>
+          <input type="url" id="newVidUrl" placeholder="https://youtu.be/...">
+        </div>
+        <div class="form-row" id="vidFileRow" style="display:none;">
+          <label>ভিডিও ফাইল বেছে নিন (সর্বোচ্চ ৫০ মেগাবাইট) *</label>
+          <input type="file" id="newVidFile" accept="video/*">
+        </div>
+        <button type="button" class="btn-submit" id="btnAddVideo" onclick="addNewVideo()">➕ ভিডিও আপলোড ও প্রকাশ করুন</button>
+        <div id="admVideosList" style="margin-top: 14px;"></div>
+      </div>
+
+      <!-- ৩. ডাইরেক্ট অডিও -->
+      <div class="admin-pane" id="adm-audios">
+        <div class="form-row">
+          <label>অডিও বা বয়ানের শিরোনাম *</label>
+          <input type="text" id="newAudioTitle" placeholder="যেমন: সকাল-সন্ধ্যার মাসনুন দোয়া ও জিকির">
+        </div>
+        <div class="form-row">
+          <label>অডিও ফাইল বেছে নিন (MP3, WAV, M4A) *</label>
+          <input type="file" id="newAudioFile" accept="audio/*">
+        </div>
+        <button type="button" class="btn-submit" id="btnAddAudio" onclick="addNewAudio()">➕ অডিও আপলোড ও প্রকাশ করুন</button>
+        <div id="admAudiosList" style="margin-top: 14px;"></div>
+      </div>
+
+      <!-- ৪. লেখার পোস্ট -->
+      <div class="admin-pane" id="adm-posts">
+        <div class="form-row">
+          <label>পোস্টের শিরোনাম *</label>
+          <input type="text" id="newPostTitle" placeholder="যেমন: পবিত্র রমজান মাসের ছুটির বিজ্ঞপ্তি">
+        </div>
+        <div class="form-row">
+          <label>বিস্তারিত লেখা *</label>
+          <textarea id="newPostContent" rows="4" placeholder="আপনার পোস্ট বা ঘোষণা বিস্তারিত লিখুন..."></textarea>
+        </div>
+        <div class="form-row">
+          <label>সাথে ছবি দিতে চাইলে বেছে নিন (ঐচ্ছিক)</label>
+          <input type="file" id="newPostImage" accept="image/*">
+        </div>
+        <button type="button" class="btn-submit" id="btnAddPost" onclick="addNewPost()">➕ পোস্ট প্রকাশ করুন</button>
+        <div id="admPostsList" style="margin-top: 14px;"></div>
+      </div>
+
+      <!-- ৫. লাইব্রেরি -->
       <div class="admin-pane" id="adm-books">
-        <div class="form-row"><label>বইয়ের নাম</label><input type="text" id="newBookTitle" placeholder="যেমন: নূরানী কায়দা"></div>
+        <div class="form-row"><label>বইয়ের নাম *</label><input type="text" id="newBookTitle" placeholder="যেমন: নূরানী কায়দা"></div>
         <div class="form-row">
           <label>বিভাগ</label>
           <select id="newBookCat">
@@ -445,31 +520,32 @@
             <option value="দোয়া ও শিক্ষামূলক">দোয়া ও শিক্ষামূলক</option>
           </select>
         </div>
-        <div class="form-row"><label>বইয়ের PDF / ড্রাইভ লিংক</label><input type="url" id="newBookUrl" placeholder="https://drive.google.com/..."></div>
+        <div class="form-row"><label>বইয়ের PDF / ড্রাইভ লিংক *</label><input type="url" id="newBookUrl" placeholder="https://drive.google.com/..."></div>
         <button type="button" class="btn-submit" onclick="addNewBook()">➕ বই যুক্ত করুন</button>
         <div id="admBooksList" style="margin-top: 14px;"></div>
       </div>
 
+      <!-- ৬. দৈনন্দিন গাইড -->
       <div class="admin-pane" id="adm-guides">
-        <div class="form-row"><label>গাইডের শিরোনাম</label><input type="text" id="newGuideTitle" placeholder="যেমন: অজুর ফরজ ও সুন্নত"></div>
-        <div class="form-row"><label>বিস্তারিত নিয়ম</label><textarea id="newGuideBody" rows="3" placeholder="নিয়ম ও মাসআলা লিখুন..."></textarea></div>
+        <div class="form-row"><label>গাইডের শিরোনাম *</label><input type="text" id="newGuideTitle" placeholder="যেমন: অজুর ফরজ ও সুন্নত"></div>
+        <div class="form-row"><label>বিস্তারিত নিয়ম *</label><textarea id="newGuideBody" rows="3" placeholder="নিয়ম ও মাসআলা লিখুন..."></textarea></div>
         <button type="button" class="btn-submit" onclick="addNewGuide()">➕ গাইড যুক্ত করুন</button>
         <div id="admGuidesList" style="margin-top: 14px;"></div>
       </div>
 
+      <!-- ৭. প্রশ্নোত্তর ও মাসআলা -->
       <div class="admin-pane" id="adm-qa">
-        <div class="form-row"><label>প্রশ্ন</label><input type="text" id="newQaQ" placeholder="প্রশ্ন লিখুন"></div>
-        <div class="form-row"><label>উত্তর / মাসআলা</label><textarea id="newQaA" rows="3" placeholder="সঠিক উত্তর লিখুন..."></textarea></div>
+        <div class="form-row"><label>প্রশ্ন *</label><input type="text" id="newQaQ" placeholder="প্রশ্ন লিখুন"></div>
+        <div class="form-row"><label>উত্তর / মাসআলা *</label><textarea id="newQaA" rows="3" placeholder="সঠিক উত্তর লিখুন..."></textarea></div>
         <button type="button" class="btn-submit" onclick="addNewQA()">➕ মাসআলা প্রকাশ করুন</button>
         <div id="admQaList" style="margin-top: 14px;"></div>
       </div>
 
-      <p id="adminMsg" style="margin-top: 10px; font-size: 13px; font-weight: 700; color: #047857;"></p>
-      <button type="button" class="btn-download" onclick="downloadUpdatedHtml()">⬇️ সবার জন্য আপডেটেড index.html ডাউনলোড করুন</button>
+      <p id="adminMsg" style="margin-top: 12px; font-size: 13.5px; font-weight: 700; color: #047857;"></p>
     </div>
   </div>
 
-  <!-- স্থায়ী ডেটা স্টোর -->
+  <!-- ডিফল্ট ডেটা স্টোর (ডাটাবেস ফাঁকা থাকলে দেখাবে) -->
   <script id="site-data-store" type="application/json">
 {
   "noticeBn": "২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে 'অনলাইন ভর্তি' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।",
@@ -479,48 +555,81 @@
   "hadithRefBn": "— সহীহ বুখারী (৫০২৭)",
   "hadithRefEn": "— Sahih al-Bukhari (5027)",
   "videos": [
-    { "title": "সুললিত কণ্ঠে পবিত্র কুরআন তিলাওয়াত — ক্বারী মুজিবুর রহমান সাহেব", "url": "https://youtu.be/pDpHgDFOoHQ" },
-    { "title": "হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন", "url": "https://youtu.be/5YtbKAzU5zc" }
+    { "title": "সুললিত কণ্ঠে পবিত্র কুরআন তিলাওয়াত — ক্বারী মুজিবুর রহমান সাহেব", "content": "youtube", "media_url": "https://youtu.be/pDpHgDFOoHQ" },
+    { "title": "হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন", "content": "youtube", "media_url": "https://youtu.be/5YtbKAzU5zc" }
   ],
   "books": [
-    { "title": "নূরানী কায়দা ও সহীহ তিলাওয়াত গাইড", "cat": "কুরআন", "url": "#about" },
-    { "title": "রিয়াদুস সালেহীন — নির্বাচিত হাদিস সংকলন", "cat": "হাদিস", "url": "#about" },
-    { "title": "তাহারাত ও সালাত — সহজ ফিকহ নির্দেশিকা", "cat": "ফিকহ", "url": "#about" },
-    { "title": "হিসনুল মুসলিম — দৈনন্দিন মাসনুন দোয়া", "cat": "দোয়া ও শিক্ষামূলক", "url": "#about" }
+    { "title": "নূরানী কায়দা ও সহীহ তিলাওয়াত গাইড", "content": "কুরআন", "media_url": "#about" },
+    { "title": "রিয়াদুস সালেহীন — নির্বাচিত হাদিস সংকলন", "content": "হাদিস", "media_url": "#about" },
+    { "title": "তাহারাত ও সালাত — সহজ ফিকহ নির্দেশিকা", "content": "ফিকহ", "media_url": "#about" },
+    { "title": "হিসনুল মুসলিম — দৈনন্দিন মাসনুন দোয়া", "content": "দোয়া ও শিক্ষামূলক", "media_url": "#about" }
   ],
   "guides": [
-    { "title": "অজুর ফরজ ও সুন্নতসমূহ", "body": "অজুর চারটি ফরজ: ১. মুখমণ্ডল ধোয়া, ২. উভয় হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা, ৪. উভয় পা টাখনুসহ ধোয়া। শুরুতে বিসমিল্লাহ বলা ও ধারাবাহিকতা রক্ষা করা সুন্নত।" },
-    { "title": "পাঁচ ওয়াক্ত নামাজের প্রস্তুতি ও ফরজসমূহ", "body": "ওয়াক্ত শুরু হওয়ার পর পবিত্রতা অর্জন করে সতর ঢেকে কিবলামুখী হয়ে একাগ্রতার সাথে নামাজ আদায় করতে হবে।" },
-    { "title": "দৈনন্দিন সুন্নত ও আদব", "body": "ঘুম থেকে ওঠা, খাওয়া-দাওয়া, ঘরে প্রবেশ ও বের হওয়ার সময় সালাম ও মাসনুন দোয়া পড়ার অভ্যাস গড়ে তুলুন।" }
+    { "title": "অজুর ফরজ ও সুন্নতসমূহ", "content": "অজুর চারটি ফরজ: ১. মুখমণ্ডল ধোয়া, ২. উভয় হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা, ৪. উভয় পা টাখনুসহ ধোয়া। শুরুতে বিসমিল্লাহ বলা ও ধারাবাহিকতা রক্ষা করা সুন্নত।" },
+    { "title": "পাঁচ ওয়াক্ত নামাজের প্রস্তুতি ও ফরজসমূহ", "content": "ওয়াক্ত শুরু হওয়ার পর পবিত্রতা অর্জন করে সতর ঢেকে কিবলামুখী হয়ে একাগ্রতার সাথে নামাজ আদায় করতে হবে।" },
+    { "title": "দৈনন্দিন সুন্নত ও আদব", "content": "ঘুম থেকে ওঠা, খাওয়া-দাওয়া, ঘরে প্রবেশ ও বের হওয়ার সময় সালাম ও মাসনুন দোয়া পড়ার অভ্যাস গড়ে তুলুন।" }
   ],
   "qas": [
-    { "q": "ফাউন্ডেশনে নতুন ভর্তির জন্য কী কী কাগজপত্র লাগে?", "a": "ছাত্র/ছাত্রীর জন্ম শংসাপত্র বা আধার কার্ডের কপি, ২ কপি পাসপোর্ট সাইজ ছবি এবং অভিভাবকের মোবাইল নম্বর।" }
+    { "title": "ফাউন্ডেশনে নতুন ভর্তির জন্য কী কী কাগজপত্র লাগে?", "content": "ছাত্র/ছাত্রীর জন্ম শংসাপত্র বা আধার কার্ডের কপি, ২ কপি পাসপোর্ট সাইজ ছবি এবং অভিভাবকের মোবাইল নম্বর।" }
   ]
 }
   </script>
 
   <script>
-    var ADMIN_PIN = "2242";
-    var STORAGE_KEY = "alabraar_site_data_v4";
-    var currentLang = localStorage.getItem("alabraar_lang") || "bn";
-    var siteData = loadSiteData();
+    var SUPABASE_URL = "https://uuamjvatgzbivvznaqdf.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_ppWVOWfP5kWxZ77-c6A60w_bv8qlPvD";
+    var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-    function loadSiteData() {
-      try {
-        var localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) return JSON.parse(localRaw);
-      } catch (e) {}
-      try {
-        var embedded = document.getElementById("site-data-store").textContent;
-        return JSON.parse(embedded);
-      } catch (e) {
-        return { noticeBn: "", noticeEn: "", hadithBn: "", hadithEn: "", hadithRefBn: "", hadithRefEn: "", videos: [], books: [], guides: [], qas: [] };
-      }
+    var ADMIN_PIN = "2242";
+    var CACHE_KEY = "alabraar_cloud_cache_v1";
+    var currentLang = localStorage.getItem("alabraar_lang") || "bn";
+    var defaultData = JSON.parse(document.getElementById("site-data-store").textContent);
+
+    var liveState = {
+      configId: null,
+      noticeBn: defaultData.noticeBn,
+      noticeEn: defaultData.noticeEn,
+      hadithBn: defaultData.hadithBn,
+      hadithEn: defaultData.hadithEn,
+      hadithRefBn: defaultData.hadithRefBn,
+      hadithRefEn: defaultData.hadithRefEn,
+      videos: defaultData.videos,
+      audios: [],
+      posts: [],
+      books: defaultData.books,
+      guides: defaultData.guides,
+      qas: defaultData.qas,
+      hasDbRows: false
+    };
+
+    try {
+      var cached = localStorage.getItem(CACHE_KEY);
+      if (cached) liveState = Object.assign(liveState, JSON.parse(cached));
+    } catch (e) {}
+
+    function setAdminMsg(msg, isError) {
+      var el = document.getElementById("adminMsg");
+      if (!el) return;
+      el.style.color = isError ? "#b91c1c" : "#047857";
+      el.textContent = msg;
     }
 
-    function persistSiteData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-      renderAll();
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, function(m) {
+        return ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" })[m];
+      });
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, """);
+    }
+
+    function formatDateBn(isoStr) {
+      if (!isoStr) return "";
+      try {
+        var d = new Date(isoStr);
+        return d.toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" });
+      } catch (e) { return ""; }
     }
 
     function getYoutubeThumb(url) {
@@ -529,31 +638,154 @@
       return match ? "https://img.youtube.com/vi/" + match[1] + "/hqdefault.jpg" : "";
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, function(m) {
-        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
-      });
+    async function fetchCloudData() {
+      if (!sb) return;
+      try {
+        var res = await sb.from("website_posts").select("*").order("created_at", { ascending: false });
+        if (res.error) {
+          console.error("Supabase Fetch Error:", res.error);
+          return;
+        }
+        var rows = res.data || [];
+        if (rows.length === 0) {
+          liveState.hasDbRows = false;
+          renderAll();
+          return;
+        }
+
+        liveState.hasDbRows = true;
+        var cfgRow = rows.find(function(r) { return r.section === "config"; });
+        if (cfgRow) {
+          liveState.configId = cfgRow.id;
+          try {
+            var parsed = JSON.parse(cfgRow.content || "{}");
+            liveState.noticeBn = parsed.noticeBn || defaultData.noticeBn;
+            liveState.noticeEn = parsed.noticeEn || defaultData.noticeEn;
+            liveState.hadithBn = parsed.hadithBn || defaultData.hadithBn;
+            liveState.hadithEn = parsed.hadithEn || defaultData.hadithEn;
+            liveState.hadithRefBn = parsed.hadithRefBn || defaultData.hadithRefBn;
+            liveState.hadithRefEn = parsed.hadithRefEn || defaultData.hadithRefEn;
+          } catch (e) {}
+        }
+
+        var dbVideos = rows.filter(function(r) { return r.section === "video"; });
+        var dbAudios = rows.filter(function(r) { return r.section === "audio"; });
+        var dbPosts = rows.filter(function(r) { return r.section === "post"; });
+        var dbBooks = rows.filter(function(r) { return r.section === "book"; });
+        var dbGuides = rows.filter(function(r) { return r.section === "guide"; });
+        var dbQas = rows.filter(function(r) { return r.section === "qa"; });
+
+        liveState.videos = dbVideos;
+        liveState.audios = dbAudios;
+        liveState.posts = dbPosts;
+        liveState.books = dbBooks;
+        liveState.guides = dbGuides;
+        liveState.qas = dbQas;
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify(liveState));
+        renderAll();
+        if (document.getElementById("adminBackdrop").classList.contains("open")) {
+          renderAdminLists();
+        }
+      } catch (err) {
+        console.error(err);
+      }
     }
 
-    function escapeAttr(str) {
-      return String(str || "").replace(/"/g, "&quot;");
+    async function seedDefaultsIfFirstTime() {
+      if (!sb || liveState.hasDbRows) return;
+      var starterRows = [
+        {
+          section: "config",
+          title: "site_config",
+          content: JSON.stringify({
+            noticeBn: liveState.noticeBn,
+            noticeEn: liveState.noticeEn,
+            hadithBn: liveState.hadithBn,
+            hadithEn: liveState.hadithEn,
+            hadithRefBn: liveState.hadithRefBn,
+            hadithRefEn: liveState.hadithRefEn
+          })
+        }
+      ];
+      defaultData.videos.forEach(function(v) {
+        starterRows.push({ section: "video", title: v.title, content: "youtube", media_url: v.media_url, storage_path: "" });
+      });
+      defaultData.books.forEach(function(b) {
+        starterRows.push({ section: "book", title: b.title, content: b.content, media_url: b.media_url, storage_path: "" });
+      });
+      defaultData.guides.forEach(function(g) {
+        starterRows.push({ section: "guide", title: g.title, content: g.content, media_url: "", storage_path: "" });
+      });
+      defaultData.qas.forEach(function(q) {
+        starterRows.push({ section: "qa", title: q.title, content: q.content, media_url: "", storage_path: "" });
+      });
+      await sb.from("website_posts").insert(starterRows);
+      liveState.hasDbRows = true;
+    }
+
+    async function uploadMediaToBucket(file, folder) {
+      if (!sb) throw new Error("Supabase লোড হয়নি। পেজ রিফ্রেশ করুন।");
+      var safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      var path = folder + "/" + Date.now() + "_" + safeName;
+      var upRes = await sb.storage.from("media").upload(path, file, { cacheControl: "3600", upsert: false });
+      if (upRes.error) throw upRes.error;
+      var pubRes = sb.storage.from("media").getPublicUrl(path);
+      return { publicUrl: pubRes.data.publicUrl, storagePath: path };
     }
 
     function renderAll() {
-      document.getElementById("liveNoticeText").textContent = (currentLang === "en" && siteData.noticeEn) ? siteData.noticeEn : siteData.noticeBn;
-      document.getElementById("dailyHadithText").textContent = (currentLang === "en" && siteData.hadithEn) ? siteData.hadithEn : siteData.hadithBn;
-      document.getElementById("dailyHadithRef").textContent = (currentLang === "en" && siteData.hadithRefEn) ? siteData.hadithRefEn : siteData.hadithRefBn;
+      document.getElementById("liveNoticeText").textContent = (currentLang === "en" && liveState.noticeEn) ? liveState.noticeEn : liveState.noticeBn;
+      document.getElementById("dailyHadithText").textContent = (currentLang === "en" && liveState.hadithEn) ? liveState.hadithEn : liveState.hadithBn;
+      document.getElementById("dailyHadithRef").textContent = (currentLang === "en" && liveState.hadithRefEn) ? liveState.hadithRefEn : liveState.hadithRefBn;
 
-      var activeVideos = (siteData.videos || []).filter(function(v) { return v && v.url && v.title; });
-      var vHtml = activeVideos.map(function(v) {
-        var thumb = getYoutubeThumb(v.url);
-        var thumbStyle = thumb ? ' style="background-image:url(\'' + thumb + '\');"' : '';
-        return '<a href="' + escapeAttr(v.url) + '" target="_blank" class="video-card">' +
-          '<div class="video-thumb"' + thumbStyle + '><div class="video-play-badge">▶</div></div>' +
-          '<div class="video-title">' + escapeHtml(v.title) + '</div></a>';
-      }).join("");
-      if (vHtml) {
-        document.getElementById("videoGridContainer").innerHTML = vHtml;
+      // ভিডিও রেন্ডার (YouTube + Direct MP4)
+      var vList = liveState.videos || [];
+      if (vList.length > 0) {
+        document.getElementById("videoGridContainer").innerHTML = vList.map(function(v) {
+          var isDirect = (v.content === "direct") || (v.media_url && /\.(mp4|webm|ogg|mov)(\?|$)/i.test(v.media_url));
+          if (isDirect) {
+            return '<div class="video-card">' +
+              '<video class="direct-video-player" controls playsinline preload="metadata" src="' + escapeAttr(v.media_url) + '"></video>' +
+              '<div class="video-title">' + escapeHtml(v.title) + '</div></div>';
+          } else {
+            var thumb = getYoutubeThumb(v.media_url);
+            var thumbStyle = thumb ? ' style="background-image:url(\'' + thumb + '\');"' : '';
+            return '<a href="' + escapeAttr(v.media_url) + '" target="_blank" class="video-card">' +
+              '<div class="video-thumb"' + thumbStyle + '><div class="video-play-badge">▶</div></div>' +
+              '<div class="video-title">' + escapeHtml(v.title) + '</div></a>';
+          }
+        }).join("");
+      } else {
+        document.getElementById("videoGridContainer").innerHTML = '<p style="color:#6b7280; font-size:14px;">এখনো কোনো ভিডিও যুক্ত করা হয়নি।</p>';
+      }
+
+      // অডিও রেন্ডার
+      var aList = liveState.audios || [];
+      if (aList.length > 0) {
+        document.getElementById("audioGridContainer").innerHTML = aList.map(function(a) {
+          return '<div class="audio-card">' +
+            '<div class="audio-title">🎵 ' + escapeHtml(a.title) + '</div>' +
+            '<div class="item-date">' + formatDateBn(a.created_at) + '</div>' +
+            '<audio controls preload="metadata" src="' + escapeAttr(a.media_url) + '"></audio></div>';
+        }).join("");
+      } else {
+        document.getElementById("audioGridContainer").innerHTML = '<p style="color:#6b7280; font-size:14px;">এখনো কোনো অডিও যুক্ত করা হয়নি।</p>';
+      }
+
+      // লেখার পোস্ট রেন্ডার
+      var pList = liveState.posts || [];
+      if (pList.length > 0) {
+        document.getElementById("postsGridContainer").innerHTML = pList.map(function(p) {
+          var imgTag = p.media_url ? '<img src="' + escapeAttr(p.media_url) + '" alt="Post Image">' : '';
+          return '<div class="post-card">' +
+            imgTag +
+            '<div class="post-title">' + escapeHtml(p.title) + '</div>' +
+            '<div class="item-date">' + formatDateBn(p.created_at) + '</div>' +
+            '<div class="post-body">' + escapeHtml(p.content) + '</div></div>';
+        }).join("");
+      } else {
+        document.getElementById("postsGridContainer").innerHTML = '<p style="color:#6b7280; font-size:14px;">এখনো কোনো পোস্ট প্রকাশ করা হয়নি।</p>';
       }
 
       renderBooks();
@@ -564,9 +796,10 @@
     function renderBooks() {
       var query = (document.getElementById("bookSearchInput").value || "").trim().toLowerCase();
       var cat = document.getElementById("bookCatSelect").value;
-      var list = (siteData.books || []).filter(function(b) {
-        var matchCat = (cat === "all" || b.cat === cat);
-        var matchText = !query || b.title.toLowerCase().indexOf(query) !== -1 || b.cat.toLowerCase().indexOf(query) !== -1;
+      var list = (liveState.books || []).filter(function(b) {
+        var bCat = b.content || "";
+        var matchCat = (cat === "all" || bCat === cat);
+        var matchText = !query || (b.title || "").toLowerCase().indexOf(query) !== -1 || bCat.toLowerCase().indexOf(query) !== -1;
         return matchCat && matchText;
       });
 
@@ -577,19 +810,19 @@
       }
       container.innerHTML = list.map(function(b) {
         return '<div class="book-card">' +
-          '<div><span class="book-cat">' + escapeHtml(b.cat) + '</span>' +
+          '<div><span class="book-cat">' + escapeHtml(b.content) + '</span>' +
           '<div class="book-title">' + escapeHtml(b.title) + '</div></div>' +
-          '<a href="' + escapeAttr(b.url) + '" target="_blank" class="book-link">বই খুলুন / পড়ুন</a></div>';
+          '<a href="' + escapeAttr(b.media_url || "#about") + '" target="_blank" class="book-link">বই খুলুন / পড়ুন</a></div>';
       }).join("");
     }
 
     function renderGuides() {
-      var list = siteData.guides || [];
+      var list = liveState.guides || [];
       document.getElementById("guidesContainer").innerHTML = list.map(function(g, idx) {
         return '<div class="guide-item" id="guideItem_' + idx + '">' +
           '<button type="button" class="guide-head" onclick="toggleGuideItem(' + idx + ')">' +
           '<span>' + escapeHtml(g.title) + '</span><span>▾</span></button>' +
-          '<div class="guide-body">' + escapeHtml(g.body) + '</div></div>';
+          '<div class="guide-body">' + escapeHtml(g.content) + '</div></div>';
       }).join("");
     }
 
@@ -599,11 +832,11 @@
     }
 
     function renderQAs() {
-      var list = siteData.qas || [];
+      var list = liveState.qas || [];
       document.getElementById("qaListContainer").innerHTML = list.map(function(item) {
         return '<div class="qa-card">' +
-          '<div class="qa-q">প্রশ্ন: ' + escapeHtml(item.q) + '</div>' +
-          '<div class="qa-a"><strong>উত্তর:</strong> ' + escapeHtml(item.a) + '</div></div>';
+          '<div class="qa-q">প্রশ্ন: ' + escapeHtml(item.title) + '</div>' +
+          '<div class="qa-a"><strong>উত্তর:</strong> ' + escapeHtml(item.content) + '</div></div>';
       }).join("");
     }
 
@@ -653,6 +886,7 @@
       applyLanguage(currentLang === "bn" ? "en" : "bn");
     }
 
+    /* অ্যাডমিন প্যানেল ফাংশনসমূহ */
     function requestAdminAccess() {
       var entered = prompt("অ্যাডমিন প্যানেল খুলতে PIN দিন:");
       if (entered === ADMIN_PIN) {
@@ -662,20 +896,16 @@
       }
     }
 
-    function openAdminModal() {
-      document.getElementById("admNoticeBn").value = siteData.noticeBn || "";
-      document.getElementById("admNoticeEn").value = siteData.noticeEn || "";
-      document.getElementById("admHadithBn").value = siteData.hadithBn || "";
-      document.getElementById("admHadithRefBn").value = siteData.hadithRefBn || "";
-
-      for (var i = 0; i < 3; i++) {
-        var v = (siteData.videos && siteData.videos[i]) ? siteData.videos[i] : { title: "", url: "" };
-        document.getElementById("admVidTitle" + (i + 1)).value = v.title || "";
-        document.getElementById("admVidLink" + (i + 1)).value = v.url || "";
-      }
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "";
+    async function openAdminModal() {
+      document.getElementById("admNoticeBn").value = liveState.noticeBn || "";
+      document.getElementById("admNoticeEn").value = liveState.noticeEn || "";
+      document.getElementById("admHadithBn").value = liveState.hadithBn || "";
+      document.getElementById("admHadithRefBn").value = liveState.hadithRefBn || "";
+      setAdminMsg("⏳ ডাটা লোড হচ্ছে...", false);
       document.getElementById("adminBackdrop").classList.add("open");
+      await fetchCloudData();
+      renderAdminLists();
+      setAdminMsg("", false);
     }
 
     function closeAdminModal() {
@@ -687,105 +917,278 @@
       document.querySelectorAll(".admin-pane").forEach(function(p) { p.classList.remove("active"); });
       if (btnEl) btnEl.classList.add("active");
       document.getElementById(paneId).classList.add("active");
+      setAdminMsg("", false);
     }
 
-    function saveGeneralAdmin() {
-      siteData.noticeBn = document.getElementById("admNoticeBn").value.trim();
-      siteData.noticeEn = document.getElementById("admNoticeEn").value.trim();
-      siteData.hadithBn = document.getElementById("admHadithBn").value.trim();
-      siteData.hadithRefBn = document.getElementById("admHadithRefBn").value.trim();
-      var newVids = [];
-      for (var i = 1; i <= 3; i++) {
-        var t = document.getElementById("admVidTitle" + i).value.trim();
-        var u = document.getElementById("admVidLink" + i).value.trim();
-        if (t && u) newVids.push({ title: t, url: u });
+    function toggleVideoInputType() {
+      var type = document.getElementById("newVidType").value;
+      document.getElementById("vidUrlRow").style.display = (type === "youtube") ? "block" : "none";
+      document.getElementById("vidFileRow").style.display = (type === "direct") ? "block" : "none";
+    }
+
+    async function saveGeneralAdmin() {
+      var btn = document.getElementById("btnSaveGeneral");
+      btn.disabled = true;
+      setAdminMsg("⏳ সেভ হচ্ছে...", false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var cfgObj = {
+          noticeBn: document.getElementById("admNoticeBn").value.trim(),
+          noticeEn: document.getElementById("admNoticeEn").value.trim(),
+          hadithBn: document.getElementById("admHadithBn").value.trim(),
+          hadithEn: liveState.hadithEn || "",
+          hadithRefBn: document.getElementById("admHadithRefBn").value.trim(),
+          hadithRefEn: liveState.hadithRefEn || ""
+        };
+        var existing = await sb.from("website_posts").select("id").eq("section", "config").limit(1);
+        if (existing.data && existing.data.length > 0) {
+          var upd = await sb.from("website_posts").update({ content: JSON.stringify(cfgObj) }).eq("id", existing.data[0].id);
+          if (upd.error) throw upd.error;
+        } else {
+          var ins = await sb.from("website_posts").insert([{ section: "config", title: "site_config", content: JSON.stringify(cfgObj) }]);
+          if (ins.error) throw ins.error;
+        }
+        await fetchCloudData();
+        setAdminMsg("✅ নোটিশ ও হাদিস সবার জন্য লাইভ আপডেট হয়ে গেছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ ত্রুটি: " + (err.message || "সেভ করা যায়নি।"), true);
       }
-      siteData.videos = newVids;
-      persistSiteData();
-      document.getElementById("adminMsg").textContent = "✅ সেভ হয়েছে এবং ওয়েবসাইটে সাথে সাথে আপডেট হয়ে গেছে!";
+      btn.disabled = false;
     }
 
-    function renderAdminLists() {
-      document.getElementById("admBooksList").innerHTML = (siteData.books || []).map(function(b, i) {
-        return '<div class="admin-list-item"><span><strong>[' + escapeHtml(b.cat) + ']</strong> ' + escapeHtml(b.title) + '</span>' +
-          '<button type="button" class="btn-danger" onclick="deleteItem(\'books\',' + i + ')">মুছুন</button></div>';
-      }).join("");
+    async function addNewVideo() {
+      var title = document.getElementById("newVidTitle").value.trim();
+      var type = document.getElementById("newVidType").value;
+      var url = document.getElementById("newVidUrl").value.trim();
+      var fileInput = document.getElementById("newVidFile");
+      var file = fileInput.files && fileInput.files[0];
 
-      document.getElementById("admGuidesList").innerHTML = (siteData.guides || []).map(function(g, i) {
-        return '<div class="admin-list-item"><span>' + escapeHtml(g.title) + '</span>' +
-          '<button type="button" class="btn-danger" onclick="deleteItem(\'guides\',' + i + ')">মুছুন</button></div>';
-      }).join("");
+      if (!title) return setAdminMsg("⚠️ ভিডিওর শিরোনাম লিখুন।", true);
+      if (type === "youtube" && !url) return setAdminMsg("⚠️ YouTube লিংক দিন।", true);
+      if (type === "direct" && !file) return setAdminMsg("⚠️ একটি ভিডিও ফাইল বেছে নিন।", true);
 
-      document.getElementById("admQaList").innerHTML = (siteData.qas || []).map(function(q, i) {
-        return '<div class="admin-list-item"><span>' + escapeHtml(q.q) + '</span>' +
-          '<button type="button" class="btn-danger" onclick="deleteItem(\'qas\',' + i + ')">মুছুন</button></div>';
-      }).join("");
+      var btn = document.getElementById("btnAddVideo");
+      btn.disabled = true;
+      setAdminMsg(type === "direct" ? "⏳ ভিডিও ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন..." : "⏳ ভিডিও যুক্ত হচ্ছে...", false);
+
+      try {
+        await seedDefaultsIfFirstTime();
+        var mediaUrl = url;
+        var storagePath = "";
+        if (type === "direct") {
+          var uploaded = await uploadMediaToBucket(file, "videos");
+          mediaUrl = uploaded.publicUrl;
+          storagePath = uploaded.storagePath;
+        }
+        var ins = await sb.from("website_posts").insert([{
+          section: "video",
+          title: title,
+          content: type,
+          media_url: mediaUrl,
+          storage_path: storagePath
+        }]);
+        if (ins.error) throw ins.error;
+
+        document.getElementById("newVidTitle").value = "";
+        document.getElementById("newVidUrl").value = "";
+        fileInput.value = "";
+        await fetchCloudData();
+        setAdminMsg("✅ নতুন ভিডিও সফলভাবে প্রকাশ হয়েছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ আপলোড ব্যর্থ: " + (err.message || "আবার চেষ্টা করুন।"), true);
+      }
+      btn.disabled = false;
     }
 
-    function deleteItem(key, idx) {
-      siteData[key].splice(idx, 1);
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "🗑️ মুছে ফেলা হয়েছে।";
+    async function addNewAudio() {
+      var title = document.getElementById("newAudioTitle").value.trim();
+      var fileInput = document.getElementById("newAudioFile");
+      var file = fileInput.files && fileInput.files[0];
+
+      if (!title) return setAdminMsg("⚠️ অডিওর শিরোনাম লিখুন।", true);
+      if (!file) return setAdminMsg("⚠️ একটি অডিও ফাইল বেছে নিন।", true);
+
+      var btn = document.getElementById("btnAddAudio");
+      btn.disabled = true;
+      setAdminMsg("⏳ অডিও ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...", false);
+
+      try {
+        await seedDefaultsIfFirstTime();
+        var uploaded = await uploadMediaToBucket(file, "audios");
+        var ins = await sb.from("website_posts").insert([{
+          section: "audio",
+          title: title,
+          content: "audio",
+          media_url: uploaded.publicUrl,
+          storage_path: uploaded.storagePath
+        }]);
+        if (ins.error) throw ins.error;
+
+        document.getElementById("newAudioTitle").value = "";
+        fileInput.value = "";
+        await fetchCloudData();
+        setAdminMsg("✅ নতুন অডিও সফলভাবে প্রকাশ হয়েছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ অডিও আপলোড ব্যর্থ: " + (err.message || "আবার চেষ্টা করুন।"), true);
+      }
+      btn.disabled = false;
     }
 
-    function addNewBook() {
+    async function addNewPost() {
+      var title = document.getElementById("newPostTitle").value.trim();
+      var content = document.getElementById("newPostContent").value.trim();
+      var imgInput = document.getElementById("newPostImage");
+      var file = imgInput.files && imgInput.files[0];
+
+      if (!title || !content) return setAdminMsg("⚠️ পোস্টের শিরোনাম এবং বিস্তারিত লেখা দিন।", true);
+
+      var btn = document.getElementById("btnAddPost");
+      btn.disabled = true;
+      setAdminMsg("⏳ পোস্ট প্রকাশ হচ্ছে...", false);
+
+      try {
+        await seedDefaultsIfFirstTime();
+        var mediaUrl = "";
+        var storagePath = "";
+        if (file) {
+          var uploaded = await uploadMediaToBucket(file, "posts");
+          mediaUrl = uploaded.publicUrl;
+          storagePath = uploaded.storagePath;
+        }
+        var ins = await sb.from("website_posts").insert([{
+          section: "post",
+          title: title,
+          content: content,
+          media_url: mediaUrl,
+          storage_path: storagePath
+        }]);
+        if (ins.error) throw ins.error;
+
+        document.getElementById("newPostTitle").value = "";
+        document.getElementById("newPostContent").value = "";
+        imgInput.value = "";
+        await fetchCloudData();
+        setAdminMsg("✅ নতুন পোস্ট সফলভাবে প্রকাশ হয়েছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ পোস্ট প্রকাশ ব্যর্থ: " + (err.message || "আবার চেষ্টা করুন।"), true);
+      }
+      btn.disabled = false;
+    }
+
+    async function addNewBook() {
       var title = document.getElementById("newBookTitle").value.trim();
       var cat = document.getElementById("newBookCat").value;
       var url = document.getElementById("newBookUrl").value.trim() || "#about";
-      if (!title) return;
-      siteData.books.unshift({ title: title, cat: cat, url: url });
-      document.getElementById("newBookTitle").value = "";
-      document.getElementById("newBookUrl").value = "";
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "✅ নতুন বই যুক্ত হয়েছে!";
+      if (!title) return setAdminMsg("⚠️ বইয়ের নাম লিখুন।", true);
+
+      setAdminMsg("⏳ বই যুক্ত হচ্ছে...", false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var ins = await sb.from("website_posts").insert([{ section: "book", title: title, content: cat, media_url: url, storage_path: "" }]);
+        if (ins.error) throw ins.error;
+        document.getElementById("newBookTitle").value = "";
+        document.getElementById("newBookUrl").value = "";
+        await fetchCloudData();
+        setAdminMsg("✅ নতুন বই যুক্ত হয়েছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ ত্রুটি: " + err.message, true);
+      }
     }
 
-    function addNewGuide() {
+    async function addNewGuide() {
       var title = document.getElementById("newGuideTitle").value.trim();
       var body = document.getElementById("newGuideBody").value.trim();
-      if (!title || !body) return;
-      siteData.guides.unshift({ title: title, body: body });
-      document.getElementById("newGuideTitle").value = "";
-      document.getElementById("newGuideBody").value = "";
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "✅ নতুন দৈনন্দিন গাইড যুক্ত হয়েছে!";
+      if (!title || !body) return setAdminMsg("⚠️ শিরোনাম ও নিয়ম লিখুন।", true);
+
+      setAdminMsg("⏳ গাইড যুক্ত হচ্ছে...", false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var ins = await sb.from("website_posts").insert([{ section: "guide", title: title, content: body, media_url: "", storage_path: "" }]);
+        if (ins.error) throw ins.error;
+        document.getElementById("newGuideTitle").value = "";
+        document.getElementById("newGuideBody").value = "";
+        await fetchCloudData();
+        setAdminMsg("✅ নতুন গাইড যুক্ত হয়েছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ ত্রুটি: " + err.message, true);
+      }
     }
 
-    function addNewQA() {
+    async function addNewQA() {
       var q = document.getElementById("newQaQ").value.trim();
       var a = document.getElementById("newQaA").value.trim();
-      if (!q || !a) return;
-      siteData.qas.unshift({ q: q, a: a });
-      document.getElementById("newQaQ").value = "";
-      document.getElementById("newQaA").value = "";
-      persistSiteData();
-      renderAdminLists();
-      document.getElementById("adminMsg").textContent = "✅ নতুন মাসআলা প্রকাশ হয়েছে!";
+      if (!q || !a) return setAdminMsg("⚠️ প্রশ্ন ও উত্তর লিখুন।", true);
+
+      setAdminMsg("⏳ মাসআলা প্রকাশ হচ্ছে...", false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var ins = await sb.from("website_posts").insert([{ section: "qa", title: q, content: a, media_url: "", storage_path: "" }]);
+        if (ins.error) throw ins.error;
+        document.getElementById("newQaQ").value = "";
+        document.getElementById("newQaA").value = "";
+        await fetchCloudData();
+        setAdminMsg("✅ নতুন মাসআলা প্রকাশ হয়েছে!", false);
+      } catch (err) {
+        setAdminMsg("❌ ত্রুটি: " + err.message, true);
+      }
     }
 
-    function downloadUpdatedHtml() {
-      closeAdminModal();
-      var clone = document.documentElement.cloneNode(true);
-      var store = clone.querySelector("#site-data-store");
-      if (store) {
-        store.textContent = "\n" + JSON.stringify(siteData, null, 2) + "\n  ";
+    async function deleteCloudRow(id, storagePath) {
+      if (!id) {
+        return setAdminMsg("⚠️ এটি ডিফল্ট আইটেম; নতুন কোনো আইটেম যোগ করার পর এটি ডিলিট করতে পারবেন।", true);
       }
-      var hub = clone.querySelector("#islamicHub");
-      if (hub) hub.classList.remove("open");
-      var htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
-      var blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(a.href);
+      if (!confirm("আপনি কি নিশ্চিতভাবে এটি স্থায়ীভাবে মুছে ফেলতে চান?")) return;
+
+      setAdminMsg("⏳ মুছে ফেলা হচ্ছে...", false);
+      try {
+        if (storagePath) {
+          await sb.storage.from("media").remove([storagePath]);
+        }
+        var del = await sb.from("website_posts").delete().eq("id", id);
+        if (del.error) throw del.error;
+        await fetchCloudData();
+        setAdminMsg("🗑️ স্থায়ীভাবে মুছে ফেলা হয়েছে।", false);
+      } catch (err) {
+        setAdminMsg("❌ ডিলিট ব্যর্থ: " + err.message, true);
+      }
+    }
+
+    function renderAdminLists() {
+      document.getElementById("admVideosList").innerHTML = (liveState.videos || []).map(function(v) {
+        var badge = (v.content === "direct") ? "ডাইরেক্ট ভিডিও" : "YouTube";
+        return '<div class="admin-list-item"><span><span class="badge-type">' + badge + '</span>' + escapeHtml(v.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteCloudRow(' + (v.id || 0) + ',\'' + escapeAttr(v.storage_path || "") + '\')">🗑️ মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admAudiosList").innerHTML = (liveState.audios || []).map(function(a) {
+        return '<div class="admin-list-item"><span>🎵 ' + escapeHtml(a.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteCloudRow(' + (a.id || 0) + ',\'' + escapeAttr(a.storage_path || "") + '\')">🗑️ মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admPostsList").innerHTML = (liveState.posts || []).map(function(p) {
+        return '<div class="admin-list-item"><span>📝 ' + escapeHtml(p.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteCloudRow(' + (p.id || 0) + ',\'' + escapeAttr(p.storage_path || "") + '\')">🗑️ মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admBooksList").innerHTML = (liveState.books || []).map(function(b) {
+        return '<div class="admin-list-item"><span><strong>[' + escapeHtml(b.content) + ']</strong> ' + escapeHtml(b.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteCloudRow(' + (b.id || 0) + ',\'\')">🗑️ মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admGuidesList").innerHTML = (liveState.guides || []).map(function(g) {
+        return '<div class="admin-list-item"><span>' + escapeHtml(g.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteCloudRow(' + (g.id || 0) + ',\'\')">🗑️ মুছুন</button></div>';
+      }).join("");
+
+      document.getElementById("admQaList").innerHTML = (liveState.qas || []).map(function(q) {
+        return '<div class="admin-list-item"><span>' + escapeHtml(q.title) + '</span>' +
+          '<button type="button" class="btn-danger" onclick="deleteCloudRow(' + (q.id || 0) + ',\'\')">🗑️ মুছুন</button></div>';
+      }).join("");
     }
 
     document.addEventListener("DOMContentLoaded", function() {
       applyLanguage(currentLang);
+      fetchCloudData();
     });
   </script>
 </body>
