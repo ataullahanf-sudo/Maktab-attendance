@@ -109,7 +109,7 @@
     <div class="lock-box">
       <h2>🔐 অ্যাডমিন লগইন</h2>
       <p style="font-size:13.5px; color:#555;">কন্ট্রোল প্যানেল খুলতে পিন দিন</p>
-      <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••" autofocus>
+      <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="••••">
       <button type="button" onclick="unlockAdmin()">প্রবেশ করুন</button>
       <p id="errTxt" style="color:#b91c1c; font-size:13.5px; font-weight:700; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
       <a href="index.html" style="display:block; margin-top:14px; font-size:13.5px; color:#064e3b; text-decoration:none; font-weight:700;">← মূল ওয়েবসাইটে ফিরে যান</a>
@@ -126,8 +126,8 @@
 
   <div class="container">
     <div class="quick-bar">
-      <a href="https://docs.google.com/spreadsheets" target="_blank" class="q-btn">📊 Google Sheet ডেটাবেস</a>
-      <a href="https://github.com/ataullahanf-sudo/Maktab-attendance" target="_blank" class="q-btn">💻 GitHub ফাইল ম্যানেজার</a>
+      <a href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" class="q-btn">📊 Google Sheet ডেটাবেস</a>
+      <a href="https://github.com/ataullahanf-sudo/Maktab-attendance" target="_blank" rel="noopener" class="q-btn">💻 GitHub ফাইল ম্যানেজার</a>
       <a href="admission.html" class="q-btn">📝 অনলাইন ভর্তি ফর্ম</a>
     </div>
 
@@ -171,7 +171,7 @@
       </div>
     </div>
 
-    <!-- ২. ভিডিও (YouTube লিংক অথবা ডাইরেক্ট ভিডিও ফাইল) -->
+    <!-- ২. ভিডিও -->
     <div class="pane" id="tab-video">
       <div class="card">
         <h2>🎥 ফাউন্ডেশন টিভি (YouTube লিংক বা ডাইরেক্ট ভিডিও)</h2>
@@ -284,20 +284,36 @@
 
   <div id="toast" class="toast">✅ সফলভাবে সেভ হয়েছে!</div>
 
-  <!-- লক স্ক্রিপ্ট সম্পূর্ণ আলাদা রাখা হয়েছে যাতে অন্য কোনো এররেও লগইন কাজ করে -->
+  <!-- স্ক্রিপ্ট ১: শুধুমাত্র পিন লগইন (অন্য কোনো কোডের ওপর নির্ভরশীল নয়) -->
   <script>
+    function toEnglishDigits(str) {
+      var bn = '০১২৩৪৫৬৭৮৯';
+      var out = '';
+      for (var i = 0; i < str.length; i++) {
+        var idx = bn.indexOf(str[i]);
+        out += (idx !== -1) ? String(idx) : str[i];
+      }
+      return out;
+    }
+
     function unlockAdmin() {
-      var entered = document.getElementById('adminPinInput').value.trim();
-      var savedPin = localStorage.getItem('alabraar_pin') || '2242';
+      var inp = document.getElementById('adminPinInput');
+      var err = document.getElementById('errTxt');
+      var entered = toEnglishDigits((inp.value || '').trim());
+      var savedPin = '2242';
+      try {
+        savedPin = localStorage.getItem('alabraar_pin') || '2242';
+      } catch (e) {}
+
       if (entered === savedPin) {
-        document.getElementById('errTxt').style.display = 'none';
+        if (err) err.style.display = 'none';
         document.getElementById('lockScreen').style.display = 'none';
         if (typeof initSupabaseAndLoad === 'function') {
-          initSupabaseAndLoad();
+          try { initSupabaseAndLoad(); } catch (e) {}
         }
       } else {
-        document.getElementById('errTxt').style.display = 'block';
-        document.getElementById('adminPinInput').value = '';
+        if (err) err.style.display = 'block';
+        inp.value = '';
       }
     }
 
@@ -306,10 +322,16 @@
       document.getElementById('lockScreen').style.display = 'flex';
     }
 
-    document.getElementById('adminPinInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') unlockAdmin();
-    });
+    var pinField = document.getElementById('adminPinInput');
+    if (pinField) {
+      pinField.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') unlockAdmin();
+      });
+    }
+  </script>
 
+  <!-- স্ক্রিপ্ট ২: ইন্টারফেস ও নিরাপদ এস্কেপ ফাংশন (HTML এন্টিটি ছাড়া) -->
+  <script>
     function switchTab(id, btn) {
       document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
       document.querySelectorAll('.pane').forEach(function(p) { p.classList.remove('active'); });
@@ -345,23 +367,33 @@
     }
 
     function saveNewPin() {
-      var p = document.getElementById('newPinInput').value.trim();
+      var p = toEnglishDigits((document.getElementById('newPinInput').value || '').trim());
       if (p.length < 4) {
         alert('❌ কমপক্ষে ৪ সংখ্যার পিন দিন!');
         return;
       }
-      localStorage.setItem('alabraar_pin', p);
+      try {
+        localStorage.setItem('alabraar_pin', p);
+      } catch (e) {}
       document.getElementById('newPinInput').value = '';
       showToast('✅ এই ডিভাইসে নতুন পিন সেভ হয়েছে!', false);
       setStatus('✅ এই ব্রাউজারের জন্য নতুন পিন সেভ হয়েছে।', false);
     }
 
     function esc(s) {
-      return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
+      var amp = String.fromCharCode(38);
+      var dq = String.fromCharCode(34);
+      var sq = String.fromCharCode(39);
+      return String(s || '')
+        .split(amp).join(amp + 'amp;')
+        .split('<').join(amp + 'lt;')
+        .split('>').join(amp + 'gt;')
+        .split(dq).join(amp + 'quot;')
+        .split(sq).join(amp + '#39;');
     }
   </script>
 
-  <!-- Supabase ক্লাউড সংযোগ -->
+  <!-- স্ক্রিপ্ট ৩: Supabase ক্লাউড সংযোগ -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     var SUPABASE_URL = "https://uuamjvatgzbivvznaqdf.supabase.co";
@@ -443,7 +475,6 @@
       }
     }
 
-    // প্রথমবার ডাটাবেস ফাঁকা থাকলে বর্তমান ডিফল্ট ভিডিও/বই/গাইডগুলো সংরক্ষণ করে নেবে
     async function seedDefaultsIfFirstTime() {
       if (!sb || hasDbRows) return;
       var starterRows = [
@@ -500,8 +531,9 @@
           var badge = '';
           if (sec === 'video') badge = '<span class="badge">' + (item.content === 'direct' ? 'ডাইরেক্ট ভিডিও' : 'YouTube') + '</span>';
           if (sec === 'book') badge = '<span class="badge">' + esc(item.content) + '</span>';
+          var rowIdx = allRows.indexOf(item);
           return '<div class="list-item"><span>' + badge + esc(item.title) + '</span>' +
-            '<button type="button" class="btn-del" onclick="deleteRow(' + item.id + ')">🗑️ মুছুন</button></div>';
+            '<button type="button" class="btn-del" onclick="deleteRowByIdx(' + rowIdx + ')">🗑️ মুছুন</button></div>';
         }).join('');
       });
     }
@@ -722,15 +754,15 @@
       }
     }
 
-    async function deleteRow(id) {
-      if (!sb || !confirm('আপনি কি নিশ্চিতভাবে এটি স্থায়ীভাবে মুছে ফেলতে চান?')) return;
-      var target = allRows.find(function(r) { return r.id === id; });
+    async function deleteRowByIdx(idx) {
+      var target = allRows[idx];
+      if (!sb || !target || !confirm('আপনি কি নিশ্চিতভাবে এটি স্থায়ীভাবে মুছে ফেলতে চান?')) return;
       setStatus('⏳ মুছে ফেলা হচ্ছে...', false);
       try {
-        if (target && target.storage_path) {
+        if (target.storage_path) {
           await sb.storage.from('media').remove([target.storage_path]);
         }
-        var del = await sb.from('website_posts').delete().eq('id', id);
+        var del = await sb.from('website_posts').delete().eq('id', target.id);
         if (del.error) throw del.error;
         await loadData();
         setStatus('🗑️ সফলভাবে মুছে ফেলা হয়েছে।', false);
