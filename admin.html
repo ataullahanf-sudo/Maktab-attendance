@@ -7,46 +7,99 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
-    body { background: #f3f4f6; color: #1f2937; padding-bottom: 40px; }
-    
-    /* পাসওয়ার্ড লক স্ক্রিন */
+    body { background: #f3f4f6; color: #1f2937; padding-bottom: 45px; line-height: 1.5; }
+
+    /* পাসওয়ার্ড লক স্ক্রিন */
     #lockScreen {
       position: fixed; inset: 0; background: #022c22; z-index: 9999;
       display: flex; justify-content: center; align-items: center; padding: 20px;
     }
     .lock-box {
-      background: white; padding: 30px 25px; border-radius: 16px; width: 100%; max-width: 340px;
-      text-align: center; border-top: 6px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      background: #ffffff; padding: 30px 25px; border-radius: 16px; width: 100%; max-width: 350px;
+      text-align: center; border-top: 6px solid #d97706; box-shadow: 0 12px 28px rgba(0,0,0,0.4);
     }
-    .lock-box h2 { color: #064e3b; margin-bottom: 8px; }
+    .lock-box h2 { color: #064e3b; margin-bottom: 6px; font-size: 22px; }
     .lock-box input {
       width: 100%; padding: 12px; font-size: 22px; text-align: center; letter-spacing: 6px;
-      border: 2px solid #064e3b; border-radius: 8px; margin: 14px 0; font-weight: bold;
+      border: 2px solid #064e3b; border-radius: 8px; margin: 14px 0; font-weight: 700; outline: none;
     }
     .lock-box button {
-      width: 100%; padding: 12px; background: #064e3b; color: white; border: none;
-      border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+      width: 100%; padding: 12px; background: #064e3b; color: #fff; border: none;
+      border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
     }
+    .lock-box button:hover { background: #047857; }
 
+    /* হেডার */
     header {
-      background: #064e3b; color: white; padding: 15px 20px;
-      display: flex; justify-content: space-between; align-items: center;
+      background: #064e3b; color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
       border-bottom: 4px solid #d97706;
     }
     header h1 { font-size: 20px; }
-    .home-btn { background: #d97706; color: white; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; font-size: 14px; }
-    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-    .quick-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .home-btn { background: #d97706; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+    .logout-btn { background: #991b1b; color: #fff; padding: 7px 14px; border-radius: 6px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+
+    .container { max-width: 920px; margin: 20px auto; padding: 0 15px; }
+    .quick-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .q-btn {
-      background: white; border: 2px solid #064e3b; color: #064e3b; padding: 14px;
-      border-radius: 10px; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px;
+      background: #fff; border: 2px solid #064e3b; color: #064e3b; padding: 12px;
+      border-radius: 10px; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px;
     }
-    .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border-top: 4px solid #064e3b; }
+    .q-btn:hover { background: #ecfdf5; }
+
+    .live-banner {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      padding: 10px 14px; border-radius: 9px; font-size: 13.5px; margin-bottom: 16px;
+    }
+
+    /* ট্যাবসমূহ */
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #fff; color: #1f2937; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: #064e3b; color: #fff; border-color: #064e3b; }
+
+    .status-box {
+      display: none; padding: 10px 14px; border-radius: 8px;
+      font-size: 14px; font-weight: 700; margin-bottom: 14px;
+    }
+    .status-box.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .status-box.err { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border-top: 4px solid #064e3b; }
     .card h2 { font-size: 18px; color: #064e3b; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; color: #374151; }
-    input, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
-    .save-btn { margin-top: 14px; background: #047857; color: white; border: none; padding: 11px 22px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #064e3b; color: white; padding: 12px 20px; border-radius: 8px; font-weight: bold; display: none; border-left: 5px solid #d97706; }
+    label { display: block; font-size: 13.5px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; color: #374151; }
+    input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; background: #fff; }
+    .save-btn { margin-top: 14px; background: #047857; color: #fff; border: none; padding: 11px 22px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; }
+    .save-btn:hover { background: #065f46; }
+    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* লিস্ট ও ডিলিট বাটন */
+    .list-wrap { margin-top: 16px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 12px; border: 1px solid #e5e7eb; border-radius: 8px;
+      margin-bottom: 8px; background: #f9fafb; font-size: 14px;
+    }
+    .badge { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 11.5px; font-weight: 700; background: #fef3c7; color: #92400e; margin-right: 6px; }
+    .btn-del {
+      background: #fee2e2; color: #991b1b; border: 1px solid #f87171;
+      padding: 5px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-del:hover { background: #dc2626; color: #fff; }
+
+    .note { font-size: 12.5px; color: #6b7280; margin-top: 6px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #064e3b; color: #fff;
+      padding: 12px 20px; border-radius: 8px; font-weight: 700; display: none;
+      border-left: 5px solid #d97706; box-shadow: 0 8px 20px rgba(0,0,0,0.25); z-index: 10000;
+    }
   </style>
 </head>
 <body>
@@ -55,132 +108,636 @@
   <div id="lockScreen">
     <div class="lock-box">
       <h2>🔐 অ্যাডমিন লগইন</h2>
-      <p style="font-size:13px; color:#555;">কন্ট্রোল প্যানেল খুলতে পিন দিন</p>
+      <p style="font-size:13.5px; color:#555;">কন্ট্রোল প্যানেল খুলতে পিন দিন</p>
       <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••" autofocus>
       <button type="button" onclick="unlockAdmin()">প্রবেশ করুন</button>
-      <p id="errTxt" style="color:#b91c1c; font-size:13px; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
-      <a href="index.html" style="display:block; margin-top:12px; font-size:13px; color:#064e3b; text-decoration:none; font-weight:bold;">← হোমপেজে ফিরে যান</a>
+      <p id="errTxt" style="color:#b91c1c; font-size:13.5px; font-weight:700; margin-top:8px; display:none;">❌ ভুল পিন! আবার চেষ্টা করুন।</p>
+      <a href="index.html" style="display:block; margin-top:14px; font-size:13.5px; color:#064e3b; text-decoration:none; font-weight:700;">← মূল ওয়েবসাইটে ফিরে যান</a>
     </div>
   </div>
 
   <header>
-    <h1>⚙️ অ্যাডমিন কন্ট্রোল প্যানেল</h1>
-    <a href="index.html" class="home-btn">🏠 মূল ওয়েবসাইটে ফিরুন</a>
+    <h1>⚙️ লাইভ অ্যাডমিন কন্ট্রোল প্যানেল</h1>
+    <div class="head-actions">
+      <a href="index.html" class="home-btn">🏠 মূল ওয়েবসাইট</a>
+      <button type="button" class="logout-btn" onclick="logoutAdmin()">লগআউট</button>
+    </div>
   </header>
 
   <div class="container">
     <div class="quick-bar">
-      <a href="attendance.html" class="q-btn">📋 হাজিরা পোর্টাল খুলুন</a>
       <a href="https://docs.google.com/spreadsheets" target="_blank" class="q-btn">📊 Google Sheet ডেটাবেস</a>
       <a href="https://github.com/ataullahanf-sudo/Maktab-attendance" target="_blank" class="q-btn">💻 GitHub ফাইল ম্যানেজার</a>
+      <a href="admission.html" class="q-btn">📝 অনলাইন ভর্তি ফর্ম</a>
     </div>
 
-    <div class="card">
-      <h2>📢 জরুরি ব্রেকিং নোটিশ পরিবর্তন করুন</h2>
-      <label>বাংলা নোটিশ:</label>
-      <textarea id="inNoticeBn" rows="2"></textarea>
-      <label>English Notice:</label>
-      <textarea id="inNoticeEn" rows="2"></textarea>
-      <button class="save-btn" onclick="saveNotice()">নোটিশ সেভ করুন</button>
+    <div class="live-banner">
+      ✅ <strong>লাইভ ক্লাউড সিস্টেম (Supabase):</strong> এখানে যা সেভ, আপলোড বা ডিলিট করবেন তা কোনো HTML ডাউনলোড বা GitHub আপলোড ছাড়াই <strong>সবার মোবাইলে সরাসরি আপডেট</strong> হয়ে যাবে।
     </div>
 
-    <div class="card">
-      <h2>📖 আজকের হাদিস পরিবর্তন করুন</h2>
-      <label>হাদিস (বাংলায়):</label>
-      <textarea id="inHadithBn" rows="2"></textarea>
-      <label>রেফারেন্স (বাংলায়):</label>
-      <input type="text" id="inRefBn">
-      <label>Hadith (In English):</label>
-      <textarea id="inHadithEn" rows="2"></textarea>
-      <label>Reference (In English):</label>
-      <input type="text" id="inRefEn">
-      <button class="save-btn" onclick="saveHadith()">হাদিস সেভ করুন</button>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('tab-config', this)">📢 নোটিশ ও হাদিস</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-video', this)">🎥 ভিডিও</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-audio', this)">🎧 অডিও</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-post', this)">📝 লেখার পোস্ট</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-book', this)">📖 লাইব্রেরি</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-guide', this)">🕌 গাইড</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-qa', this)">❓ মাসআলা</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-pin', this)">🔐 পিন পরিবর্তন</button>
     </div>
 
-    <div class="card">
-      <h2>🎥 ফাউন্ডেশন টিভি (YouTube ভিডিও লিঙ্ক)</h2>
-      <label>ভিডিও ১:</label>
-      <input type="text" id="vTitle1" placeholder="ভিডিও ১-এর নাম">
-      <input type="url" id="vUrl1" placeholder="https://www.youtube.com/watch?v=..." style="margin-top:5px;">
-      <label>ভিডিও ২:</label>
-      <input type="text" id="vTitle2" placeholder="ভিডিও ২-এর নাম">
-      <input type="url" id="vUrl2" placeholder="https://www.youtube.com/watch?v=..." style="margin-top:5px;">
-      <label>ভিডিও ৩:</label>
-      <input type="text" id="vTitle3" placeholder="ভিডিও ৩-এর নাম">
-      <input type="url" id="vUrl3" placeholder="https://www.youtube.com/watch?v=..." style="margin-top:5px;">
-      <button class="save-btn" onclick="saveVideos()">ভিডিও সেভ করুন</button>
+    <div id="statusBox" class="status-box"></div>
+
+    <!-- ১. নোটিশ ও হাদিস -->
+    <div class="pane active" id="tab-config">
+      <div class="card">
+        <h2>📢 জরুরি নোটিশ ও 📖 আজকের হাদিস</h2>
+        <label>জরুরি নোটিশ (বাংলা):</label>
+        <textarea id="inNoticeBn" rows="2"></textarea>
+        <label>Latest Notice (English):</label>
+        <textarea id="inNoticeEn" rows="2"></textarea>
+
+        <hr style="margin:16px 0; border:none; border-top:1px solid #e5e7eb;">
+
+        <label>আজকের হাদিস (বাংলায়):</label>
+        <textarea id="inHadithBn" rows="2"></textarea>
+        <label>রেফারেন্স (বাংলায়):</label>
+        <input type="text" id="inRefBn">
+        <label>Hadith (In English):</label>
+        <textarea id="inHadithEn" rows="2"></textarea>
+        <label>Reference (In English):</label>
+        <input type="text" id="inRefEn">
+        <button type="button" class="save-btn" id="btnSaveCfg" onclick="saveConfig()">💾 নোটিশ ও হাদিস লাইভ সেভ করুন</button>
+      </div>
     </div>
 
-    <div class="card" style="border-top-color: #d97706;">
-      <h2>🔐 নিরাপত্তা পিন (PIN) পরিবর্তন করুন</h2>
-      <label>নতুন ৪-৬ সংখ্যার পিন লিখুন:</label>
-      <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="••••">
-      <button class="save-btn" style="background:#d97706;" onclick="saveNewPin()">পিন পরিবর্তন করুন</button>
+    <!-- ২. ভিডিও (YouTube লিংক অথবা ডাইরেক্ট ভিডিও ফাইল) -->
+    <div class="pane" id="tab-video">
+      <div class="card">
+        <h2>🎥 ফাউন্ডেশন টিভি (YouTube লিংক বা ডাইরেক্ট ভিডিও)</h2>
+        <label>ভিডিওর শিরোনাম *:</label>
+        <input type="text" id="vidTitle" placeholder="যেমন: বার্ষিক জলসা কুরআন তিলাওয়াত">
+        <label>আপলোডের ধরন:</label>
+        <select id="vidType" onchange="toggleVidType()">
+          <option value="youtube">🔗 YouTube ভিডিও লিংক</option>
+          <option value="direct">📹 ডাইরেক্ট ভিডিও ফাইল আপলোড (MP4/গ্যালারি থেকে)</option>
+        </select>
+        <div id="vidUrlWrap">
+          <label>YouTube ভিডিও লিংক *:</label>
+          <input type="url" id="vidUrl" placeholder="https://youtu.be/...">
+        </div>
+        <div id="vidFileWrap" style="display:none;">
+          <label>ভিডিও ফাইল বেছে নিন (MP4/WebM) *:</label>
+          <input type="file" id="vidFile" accept="video/*">
+          <p class="note">সাধারণত ৫০ মেগাবাইটের কম আকারের ভিডিও দ্রুত আপলোড হয়।</p>
+        </div>
+        <button type="button" class="save-btn" id="btnAddVid" onclick="addVideo()">➕ ভিডিও আপলোড ও প্রকাশ করুন</button>
+        <div class="list-wrap" id="list-video"></div>
+      </div>
+    </div>
+
+    <!-- ৩. ডাইরেক্ট অডিও -->
+    <div class="pane" id="tab-audio">
+      <div class="card">
+        <h2>🎧 অডিও গ্যালারি ও বয়ান (ডাইরেক্ট আপলোড)</h2>
+        <label>অডিও বা বয়ানের শিরোনাম *:</label>
+        <input type="text" id="audTitle" placeholder="যেমন: সকাল-সন্ধ্যার মাসনুন দোয়া ও জিকির">
+        <label>অডিও ফাইল বেছে নিন (MP3, WAV, M4A) *:</label>
+        <input type="file" id="audFile" accept="audio/*">
+        <button type="button" class="save-btn" id="btnAddAud" onclick="addAudio()">➕ অডিও আপলোড ও প্রকাশ করুন</button>
+        <div class="list-wrap" id="list-audio"></div>
+      </div>
+    </div>
+
+    <!-- ৪. লেখার পোস্ট -->
+    <div class="pane" id="tab-post">
+      <div class="card">
+        <h2>📝 সাম্প্রতিক পোস্ট ও ঘোষণা</h2>
+        <label>পোস্টের শিরোনাম *:</label>
+        <input type="text" id="postTitle" placeholder="যেমন: পবিত্র রমজান মাসের ছুটির বিজ্ঞপ্তি">
+        <label>বিস্তারিত লেখা *:</label>
+        <textarea id="postBody" rows="4" placeholder="পোস্টের লেখা বিস্তারিত লিখুন..."></textarea>
+        <label>সাথে ছবি দিতে চাইলে বেছে নিন (ঐচ্ছিক):</label>
+        <input type="file" id="postImg" accept="image/*">
+        <button type="button" class="save-btn" id="btnAddPost" onclick="addPost()">➕ পোস্ট প্রকাশ করুন</button>
+        <div class="list-wrap" id="list-post"></div>
+      </div>
+    </div>
+
+    <!-- ৫. লাইব্রেরি -->
+    <div class="pane" id="tab-book">
+      <div class="card">
+        <h2>📖 ইসলামিক ডিজিটাল লাইব্রেরি</h2>
+        <label>বইয়ের নাম *:</label>
+        <input type="text" id="bookTitle" placeholder="যেমন: নূরানী কায়দা">
+        <label>বিভাগ:</label>
+        <select id="bookCat">
+          <option value="কুরআন">কুরআন</option>
+          <option value="হাদিস">হাদিস</option>
+          <option value="ফিকহ">ফিকহ</option>
+          <option value="দোয়া ও শিক্ষামূলক">দোয়া ও শিক্ষামূলক</option>
+        </select>
+        <label>বইয়ের PDF / Google Drive লিংক *:</label>
+        <input type="url" id="bookUrl" placeholder="https://drive.google.com/...">
+        <button type="button" class="save-btn" id="btnAddBook" onclick="addBook()">➕ বই যুক্ত করুন</button>
+        <div class="list-wrap" id="list-book"></div>
+      </div>
+    </div>
+
+    <!-- ৬. দৈনন্দিন গাইড -->
+    <div class="pane" id="tab-guide">
+      <div class="card">
+        <h2>🕌 দৈনন্দিন ইসলামিক গাইড</h2>
+        <label>গাইডের শিরোনাম *:</label>
+        <input type="text" id="guideTitle" placeholder="যেমন: অজুর ফরজ ও সুন্নত">
+        <label>বিস্তারিত নিয়ম *:</label>
+        <textarea id="guideBody" rows="4" placeholder="নিয়ম ও মাসআলা লিখুন..."></textarea>
+        <button type="button" class="save-btn" id="btnAddGuide" onclick="addGuide()">➕ গাইড যুক্ত করুন</button>
+        <div class="list-wrap" id="list-guide"></div>
+      </div>
+    </div>
+
+    <!-- ৭. প্রশ্নোত্তর ও মাসআলা -->
+    <div class="pane" id="tab-qa">
+      <div class="card">
+        <h2>❓ প্রশ্নোত্তর ও মাসআলা</h2>
+        <label>প্রশ্ন *:</label>
+        <input type="text" id="qaQ" placeholder="প্রশ্ন লিখুন">
+        <label>উত্তর / মাসআলা *:</label>
+        <textarea id="qaA" rows="4" placeholder="সঠিক উত্তর লিখুন..."></textarea>
+        <button type="button" class="save-btn" id="btnAddQA" onclick="addQA()">➕ মাসআলা প্রকাশ করুন</button>
+        <div class="list-wrap" id="list-qa"></div>
+      </div>
+    </div>
+
+    <!-- ৮. পিন পরিবর্তন -->
+    <div class="pane" id="tab-pin">
+      <div class="card" style="border-top-color:#d97706;">
+        <h2>🔐 নিরাপত্তা পিন (PIN) পরিবর্তন করুন</h2>
+        <label>নতুন ৪–৬ সংখ্যার পিন লিখুন:</label>
+        <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="••••">
+        <p class="note">নতুন পিনটি এই ব্রাউজারে/ডিভাইসে সংরক্ষিত থাকবে; অন্য ডিভাইসে ডিফল্ট পিন 2242 কাজ করবে।</p>
+        <button type="button" class="save-btn" style="background:#d97706;" onclick="saveNewPin()">পিন পরিবর্তন করুন</button>
+      </div>
     </div>
   </div>
 
-  <div id="toast" class="toast">✅ সফলভাবে সেভ হয়েছে!</div>
+  <div id="toast" class="toast">✅ সফলভাবে সেভ হয়েছে!</div>
 
+  <!-- লক স্ক্রিপ্ট সম্পূর্ণ আলাদা রাখা হয়েছে যাতে অন্য কোনো এররেও লগইন কাজ করে -->
   <script>
     function unlockAdmin() {
       var entered = document.getElementById('adminPinInput').value.trim();
       var savedPin = localStorage.getItem('alabraar_pin') || '2242';
       if (entered === savedPin) {
+        document.getElementById('errTxt').style.display = 'none';
         document.getElementById('lockScreen').style.display = 'none';
+        if (typeof initSupabaseAndLoad === 'function') {
+          initSupabaseAndLoad();
+        }
       } else {
         document.getElementById('errTxt').style.display = 'block';
         document.getElementById('adminPinInput').value = '';
       }
     }
+
+    function logoutAdmin() {
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('lockScreen').style.display = 'flex';
+    }
+
     document.getElementById('adminPinInput').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') unlockAdmin();
     });
 
-    function showToast(msg) {
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.pane').forEach(function(p) { p.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      setStatus('', false);
+    }
+
+    function toggleVidType() {
+      var t = document.getElementById('vidType').value;
+      document.getElementById('vidUrlWrap').style.display = (t === 'youtube') ? 'block' : 'none';
+      document.getElementById('vidFileWrap').style.display = (t === 'direct') ? 'block' : 'none';
+    }
+
+    function showToast(msg, isErr) {
       var t = document.getElementById('toast');
       t.innerText = msg;
+      t.style.background = isErr ? '#991b1b' : '#064e3b';
       t.style.display = 'block';
-      setTimeout(function() { t.style.display = 'none'; }, 2500);
+      setTimeout(function() { t.style.display = 'none'; }, 3000);
     }
 
-    window.onload = function() {
-      document.getElementById('inNoticeBn').value = localStorage.getItem('site_notice_bn') || '২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে \'অনলাইন ভর্তি\' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।';
-      document.getElementById('inNoticeEn').value = localStorage.getItem('site_notice_en') || 'Admissions are open for the 2026-27 academic session. Click on \'Online Admission\' to apply online or contact the foundation office directly.';
-      document.getElementById('inHadithBn').value = localStorage.getItem('site_hadith_bn') || '“তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে নিজে কুরআন শিক্ষা করে এবং অন্যকে তা শিক্ষা দেয়।”';
-      document.getElementById('inRefBn').value = localStorage.getItem('site_hadith_ref_bn') || '— সহীহ বুখারী (৫০২৭)';
-      document.getElementById('inHadithEn').value = localStorage.getItem('site_hadith_en') || '“The best among you are those who learn the Quran and teach it to others.”';
-      document.getElementById('inRefEn').value = localStorage.getItem('site_hadith_ref_en') || '— Sahih al-Bukhari (5027)';
-      for (var i = 1; i <= 3; i++) {
-        document.getElementById('vTitle' + i).value = localStorage.getItem('site_vid_title_' + i) || '';
-        document.getElementById('vUrl' + i).value = localStorage.getItem('site_vid_url_' + i) || '';
+    function setStatus(msg, isErr) {
+      var box = document.getElementById('statusBox');
+      if (!msg) {
+        box.className = 'status-box';
+        box.textContent = '';
+        return;
       }
-    };
+      box.className = 'status-box ' + (isErr ? 'err' : 'ok');
+      box.textContent = msg;
+    }
 
-    function saveNotice() {
-      localStorage.setItem('site_notice_bn', document.getElementById('inNoticeBn').value.trim());
-      localStorage.setItem('site_notice_en', document.getElementById('inNoticeEn').value.trim());
-      showToast('✅ নোটিশ আপডেট হয়েছে!');
-    }
-    function saveHadith() {
-      localStorage.setItem('site_hadith_bn', document.getElementById('inHadithBn').value.trim());
-      localStorage.setItem('site_hadith_ref_bn', document.getElementById('inRefBn').value.trim());
-      localStorage.setItem('site_hadith_en', document.getElementById('inHadithEn').value.trim());
-      localStorage.setItem('site_hadith_ref_en', document.getElementById('inRefEn').value.trim());
-      showToast('✅ আজকের হাদিস আপডেট হয়েছে!');
-    }
-    function saveVideos() {
-      for (var i = 1; i <= 3; i++) {
-        localStorage.setItem('site_vid_title_' + i, document.getElementById('vTitle' + i).value.trim());
-        localStorage.setItem('site_vid_url_' + i, document.getElementById('vUrl' + i).value.trim());
-      }
-      showToast('✅ ফাউন্ডেশন টিভি ভিডিও আপডেট হয়েছে!');
-    }
     function saveNewPin() {
       var p = document.getElementById('newPinInput').value.trim();
-      if (p.length < 4) { alert('❌ কমপক্ষে ৪ সংখ্যার পিন দিন!'); return; }
+      if (p.length < 4) {
+        alert('❌ কমপক্ষে ৪ সংখ্যার পিন দিন!');
+        return;
+      }
       localStorage.setItem('alabraar_pin', p);
       document.getElementById('newPinInput').value = '';
-      showToast('✅ নতুন পিন সেভ হয়েছে!');
+      showToast('✅ এই ডিভাইসে নতুন পিন সেভ হয়েছে!', false);
+      setStatus('✅ এই ব্রাউজারের জন্য নতুন পিন সেভ হয়েছে।', false);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
+    }
+  </script>
+
+  <!-- Supabase ক্লাউড সংযোগ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    var SUPABASE_URL = "https://uuamjvatgzbivvznaqdf.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_ppWVOWfP5kWxZ77-c6A60w_bv8qlPvD";
+    var sb = null;
+    var allRows = [];
+    var hasDbRows = false;
+
+    var DEFAULT_DATA = {
+      noticeBn: "২০২৬-২৭ শিক্ষাবর্ষের নতুন ছাত্র-ছাত্রী ভর্তি চলছে। অনলাইনে আবেদন করতে 'অনলাইন ভর্তি' বাটনে ক্লিক করুন অথবা সরাসরি মাদ্রাসা অফিসে যোগাযোগ করুন।",
+      noticeEn: "Admissions are open for the 2026-27 academic session. Click on 'Online Admission' to apply online or contact the foundation office directly.",
+      hadithBn: "“তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে নিজে কুরআন শিক্ষা করে এবং অন্যকে তা শিক্ষা দেয়।”",
+      hadithRefBn: "— সহীহ বুখারী (৫০২৭)",
+      hadithEn: "“The best among you are those who learn the Quran and teach it to others.”",
+      hadithRefEn: "— Sahih al-Bukhari (5027)",
+      videos: [
+        { title: "সুললিত কণ্ঠে পবিত্র কুরআন তিলাওয়াত — ক্বারী মুজিবুর রহমান সাহেব", content: "youtube", media_url: "https://youtu.be/pDpHgDFOoHQ" },
+        { title: "হাসবি রাব্বি জাল্লাল্লাহ (ইসলামিক গজল) — সুভান খাঁন", content: "youtube", media_url: "https://youtu.be/5YtbKAzU5zc" }
+      ],
+      books: [
+        { title: "নূরানী কায়দা ও সহীহ তিলাওয়াত গাইড", content: "কুরআন", media_url: "#about" },
+        { title: "রিয়াদুস সালেহীন — নির্বাচিত হাদিস সংকলন", content: "হাদিস", media_url: "#about" },
+        { title: "তাহারাত ও সালাত — সহজ ফিকহ নির্দেশিকা", content: "ফিকহ", media_url: "#about" },
+        { title: "হিসনুল মুসলিম — দৈনন্দিন মাসনুন দোয়া", content: "দোয়া ও শিক্ষামূলক", media_url: "#about" }
+      ],
+      guides: [
+        { title: "অজুর ফরজ ও সুন্নতসমূহ", content: "অজুর চারটি ফরজ: ১. মুখমণ্ডল ধোয়া, ২. উভয় হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা, ৪. উভয় পা টাখনুসহ ধোয়া। শুরুতে বিসমিল্লাহ বলা ও ধারাবাহিকতা রক্ষা করা সুন্নত।" },
+        { title: "পাঁচ ওয়াক্ত নামাজের প্রস্তুতি ও ফরজসমূহ", content: "ওয়াক্ত শুরু হওয়ার পর পবিত্রতা অর্জন করে সতর ঢেকে কিবলামুখী হয়ে একাগ্রতার সাথে নামাজ আদায় করতে হবে।" },
+        { title: "দৈনন্দিন সুন্নত ও আদব", content: "ঘুম থেকে ওঠা, খাওয়া-দাওয়া, ঘরে প্রবেশ ও বের হওয়ার সময় সালাম ও মাসনুন দোয়া পড়ার অভ্যাস গড়ে তুলুন।" }
+      ],
+      qas: [
+        { title: "ফাউন্ডেশনে নতুন ভর্তির জন্য কী কী কাগজপত্র লাগে?", content: "ছাত্র/ছাত্রীর জন্ম শংসাপত্র বা আধার কার্ডের কপি, ২ কপি পাসপোর্ট সাইজ ছবি এবং অভিভাবকের মোবাইল নম্বর।" }
+      ]
+    };
+
+    function fillConfigInputs(p) {
+      document.getElementById('inNoticeBn').value = p.noticeBn || DEFAULT_DATA.noticeBn;
+      document.getElementById('inNoticeEn').value = p.noticeEn || DEFAULT_DATA.noticeEn;
+      document.getElementById('inHadithBn').value = p.hadithBn || DEFAULT_DATA.hadithBn;
+      document.getElementById('inRefBn').value = p.hadithRefBn || DEFAULT_DATA.hadithRefBn;
+      document.getElementById('inHadithEn').value = p.hadithEn || DEFAULT_DATA.hadithEn;
+      document.getElementById('inRefEn').value = p.hadithRefEn || DEFAULT_DATA.hadithRefEn;
+    }
+
+    function initSupabaseAndLoad() {
+      fillConfigInputs(DEFAULT_DATA);
+      try {
+        if (!window.supabase) {
+          setStatus('❌ Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি রিফ্রেশ করুন।', true);
+          return;
+        }
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        loadData();
+      } catch (e) {
+        setStatus('❌ Supabase সংযোগ ত্রুটি: ' + e.message, true);
+      }
+    }
+
+    async function loadData() {
+      if (!sb) return;
+      setStatus('⏳ ডাটাবেস থেকে তথ্য লোড হচ্ছে...', false);
+      try {
+        var res = await sb.from('website_posts').select('*').order('created_at', { ascending: false });
+        if (res.error) throw res.error;
+        allRows = res.data || [];
+        hasDbRows = allRows.length > 0;
+
+        var cfg = allRows.find(function(r) { return r.section === 'config'; });
+        if (cfg) {
+          try {
+            var p = JSON.parse(cfg.content || '{}');
+            fillConfigInputs(p);
+          } catch (e) {}
+        }
+        renderLists();
+        setStatus('', false);
+      } catch (e) {
+        setStatus('❌ ডাটাবেস ত্রুটি: ' + (e.message || e), true);
+      }
+    }
+
+    // প্রথমবার ডাটাবেস ফাঁকা থাকলে বর্তমান ডিফল্ট ভিডিও/বই/গাইডগুলো সংরক্ষণ করে নেবে
+    async function seedDefaultsIfFirstTime() {
+      if (!sb || hasDbRows) return;
+      var starterRows = [
+        {
+          section: 'config',
+          title: 'site_config',
+          content: JSON.stringify({
+            noticeBn: DEFAULT_DATA.noticeBn,
+            noticeEn: DEFAULT_DATA.noticeEn,
+            hadithBn: DEFAULT_DATA.hadithBn,
+            hadithRefBn: DEFAULT_DATA.hadithRefBn,
+            hadithEn: DEFAULT_DATA.hadithEn,
+            hadithRefEn: DEFAULT_DATA.hadithRefEn
+          }),
+          media_url: '',
+          storage_path: ''
+        }
+      ];
+      DEFAULT_DATA.videos.forEach(function(v) {
+        starterRows.push({ section: 'video', title: v.title, content: 'youtube', media_url: v.media_url, storage_path: '' });
+      });
+      DEFAULT_DATA.books.forEach(function(b) {
+        starterRows.push({ section: 'book', title: b.title, content: b.content, media_url: b.media_url, storage_path: '' });
+      });
+      DEFAULT_DATA.guides.forEach(function(g) {
+        starterRows.push({ section: 'guide', title: g.title, content: g.content, media_url: '', storage_path: '' });
+      });
+      DEFAULT_DATA.qas.forEach(function(q) {
+        starterRows.push({ section: 'qa', title: q.title, content: q.content, media_url: '', storage_path: '' });
+      });
+      var ins = await sb.from('website_posts').insert(starterRows);
+      if (ins.error) throw ins.error;
+      hasDbRows = true;
+    }
+
+    function renderLists() {
+      var groups = {
+        video: 'list-video',
+        audio: 'list-audio',
+        post: 'list-post',
+        book: 'list-book',
+        guide: 'list-guide',
+        qa: 'list-qa'
+      };
+      Object.keys(groups).forEach(function(sec) {
+        var items = allRows.filter(function(r) { return r.section === sec; });
+        var el = document.getElementById(groups[sec]);
+        if (!el) return;
+        if (!items.length) {
+          el.innerHTML = '<p style="color:#6b7280; font-size:13.5px;">ডাটাবেসে এখনো কোনো আইটেম যুক্ত করা হয়নি।</p>';
+          return;
+        }
+        el.innerHTML = items.map(function(item) {
+          var badge = '';
+          if (sec === 'video') badge = '<span class="badge">' + (item.content === 'direct' ? 'ডাইরেক্ট ভিডিও' : 'YouTube') + '</span>';
+          if (sec === 'book') badge = '<span class="badge">' + esc(item.content) + '</span>';
+          return '<div class="list-item"><span>' + badge + esc(item.title) + '</span>' +
+            '<button type="button" class="btn-del" onclick="deleteRow(' + item.id + ')">🗑️ মুছুন</button></div>';
+        }).join('');
+      });
+    }
+
+    async function uploadFile(file, folder) {
+      var extMatch = file.name.match(/\.[a-zA-Z0-9]+$/);
+      var ext = extMatch ? extMatch[0].toLowerCase() : '';
+      var base = file.name.replace(/\.[a-zA-Z0-9]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) || 'file';
+      var path = folder + '/' + Date.now() + '_' + base + ext;
+      var up = await sb.storage.from('media').upload(path, file, { cacheControl: '3600', upsert: false });
+      if (up.error) throw up.error;
+      var pub = sb.storage.from('media').getPublicUrl(path);
+      return { url: pub.data.publicUrl, path: path };
+    }
+
+    async function saveConfig() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var btn = document.getElementById('btnSaveCfg');
+      btn.disabled = true;
+      setStatus('⏳ সেভ হচ্ছে...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var obj = {
+          noticeBn: document.getElementById('inNoticeBn').value.trim(),
+          noticeEn: document.getElementById('inNoticeEn').value.trim(),
+          hadithBn: document.getElementById('inHadithBn').value.trim(),
+          hadithRefBn: document.getElementById('inRefBn').value.trim(),
+          hadithEn: document.getElementById('inHadithEn').value.trim(),
+          hadithRefEn: document.getElementById('inRefEn').value.trim()
+        };
+        var existing = await sb.from('website_posts').select('id').eq('section', 'config').limit(1);
+        var q = (existing.data && existing.data.length > 0)
+          ? await sb.from('website_posts').update({ content: JSON.stringify(obj) }).eq('id', existing.data[0].id)
+          : await sb.from('website_posts').insert([{ section: 'config', title: 'site_config', content: JSON.stringify(obj), media_url: '', storage_path: '' }]);
+        if (q.error) throw q.error;
+        await loadData();
+        setStatus('✅ নোটিশ ও হাদিস সবার জন্য লাইভ আপডেট হয়েছে!', false);
+        showToast('✅ নোটিশ ও হাদিস সেভ হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ সেভ ব্যর্থ: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addVideo() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var title = document.getElementById('vidTitle').value.trim();
+      var type = document.getElementById('vidType').value;
+      var url = document.getElementById('vidUrl').value.trim();
+      var fIn = document.getElementById('vidFile');
+      var file = fIn.files && fIn.files[0];
+
+      if (!title) return setStatus('⚠️ ভিডিওর শিরোনাম লিখুন।', true);
+      if (type === 'youtube' && !url) return setStatus('⚠️ YouTube লিংক দিন।', true);
+      if (type === 'direct' && !file) return setStatus('⚠️ একটি ভিডিও ফাইল বেছে নিন।', true);
+
+      var btn = document.getElementById('btnAddVid');
+      btn.disabled = true;
+      setStatus(type === 'direct' ? '⏳ ভিডিও ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...' : '⏳ ভিডিও যুক্ত হচ্ছে...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var mUrl = url, sPath = '';
+        if (type === 'direct') {
+          var u = await uploadFile(file, 'videos');
+          mUrl = u.url;
+          sPath = u.path;
+        }
+        var ins = await sb.from('website_posts').insert([{ section: 'video', title: title, content: type, media_url: mUrl, storage_path: sPath }]);
+        if (ins.error) throw ins.error;
+        document.getElementById('vidTitle').value = '';
+        document.getElementById('vidUrl').value = '';
+        fIn.value = '';
+        await loadData();
+        setStatus('✅ ভিডিও সফলভাবে প্রকাশ হয়েছে!', false);
+        showToast('✅ ভিডিও প্রকাশ হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ আপলোড ব্যর্থ: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addAudio() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var title = document.getElementById('audTitle').value.trim();
+      var fIn = document.getElementById('audFile');
+      var file = fIn.files && fIn.files[0];
+      if (!title || !file) return setStatus('⚠️ শিরোনাম এবং অডিও ফাইল দুটিই দিন।', true);
+
+      var btn = document.getElementById('btnAddAud');
+      btn.disabled = true;
+      setStatus('⏳ অডিও ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var u = await uploadFile(file, 'audios');
+        var ins = await sb.from('website_posts').insert([{ section: 'audio', title: title, content: 'audio', media_url: u.url, storage_path: u.path }]);
+        if (ins.error) throw ins.error;
+        document.getElementById('audTitle').value = '';
+        fIn.value = '';
+        await loadData();
+        setStatus('✅ অডিও সফলভাবে প্রকাশ হয়েছে!', false);
+        showToast('✅ অডিও প্রকাশ হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ অডিও আপলোড ব্যর্থ: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addPost() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var title = document.getElementById('postTitle').value.trim();
+      var body = document.getElementById('postBody').value.trim();
+      var fIn = document.getElementById('postImg');
+      var file = fIn.files && fIn.files[0];
+      if (!title || !body) return setStatus('⚠️ পোস্টের শিরোনাম ও বিস্তারিত লেখা দুটিই দিন।', true);
+
+      var btn = document.getElementById('btnAddPost');
+      btn.disabled = true;
+      setStatus('⏳ পোস্ট প্রকাশ হচ্ছে...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var mUrl = '', sPath = '';
+        if (file) {
+          var u = await uploadFile(file, 'posts');
+          mUrl = u.url;
+          sPath = u.path;
+        }
+        var ins = await sb.from('website_posts').insert([{ section: 'post', title: title, content: body, media_url: mUrl, storage_path: sPath }]);
+        if (ins.error) throw ins.error;
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postBody').value = '';
+        fIn.value = '';
+        await loadData();
+        setStatus('✅ পোস্ট সফলভাবে প্রকাশ হয়েছে!', false);
+        showToast('✅ পোস্ট প্রকাশ হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ পোস্ট প্রকাশ ব্যর্থ: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addBook() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var title = document.getElementById('bookTitle').value.trim();
+      var cat = document.getElementById('bookCat').value;
+      var url = document.getElementById('bookUrl').value.trim() || '#about';
+      if (!title) return setStatus('⚠️ বইয়ের নাম লিখুন।', true);
+
+      var btn = document.getElementById('btnAddBook');
+      btn.disabled = true;
+      setStatus('⏳ বই যুক্ত হচ্ছে...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var ins = await sb.from('website_posts').insert([{ section: 'book', title: title, content: cat, media_url: url, storage_path: '' }]);
+        if (ins.error) throw ins.error;
+        document.getElementById('bookTitle').value = '';
+        document.getElementById('bookUrl').value = '';
+        await loadData();
+        setStatus('✅ বই সফলভাবে যুক্ত হয়েছে!', false);
+        showToast('✅ বই যুক্ত হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ ত্রুটি: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addGuide() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var title = document.getElementById('guideTitle').value.trim();
+      var body = document.getElementById('guideBody').value.trim();
+      if (!title || !body) return setStatus('⚠️ শিরোনাম ও বিস্তারিত নিয়ম লিখুন।', true);
+
+      var btn = document.getElementById('btnAddGuide');
+      btn.disabled = true;
+      setStatus('⏳ গাইড যুক্ত হচ্ছে...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var ins = await sb.from('website_posts').insert([{ section: 'guide', title: title, content: body, media_url: '', storage_path: '' }]);
+        if (ins.error) throw ins.error;
+        document.getElementById('guideTitle').value = '';
+        document.getElementById('guideBody').value = '';
+        await loadData();
+        setStatus('✅ গাইড সফলভাবে যুক্ত হয়েছে!', false);
+        showToast('✅ গাইড যুক্ত হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ ত্রুটি: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addQA() {
+      if (!sb) return setStatus('❌ সার্ভার সংযোগ নেই।', true);
+      var q = document.getElementById('qaQ').value.trim();
+      var a = document.getElementById('qaA').value.trim();
+      if (!q || !a) return setStatus('⚠️ প্রশ্ন ও উত্তর দুটিই লিখুন।', true);
+
+      var btn = document.getElementById('btnAddQA');
+      btn.disabled = true;
+      setStatus('⏳ মাসআলা প্রকাশ হচ্ছে...', false);
+      try {
+        await seedDefaultsIfFirstTime();
+        var ins = await sb.from('website_posts').insert([{ section: 'qa', title: q, content: a, media_url: '', storage_path: '' }]);
+        if (ins.error) throw ins.error;
+        document.getElementById('qaQ').value = '';
+        document.getElementById('qaA').value = '';
+        await loadData();
+        setStatus('✅ মাসআলা সফলভাবে প্রকাশ হয়েছে!', false);
+        showToast('✅ মাসআলা প্রকাশ হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ ত্রুটি: ' + (e.message || e), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteRow(id) {
+      if (!sb || !confirm('আপনি কি নিশ্চিতভাবে এটি স্থায়ীভাবে মুছে ফেলতে চান?')) return;
+      var target = allRows.find(function(r) { return r.id === id; });
+      setStatus('⏳ মুছে ফেলা হচ্ছে...', false);
+      try {
+        if (target && target.storage_path) {
+          await sb.storage.from('media').remove([target.storage_path]);
+        }
+        var del = await sb.from('website_posts').delete().eq('id', id);
+        if (del.error) throw del.error;
+        await loadData();
+        setStatus('🗑️ সফলভাবে মুছে ফেলা হয়েছে।', false);
+        showToast('🗑️ মুছে ফেলা হয়েছে!', false);
+      } catch (e) {
+        setStatus('❌ ডিলিট ব্যর্থ: ' + (e.message || e), true);
+      }
     }
   </script>
 </body>
